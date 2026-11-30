@@ -1,6 +1,6 @@
 // KOS ai — 자동 생성 데이터 파일. 직접 수정하지 마세요.
 window.KOS_LIVE_DATA = {
-  "lastUpdated": "2026-11-30 18:36",
+  "lastUpdated": "2026-11-30 21:21",
   "dataDate": "20261130",
   "stocks": [
     {
@@ -25235,7 +25235,7 @@ window.KOS_LIVE_DATA = {
     {
       "ticker": "0175C0",
       "name": "유캐스트",
-      "name_en": "",
+      "name_en": "EUCAST Co., LTD",
       "market": "코스닥",
       "sector": "기타",
       "price": 14020,
