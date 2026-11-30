@@ -48,7 +48,7 @@ const TERMS_VERSION = "2027-01-01";
    그 파일의 영어 표기와 같다. */
 const MAIL_ORDER_NO = "";
 const ADVISORY_NO = "";
-const BIZ_PHONE = "";
+const BIZ_PHONE = "0505-197-0505";
 const BIZ_INFO = {
   name: ["코사이", "KOSAI"],
   ceo: ["임범준", "Beomjun Lim"],
@@ -1875,18 +1875,18 @@ function termsNoticeMail(lang){
   const price = mailWon(PRICE[PLAN_ID], L);
   const items = en ? [
     `① The earnings analysis, industry analysis, outlook, valuation commentary, bull and bear factors, risk factors, next checkpoints and overall view in our reports will be provided to Membership subscribers (${price} a month, VAT included). The report overview, business structure, earnings trend and sources, as well as our industry analysis and Morning Brief, remain free.`,
-    `② Membership is a monthly recurring payment by credit or debit card and can be cancelled at any time. Within ${REFUND_WINDOW_DAYS} days of the billing date, we refund the amount paid minus the usage charge for the days used (the full amount if you have not opened the paid sections); after ${REFUND_WINDOW_DAYS} days, we refund the amount paid minus the usage charge for the days used and ${REFUND_PENALTY_PCT}% of the amount paid.`,
+    `② Membership is a monthly recurring payment by credit or debit card or bank account auto-debit and can be cancelled at any time. Within ${REFUND_WINDOW_DAYS} days of the billing date, we refund the amount paid minus the usage charge for the days used (the full amount if you have not opened the paid sections); after ${REFUND_WINDOW_DAYS} days, we refund the amount paid minus the usage charge for the days used and ${REFUND_PENALTY_PCT}% of the amount paid.`,
     "③ The paid service will start after our report as a quasi-investment advisory business is accepted. Article 16 of the revised Terms "
       + "states that KOSAI is a quasi-investment advisory business, not a financial investment business entity, and does not provide individual "
       + "investment consultation or manage funds, and that investments may result in loss of principal, which is borne by the investor.",
-    "④ Our Privacy Policy adds the processing of the payment information needed for subscription payments and refunds and of records of viewing the paid sections, and the outsourcing of payment processing (Toss Payments).",
+    "④ Our Privacy Policy adds the processing of the payment information needed for subscription payments and refunds and of records of viewing the paid sections, and the outsourcing of payment processing to an electronic payment service provider.",
   ] : [
     `① 리포트의 실적 분석, 산업 분석, 전망, 밸류에이션 해설, 강세·약세 요인, 리스크 요인, 다음 체크포인트, 종합 의견은 멤버십(월 ${price}, 부가가치세 포함) 회원에게 제공합니다. 리포트의 개요, 사업 구조, 실적 추이, 참고 출처와 업종 분석, 모닝브리핑은 계속 무료로 제공합니다.`,
-    `② 멤버십은 신용·체크카드 월 정기결제이며 언제든지 해지할 수 있습니다. 결제일부터 ${REFUND_WINDOW_DAYS}일 이내에는 이용한 날의 이용료만 빼고 환불하며(유료 영역을 열람하지 않으셨다면 전액), ${REFUND_WINDOW_DAYS}일이 지난 뒤에는 이용한 날의 이용료와 결제금액의 ${REFUND_PENALTY_PCT}%를 빼고 환불합니다.`,
+    `② 멤버십은 신용·체크카드 또는 계좌 자동이체 월 정기결제이며 언제든지 해지할 수 있습니다. 결제일부터 ${REFUND_WINDOW_DAYS}일 이내에는 이용한 날의 이용료만 빼고 환불하며(유료 영역을 열람하지 않으셨다면 전액), ${REFUND_WINDOW_DAYS}일이 지난 뒤에는 이용한 날의 이용료와 결제금액의 ${REFUND_PENALTY_PCT}%를 빼고 환불합니다.`,
     /* 통지는 신고 수리 전에 나간다 — 지금 유사투자자문업자인 것처럼 쓰지 않고, 개정 약관 제16조에 둘 고지로 쓴다(2026-11-25). */
     "③ 유료 서비스는 유사투자자문업 신고가 수리된 뒤에 시작합니다. 개정 약관 제16조에는 KOSAI가 금융투자업자가 아닌 유사투자자문업자로서 "
       + "개별적인 투자상담과 자금운용을 하지 않는다는 사항과, 투자에는 원금 손실이 발생할 수 있으며 그 손실은 투자자에게 귀속된다는 사항을 둡니다.",
-    "④ 개인정보 처리방침에 구독 결제와 환불에 필요한 결제 정보, 유료 영역 열람 기록의 처리와 결제 처리 위탁(토스페이먼츠)을 추가합니다.",
+    "④ 개인정보 처리방침에 구독 결제와 환불에 필요한 결제 정보, 유료 영역 열람 기록의 처리와 결제대행업체에 대한 결제 처리 위탁을 추가합니다.",
   ];
   const tail = en ? [
     "No existing member will be charged automatically on the effective date. Membership fees are charged only if you subscribe yourself.",

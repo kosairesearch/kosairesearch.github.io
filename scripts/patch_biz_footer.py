@@ -55,7 +55,7 @@ LABEL_EN = {
 SELL = [
     ("통신판매업 신고", "", "Mail-order Sales Registration No.", ""),   # 예: '제2026-서울양천-0000호(양천구청)' · 'No. 2026-Seoul Yangcheon-0000 (Yangcheon-gu Office)'
     ("유사투자자문업 신고", "", "Quasi-investment Advisory Business Report", ""),   # functions/index.js 의 ADVISORY_NO 와 같은 값 · 예: '2026년 12월 20일 수리' · 'Accepted December 20, 2026'
-    ("대표전화", "", "Phone", ""),
+    ("대표전화", "0505-197-0505", "Phone", "0505-197-0505"),
     ("호스팅서비스", "GitHub, Inc.", "Hosting provider", ""),   # 사이트를 올려 두는 곳(GitHub Pages)
 ]
 
