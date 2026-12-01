@@ -1389,7 +1389,9 @@ function mailLayout({ lang, heading, intro, body, btnText, link, outro, unsubLin
       ? `<br>To stop receiving marketing messages from KOSAI, <a href="${esc(unsubLink)}" style="color:#8a8c97;text-decoration:underline;">unsubscribe here</a>.`
       : `<br>마케팅 정보 수신을 원하지 않으시면 <a href="${esc(unsubLink)}" style="color:#8a8c97;text-decoration:underline;">수신거부</a>를 눌러 주십시오.`)
     : "";
-  const footBrand = en ? "KOSAI · AI research on Korean listed companies" : "KOSAI · 한국 상장사 AI 리서치";
+  /* 꼬리 표어는 사이트 제목(KOSAI — 기업 분석 리포트 · 영어 Company research reports)과 같게 둔다. 옛 표어(한국 상장사 AI 리서치)는
+     2026-12-01 통지 메일을 보내기 전 점검에서 고쳤다 — 사이트에는 더 쓰이지 않고, AI 를 앞세우지 않는 문구 기준에도 어긋났다. */
+  const footBrand = en ? "KOSAI · Company research reports" : "KOSAI · 기업 분석 리포트";
   const footContact = en ? "Contact" : "문의";
   /* '계정 활동에 따라' 라고 적었는데, 동의 안내처럼 회원이 아무것도 하지
      않았는데 나가는 메일도 있다. 세 메일 모두에 맞는 말로 바꾼다. */
