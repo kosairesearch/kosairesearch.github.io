@@ -4,7 +4,9 @@
 > and KONEX), written in Korean and English and updated daily from public
 > disclosures (DART) and market data (KRX).
 > All numeric metrics are computed from primary sources, never model-generated.
-> Free to read. Informational only — not investment advice.
+> Free to read. Since December 3, 2026 the sections from earnings analysis through
+> the overall view are shown to signed-in members only (a free account).
+> Informational only — not investment advice.
 
 ## Reports (static, crawler-friendly)
 
@@ -16,10 +18,13 @@
   other with hreflang.
 - [Sitemap](https://kosai.kr/sitemap.xml): lists every company page in both
   languages
-- Each page has the full report in its HTML: summary, key points, business,
-  earnings, industry, outlook, valuation, bull/bear cases, risk factors, watch
-  points, sources, and daily-updated metrics (price, market cap, P/E, P/B,
-  EPS, dividend yield).
+- Each page's HTML has the summary, key points, business overview, earnings
+  table and charts, sources, and daily-updated metrics (price, market cap, P/E,
+  P/B, EPS, dividend yield). The analysis sections (earnings analysis, industry,
+  outlook, valuation, bull/bear cases, risk factors, watch points, overall view)
+  are shown after a free sign-in and are not in the page HTML. Reports in the
+  basic format (companies without regular DART financial filings) remain fully
+  open.
 - Old addresses (https://kosai.kr/r/{code}.html and
   https://kosai.kr/stock.html?ticker={code}) redirect to the pages above.
 
