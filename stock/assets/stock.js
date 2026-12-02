@@ -120,9 +120,9 @@ var T={ watch:'관심종목 추가', watched:'관심종목 추가됨', peers:'�
 /* 리포트 열람 방법 변경(2026-12-03 시행) — 시행 전 실사이트에서만 실적 분석 앞에 안내 한 줄을 둔다(comp_common.ACCESS_NOTICE · page_js 가 채운다) */
 /* 리포트 열람 방법 변경(실사이트 · 2026-12-03 0시 시행) — GATE 면 실적 분석 ~ 종합 의견을 로그인한 회원에게만 그린다. 시행 시각(GATE_AT)이
    지나면 브라우저 · 미리 그리기가 같은 시계로 스스로 켜고, 시행 전 안내 한 줄(ACCESS_NOTE)을 걷는다. 스테이징은 false · null · '' 다. */
-var GATE=false, GATE_AT=1796223600000;
+var GATE=true, GATE_AT=null;
 if(!GATE&&GATE_AT!=null&&Date.now()>=GATE_AT) GATE=true;
-var ACCESS_NOTE=GATE?'':"<p class=\"access-note\">2026년 12월 3일부터 실적 분석부터 종합 의견까지는 로그인한 회원에게 제공합니다. 회원가입은 무료입니다. <a href=\"/Notice-access.html\">자세히 보기</a></p>";
+var ACCESS_NOTE=GATE?'':"";
 var LOCK_SVG='<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function qp(n){ return new URLSearchParams(location.search).get(n); }
 
