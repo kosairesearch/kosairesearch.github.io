@@ -248,6 +248,12 @@ console.log("\n── 결제 내역 ──");
    오늘 이미 연 종목을 다시 여는 것은 언제나 된다. 60분이 지나 창에서 빠지면 다시 열린다. */
 console.log("\n── 열람: 하루 한도 없음 · 자동 수집 제한 ──");
 {
+  /* 이 묶음 동안은 시계를 오늘 정오(한국 시간)부터 흐르게 한다. advance 는 시계를 미는 대신 기록을 넘긴 시간만큼 앞당기므로,
+     한국 시간 0시 ~ 1시 1분에 돌리면 앞당긴 기록이 어제 것이 되어 하루 문서와 창이 빈다 — 그 시각에만 '30분 뒤에도 거절'
+     (2026-12-03 0시 25분) · '오늘 120개'(2026-11-29 0시 43분)가 실패했다. 끝에서 원래 시계로 돌린다. */
+  const realNow = Date.now, t0 = realNow();
+  const noon = kstDayNo(t0) * DAY - KST + 12 * 3600e3;
+  Date.now = () => noon + (realNow() - t0);
   localStorage.clear();
   w.KOSDemo.subscribe("member");
   ok("창 크기 · 문턱은 서버와 같은 60분 · 60종목", CFG.BURST_WINDOW_MIN === 60 && CFG.BURST_MAX === 60);
@@ -275,13 +281,10 @@ console.log("\n── 열람: 하루 한도 없음 · 자동 수집 제한 ─�
   ok("60분이 지나면 창에서 빠진다", w.KOSDemo.opensInWindow() === 0, String(w.KOSDemo.opensInWindow()));
   let more = 0;
   for (let i = 100; i < 160; i++) { try { await w.KOSPaywall.fetchPaid("T" + i); more++; } catch (e) { break; } }
-  /* 앞의 60개는 61분 전에 연 것으로 밀렸다. 지금이 한국 시간 0시 ~ 1시 1분이면 그 60개는 어제 기록이라
-     오늘 열람 수에 들지 않는다(날이 바뀌면 하루 문서가 새로 시작된다 — 명세 · 서버와 같다). 그 시각에 이 검사를
-     돌리면 '오늘 120개'를 기대해 실패했다(2026-11-29 0시 43분). 그때는 오늘 연 60개만 센다. */
-  const kstDay = (t) => new Date(t + 9 * 3600e3).toISOString().slice(0, 10);
-  const sameDay = kstDay(Date.now()) === kstDay(Date.now() - 61 * 60e3);
-  ok("창이 비면 다시 60개가 열린다 — 하루 열람 종목 수에는 한도가 없다", more === 60 && w.KOSDemo.readsToday() >= (sameDay ? 120 : 60),
-     `더 열림=${more} · 오늘=${w.KOSDemo.readsToday()} · 61분 전과 같은 날=${sameDay}`);
+  /* 앞의 60개는 61분 전에 연 것으로 밀렸다 — 시계가 정오부터 흐르므로 같은 날 기록이라 오늘 열람 수는 120개다. */
+  ok("창이 비면 다시 60개가 열린다 — 하루 열람 종목 수에는 한도가 없다", more === 60 && w.KOSDemo.readsToday() === 120,
+     `더 열림=${more} · 오늘=${w.KOSDemo.readsToday()}`);
+  Date.now = realNow;
 }
 
 console.log("\n── 해지는 반드시 묻는다 ──");
