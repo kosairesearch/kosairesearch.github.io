@@ -1,13 +1,13 @@
 DART_KEY_SET=true (len=40)
-=== 스크립트 시작 Thu Dec  3 13:48:42 UTC 2026 ===
+=== 스크립트 시작 Thu Dec  3 15:00:35 UTC 2026 ===
 =======================================================
   KOS ai 데이터 수집 시작
 =======================================================
 KRX 로그인 시도...
   로그인 ID: (가림)
 KRX 로그인 완료.
-  로그인 시간: 2026-12-03 13:48:46
-  만료 시간: 2026-12-03 14:48:46
+  로그인 시간: 2026-12-03 15:00:40
+  만료 시간: 2026-12-03 16:00:40
   기준 거래일: 20261203  |  현재 게시본: 20261203
 
 ## KOS ai 데이터 수집 — 기준 거래일 20261203
@@ -37,16 +37,19 @@ Error occurred in get_market_fundamental_by_ticker: "None of [Index(['ISU_SRT_CD
   [pykrx] 벌크 수집 결과: 2700개 (가격 유효: 2700개)
 - 시세 수집: 2700개 종목 (데이터 거래일 20261203)
 - 영문명 이월: 2700개
-  [DART] 초기화 실패: HTTPSConnectionPool(host='opendart.fss.or.kr', port=443): Max retries exceeded with url: /api/corpCode.xml?crtfc_key=fe32f957e40b37428b0d5f4807aa495839506436 (Caused by ConnectTimeoutError(<HTTPSConnection(host='opendart.fss.or.kr', port=443) at 0x70f69b30d710>, 'Connection to opendart.fss.or.kr timed out. (connect timeout=None)'))
+  [DART] 영문명 미보강 30개 종목 DART 수집 중...
+    1/30 완료...
+    21/30 완료...
+  [DART] 영문명·시총 보강 완료
   [분류] AI 업종 캐시 2739개 적용
   [분류] 카테고리 부여 완료 — 기타 33/2700개
   [영문명] 한국거래소 영문 종목명으로 0개 채움(빈 종목 0개) · 붙여 쓴 영문명 0개를 띄어 씀(후보 265개)
 - 영문명 한국거래소 보완: 0개 · 남은 빈 종목: 0개
 - 전 종목 수집 2700개(기존 2700) — 상폐 자동 정리 적용
-✅ data/stocks.js 생성 완료 — 2700개 종목 (2026-12-03 22:51 KST)
+✅ data/stocks.js 생성 완료 — 2700개 종목 (2026-12-04 00:05 KST)
 - 최종 출력: 2700개 종목 — dataDate 20261203
 =======================================================
-게시본: dataDate=20261203  종목 2700개  lastUpdated=2026-12-03 22:51
+게시본: dataDate=20261203  종목 2700개  lastUpdated=2026-12-04 00:05
 valuation.js dataDate=20261203 — 시세와 일치
 KRX 로그인 실패: KRX_ID 또는 KRX_PW 환경 변수가 설정되지 않았습니다.
 ✅ 신선도 정상 — 최신 거래일 20261203 종가가 게시돼 있다.
