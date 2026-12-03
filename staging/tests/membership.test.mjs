@@ -29,7 +29,6 @@ import { readFile } from "node:fs/promises";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FUNCTIONS_FAKE, routeGated } from "./lib/gated.mjs";
 
 let chromium;
 try { ({ chromium } = await import("playwright-core")); }
@@ -102,7 +101,7 @@ const FAKE = (signedIn) => ({
   "firebase-app": `export function initializeApp(c){ return { options: c || {} }; } export function getApp(){ return {}; } export function getApps(){ return []; }`,
   "firebase-auth": fakeAuth(signedIn),
   "firebase-firestore": FAKE_FS,
-  "firebase-functions": FUNCTIONS_FAKE,   /* 회원 전용 구간은 공개 파일에 없다(2026-12-03) — getReport 흉내(lib/gated.mjs) */
+  "firebase-functions": `export function getFunctions(){ return {}; } export function httpsCallable(){ return async () => ({ data: {} }); }`,
   "firebase-app-check": `export function initializeAppCheck(){ return {}; } export class ReCaptchaV3Provider { constructor(){} } export class ReCaptchaEnterpriseProvider { constructor(){} }`,
   "firebase-analytics": `export function getAnalytics(){ return {}; } export function logEvent(){} export function isSupported(){ return Promise.resolve(false); }`,
 });
@@ -138,7 +137,6 @@ const burstReads = (withTicker) => {
 
 async function open(path, { signedIn = false, init = {}, lang = "ko", width = 1280 } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height: width < 500 ? 844 : 900 }, isMobile: width < 500, hasTouch: width < 500 });
-  await routeGated(ctx, ROOT);
   const fake = FAKE(signedIn);
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => {
     const m = route.request().url().match(/gstatic\.com\/firebasejs\/[\d.]+\/(firebase-[a-z-]+)\.js/);

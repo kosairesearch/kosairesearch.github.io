@@ -29,10 +29,6 @@ REPO = SCRIPTS.parent
 sys.path.insert(0, str(SCRIPTS))
 
 import split_risks_batch as S  # noqa: E402
-import os  # noqa: E402
-if not S.R.RS.has_key():          # 새 형식 리포트는 봉인해서 쓴다(2026-12-03) — 임시 폴더만 쓰는 시험이라 열쇠가 없으면 시험용 열쇠로
-    import secrets
-    os.environ["REPORTS_KEY"] = secrets.token_hex(32)
 
 passed = failed = 0
 
@@ -182,19 +178,18 @@ ok(st["items"]["v2_111110"]["fp"] == S.fingerprint(rep_of("111110")) and st["ite
 print("③ 끼우기")
 before1 = rep_of("111110")
 res = S.cmd_apply(cl)
-r1 = S.R.load(p1)[0]
+r1 = json.loads(p1.read_text(encoding="utf-8"))
 ok(res["changed"] == 1 and res["items"] == 2 and r1["risks"][0]["cat"]["ko"] == "관세·통상" and r1["risks"][2]["cat"]["ko"] == "증설 실행",
    "같은 사안인 항목(1 · 3)을 바꾼다", str(res))
 ok(r1["risks"][1] == before1["risks"][1] and r1["bear"] == before1["bear"]
    and all(r1[k] == before1[k] for k in before1 if k not in ("risks",)),
    "같은 사안이 아닌 항목 · 약세 요인 · 다른 칸은 그대로 · textRules 그대로")
-pub1 = json.loads(p1.read_text(encoding="utf-8"))
-ok(r1.get("riskSplit") == 1 and p1.read_text(encoding="utf-8") == json.dumps(pub1, ensure_ascii=False, indent=1) and not S.R.RS.leaked(pub1),
-   "본 글에 riskSplit 표시 · 새 형식은 나눠 쓴다(공개 파일에 회원 전용 구간 없음 · 들여쓰기 1 · 끝 줄바꿈 없음)")
+ok(r1.get("riskSplit") == 1 and p1.read_text(encoding="utf-8") == json.dumps(r1, ensure_ascii=False, indent=1),
+   "본 글에 riskSplit 표시 · 원래 파일 꼴(들여쓰기 1 · 끝 줄바꿈 없음)")
 r3 = json.loads(p3.read_text(encoding="utf-8"))
 ok(r3.get("riskSplit") == 1 and r3["risks"] == rep_of("333330")["risks"] and p3.read_text(encoding="utf-8").endswith("\n"),
    "같은 사안이 없으면 글은 그대로 두고 표시만(옛 형식 · 들여쓰기 2 · 끝 줄바꿈 그대로)")
-ok("riskSplit" not in S.R.load(p7)[0] and any(k.startswith("리포트에") for k in res["skip"]),
+ok("riskSplit" not in json.loads(p7.read_text(encoding="utf-8")) and any(k.startswith("리포트에") for k in res["skip"]),
    "리포트에 없는 수치(2,000억원)를 쓴 답은 저장하지 않는다 — 다음 실행이 다시 묻는다", str(res["skip"]))
 ok(res["usd"] > 0, "사용량을 적는다(배치 단가)")
 ok(not S.targets(only={"111110", "333330"}), "본 글은 다시 묻지 않는다")
@@ -305,9 +300,9 @@ again = rep_of("888880")
 again["risks"][1]["body"] = T("공시로 다시 쓴 리스크다.", "Rewritten after a filing.")
 write("reports_v2", "888880", again)                       # 배치를 기다리는 동안 다른 작업이 다시 썼다
 res2 = S.cmd_apply(cl2)
-ok("888880" not in res2["saved"] and S.R.load(p8)[0]["risks"][1]["body"]["ko"] == "공시로 다시 쓴 리스크다."
+ok("888880" not in res2["saved"] and json.loads(p8.read_text(encoding="utf-8"))["risks"][1]["body"]["ko"] == "공시로 다시 쓴 리스크다."
    and res2["skip"].get("그 사이 다시 쓰임") == 1, "그 사이 다시 쓰인 글은 건드리지 않는다", str(res2["skip"]))
-ok(res2["saved"] == ["666660"] and S.R.load(p7)[0].get("riskSplit") == 1, "지난번에 막힌 글은 다음 실행에서 다시 묻는다")
+ok(res2["saved"] == ["666660"] and json.loads(p7.read_text(encoding="utf-8")).get("riskSplit") == 1, "지난번에 막힌 글은 다음 실행에서 다시 묻는다")
 fb3 = FakeBatches({"v2_888880": GOOD})
 cl3 = types.SimpleNamespace(messages=types.SimpleNamespace(batches=fb3))
 S.cmd_order(cl3, 0, sleep=lambda s: None)

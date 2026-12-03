@@ -279,7 +279,7 @@ def clean_markup(s):
 
 _NOT_TEXT = {"sources", "quant", "ticker", "name", "name_en", "market", "sector", "categories",
              "reportDate", "reportTs", "dataDate", "v", "hasPaid", "model", "usage", "meta", "asOf", "textRules", "ipo",
-             "riskSplit", "teaser", "gated"}   # teaser · gated — 공개 파일의 미리보기 · 지문(2026-12-03 report_store — 본문의 사본이다)
+             "riskSplit"}
 
 
 def _quant(rep):
@@ -1745,10 +1745,7 @@ def main():
         if f.stem == "index" or (only and f.stem not in only):
             continue
         try:
-            import report_store            # 회원 전용 구간은 봉인돼 있다(2026-12-03) — 풀어서 본다(열쇠가 없으면 멈춘다)
-            rep = report_store.read(f)
-        except report_store.KeyMissing:
-            raise
+            rep = json.loads(f.read_text(encoding="utf-8"))
         except Exception:
             continue
         if not isinstance(rep, dict):

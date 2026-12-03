@@ -21,7 +21,7 @@
        (resource-exhausted). 오늘 이미 연 종목을 다시 여는 것은 언제나 된다.
      · 환불은 refundQuote 한 곳에서 센다 — 미리 보기 · 실행 · 회원 탈퇴가 같은 값을 쓴다.
    ============================================================ */
-import { app, auth, isConfigured, SOCIAL } from "./firebase-config.js?v=7b8f27a5";
+import { auth, isConfigured } from "./firebase-config.js?v=7b8f27a5";
 import { onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { PLANS, PLAN, planOf, BURST_WINDOW_MIN, BURST_MAX } from "./payment-config.js?v=da400e2b";
@@ -163,32 +163,18 @@ function consume(ticker) {
   return { ok: true, used: r.tickers.length };
 }
 
-/* 봉인한 리포트의 회원 전용 구간 — 진짜 함수 getReport(결제를 켜기 전에는 로그인 회원에게 준다). 실패 코드는 그대로 넘긴다. */
-async function serverPaid(ticker, lang) {
-  try {
-    const m = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js");
-    const call = m.httpsCallable(m.getFunctions(app, SOCIAL.functionsRegion || "asia-northeast3"), "getReport");
-    const r = await call({ ticker, lang: lang === "en" ? "en" : "ko" });
-    return (r && r.data && r.data.paid) || {};
-  } catch (e) {
-    throw err(String((e && e.code) || "internal").replace(/^functions\//, ""), (e && e.message) || "요청에 실패했습니다.");
-  }
-}
-
 async function fetchPaid(ticker, opts = {}) {
   const st = snapshot();
   if (!st.user) throw err("unauthenticated", "로그인이 필요합니다.");
   if (!st.active) throw err("permission-denied", "멤버십이 필요합니다.");
 
-  // 실제로는 Firestore 에 있다. 정적 파일에 남은 전문(옛 꼴)이 있으면 거기서 유료 구간만 골라 오고,
-  // 봉인한 리포트(2026-12-03 — 공개 파일에 회원 전용 구간이 없다)는 진짜 서버(getReport)에서 받는다 —
-  // 결제를 켜기 전에는 로그인 회원에게 주므로 시연의 '구독'과 관계없이 로그인만 진짜면 된다.
+  // 실제로는 Firestore 에 있다. 미리보기에서는 아직 정적 파일에 남아 있는
+  // 전문에서 유료 구간만 골라 온다.
   const res = await fetch(`../data/reports_v2/${encodeURIComponent(ticker)}.json`, { cache: "no-cache" });
   if (!res.ok) throw err("not-found", "리포트를 찾을 수 없습니다.");
   const rep = await res.json();
-  let paid = {};
+  const paid = {};
   PAID_KEYS.forEach((k) => { if (rep[k] != null) paid[k] = rep[k]; });
-  if (!Object.keys(paid).length && rep && rep.gated) paid = await serverPaid(ticker, opts.lang || langNow());
   if (!Object.keys(paid).length) throw err("not-found", "유료 구간이 없습니다.");
 
   // 리포트가 있는 걸 확인한 뒤에 남긴다(없는 종목으로 창을 채우면 안 된다)

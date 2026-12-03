@@ -754,20 +754,12 @@ ROOT = HERE.parent.parent
 v2 = {f.stem for f in (ROOT / "data" / "reports_v2").glob("*.json")}
 files = sorted((ROOT / "data" / "reports_v2").glob("*.json")) + \
     [f for f in sorted((ROOT / "data" / "reports").glob("*.json")) if f.stem not in v2]   # v2 가 있으면 v1 은 안 나온다
-# 회원 전용 구간(실적 분석 ~ 종합 의견)은 공개 파일에 없고 봉인돼 있다(2026-12-03 · scripts/report_store.py) — 풀어서 본다.
-# 열쇠가 없으면 여기서 멈춘다(공개 칸만 보고 통과하면 잠긴 칸의 결함을 놓친다).
-import report_store as RS  # noqa: E402
-REPS = {}
-for f in files:
-    try:
-        REPS[f] = RS.read(f)
-    except RS.KeyMissing:
-        raise
-    except Exception:
-        continue
 bad, n = [], 0
 for f in files:
-    rep = REPS.get(f)
+    try:
+        rep = json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        continue
     if not isinstance(rep, dict):
         continue
     n += 1
@@ -805,7 +797,10 @@ def _en_gaps(o, path=""):
 
 
 for f in files:
-    rep = REPS.get(f)
+    try:
+        rep = json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        continue
     if isinstance(rep, dict):
         txt = {k: x for k, x in rep.items() if k not in C._NOT_TEXT}
         miss += [(f.stem, k) for k, v in C._flat_fields(txt).items()
@@ -819,7 +814,10 @@ eq("영문이 빈 칸 0 — 영어 화면에 한국어가 나오지 않는다", 
 # 옛 형식 생성기를 그대로 지나 분류 칸이 빈 채로 나갔다(2026-11-27 옛 형식 9편 18항목 — 생성기 fix_labels 로 막았다).
 nolabel = []
 for f in files:
-    rep = REPS.get(f)
+    try:
+        rep = json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        continue
     if not isinstance(rep, dict):
         continue
     for k, want in (("risks", "cat"), ("bull", "title"), ("bear", "title")):
@@ -831,7 +829,10 @@ eq("위험 요인의 분류 · 강세 · 약세 요인의 제목이 빈 항목 0
 import number_spacing as _N  # noqa: E402
 nc = []
 for f in files:
-    rep = REPS.get(f)
+    try:
+        rep = json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        continue
     if isinstance(rep, dict):
         nc += [(f.stem, m.group(0)) for k, v in C._flat_fields({k: x for k, x in rep.items() if k not in C._NOT_TEXT}).items()
                for m in _N.no_comma_hits(v.get("ko") or "")]
@@ -843,7 +844,10 @@ eq("천 단위 쉼표가 빠진 수 0", nc[:5], [])
 print("\n── 전수: 작성 재료의 영어 금액 표기([KRW …])가 한국어 본문에 없다 · 마침표 겹침이 없다 (2026-11-08) ──")
 _mat_bad, _dot_bad = [], []
 for f in files:
-    rep = REPS.get(f)
+    try:
+        rep = json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        continue
     if not isinstance(rep, dict):
         continue
     if any(C._MAT_EN.search(s) for _, s in C.sentences(rep)):
@@ -853,8 +857,7 @@ for f in files:
 eq(f"리포트 {len(files):,}편 — 한국어 본문의 [KRW …] 0 (2026-11-08 전: 25편 567곳 · 10월 소넷 5)", _mat_bad[:10], [])
 eq("마침표 겹침 0", _dot_bad[:10], [])
 print("\n── 전수: 협의 없이 쓰지 않는 사이트(치킨스탁)가 어디에도 없다 ──")
-_nu = [f.parent.name + "/" + f.stem for f in files
-       if C.NO_USE_NAME.search(f.read_text(encoding="utf-8")) or C.NO_USE_NAME.search(json.dumps(REPS.get(f), ensure_ascii=False))]
+_nu = [f.parent.name + "/" + f.stem for f in files if C.NO_USE_NAME.search(f.read_text(encoding="utf-8"))]
 if C.NO_USE_NAME.search(sec_js):
     _nu.append("data/sectors.js")
 _nu += ["data/briefs/" + f.name for f in sorted((ROOT / "data" / "briefs").glob("*.json"))

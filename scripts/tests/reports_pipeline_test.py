@@ -37,10 +37,6 @@ import pandas as PD                   # noqa: E402  — 아래 날짜 패치보�
 import _reports_state as S            # noqa: E402
 import check_valuation as C           # noqa: E402
 import generate_reports_v2 as M       # noqa: E402
-import report_store as RS              # noqa: E402 — 저장한 리포트는 회원 전용 구간이 봉인돼 있다(2026-12-03) — 풀어서 본다
-if not RS.has_key():                   # 임시 폴더에만 쓰는 시험이다 — 열쇠가 없으면 시험용 열쇠로
-    import secrets as _sec
-    os.environ["REPORTS_KEY"] = _sec.token_hex(32)
 
 passed = failed = 0
 
@@ -533,7 +529,7 @@ S.bump_fail("005930")            # 예전에 한 번 실패했던 종목 — 성
 S.add_hold("005930", "old")
 n = M.pickup(cl, "2026-09-05 03:00")
 ok(n == 1, "끝난 배치만 회수", f"n={n}")
-rep = RS.read(S.OUT_DIR / "005930.json")
+rep = json.loads((S.OUT_DIR / "005930.json").read_text(encoding="utf-8"))
 ok(rep["v"] == 2 and rep["ticker"] == "005930" and rep["reportDate"] and rep["quant"]["valuation"]["eps"] == 100, "리포트 파일 작성(quant 는 주문 시점 것)")
 ok(rep["model"] == "claude-sonnet-5" and rep["name"] == "삼성전자", "메타 정보")
 ok(S.fail_count("005930") == 0 and "005930" not in S.load_hold(), "성공한 종목은 fail·hold 마커를 뗀다")
@@ -765,7 +761,7 @@ def _repair_stub(cl_, rep, hits, model=None):
 T.repair = _repair_stub
 os.environ["REPORT_REPAIR"] = "1"
 M.pickup(cl, "2026-09-05 05:00")
-rep = RS.read(S.OUT_DIR / "000020.json")
+rep = json.loads((S.OUT_DIR / "000020.json").read_text(encoding="utf-8"))
 ok("比" not in rep["earnings"]["ko"] and "전년 대비" in rep["earnings"]["ko"], "한자 '比' 가 '대비' 로", rep["earnings"]["ko"][:60])
 ok("저평가된" not in rep["earnings"]["ko"] and "순자산을 밑도는" in rep["earnings"]["ko"], "교정된 문장이 저장된다")
 ok(not T.check(rep), "저장된 리포트는 검사를 통과한다")
@@ -786,7 +782,7 @@ p5930 = S.OUT_DIR / "005930.json"
 old5930 = p5930.read_text(encoding="utf-8") if p5930.exists() else None
 f0 = S.fail_count("005930")
 M.pickup(cl, "2026-09-05 06:00")
-rep = RS.read(S.OUT_DIR / "000020.json")
+rep = json.loads((S.OUT_DIR / "000020.json").read_text(encoding="utf-8"))
 ok("<sup" not in json.dumps(rep, ensure_ascii=False) and "실적은 개선됐다." in rep["earnings"]["ko"],
    "태그는 저장 전에 지운다 — 감싼 글·마침표는 남는다", rep["earnings"]["ko"][:30])
 ok((p5930.read_text(encoding="utf-8") if p5930.exists() else None) == old5930,
@@ -803,7 +799,7 @@ cl = FakeClient()
 t_mat = report_text("000020").replace("실적 문장이다.", "매출은 1,894억원[KRW 189.4 billion]으로 늘었다..", 1)
 cl.messages.batches.store["msgbatch_D2"] = batch_obj("msgbatch_D2", "ended", [result("000020", text=t_mat, usage=USAGE)])
 M.pickup(cl, "2026-09-05 06:30")
-rep = RS.read(S.OUT_DIR / "000020.json")
+rep = json.loads((S.OUT_DIR / "000020.json").read_text(encoding="utf-8"))
 ok("[KRW" not in rep["earnings"]["ko"] and "1,894억원으로 늘었다." in rep["earnings"]["ko"] and ".." not in rep["earnings"]["ko"],
    "(h2) 한국어 본문의 영어 금액 표기 · 마침표 겹침은 저장 전에 걷는다(검토를 끈 회수)", rep["earnings"]["ko"][:60])
 
@@ -840,7 +836,7 @@ v = (q or {}).get("valuation", {})
 ok(v.get("price") == 1200 and v.get("per") == 12.0 and v.get("pbr") == 2.4 and v.get("div") == 0.83,
    "가격 딸린 값만 오늘 시세로 다시 계산", str({k: v.get(k) for k in ("price", "per", "pbr", "div")}))
 ok(v.get("eps") == 100 and v.get("bps") == 500 and q["annual"][0]["rev"] == 2_000_000_000, "재무 숫자는 그대로")
-ok(RS.read(S.OUT_DIR / "000020.json")["quant"]["valuation"]["price"] == 1000,
+ok(json.loads((S.OUT_DIR / "000020.json").read_text(encoding="utf-8"))["quant"]["valuation"]["price"] == 1000,
    "원본 파일은 건드리지 않는다(복사본을 고친다)")
 
 def refuse(mut, label):
@@ -1151,7 +1147,7 @@ ok(ua.get("n") == 1, "본 배치 사용량은 두 번 세지 않는다", str(ua.
 ok(stEN.get("collected") and stEN.get("result") == {"ok": 1, "fail": 0} and "quant" not in stEN
    and "repair_answers" not in stEN and "deferred" not in stEN, "회수 완료 — 받아 둔 답 · 정량은 지운다",
    str(stEN.get("result")))
-got = RS.read(saved) if saved.exists() else {}
+got = json.loads(saved.read_text(encoding="utf-8")) if saved.exists() else {}
 ok(bool(got) and got["bull"][0]["body"]["en"].startswith("EN"), "저장된 글에 영문이 있다", str(got.get("bull", [{}])[0]))
 ok(bool(got) and got["risks"][0]["body"]["en"] == "Regulatory pressure." and "body_en_note" not in got["risks"][0],
    "곁키는 제자리로 가고 사라진다", str(got.get("risks", [{}])[0]))
@@ -1196,7 +1192,7 @@ st6 = json.loads(S.batch_path("msgbatch_TWO").read_text(encoding="utf-8"))
 kinds = ["표현" if "===INPUT===" in r[0]["params"]["messages"][0]["content"] else "영문"
          for _, r in cl6.messages.batches.created]
 ok(kinds == ["영문", "표현"] and st6.get("collected"), "영문 → 표현 교정 순서로 두 번 오가고 마무리한다", str(kinds))
-g6 = RS.read(S.OUT_DIR / "000020.json") if (S.OUT_DIR / "000020.json").exists() else {}
+g6 = json.loads((S.OUT_DIR / "000020.json").read_text(encoding="utf-8")) if (S.OUT_DIR / "000020.json").exists() else {}
 ok(bool(g6) and "저평가된" not in g6["earnings"]["ko"] and "순자산을 밑도는" in g6["earnings"]["ko"]
    and g6["bull"][0]["body"]["en"].startswith("EN"), "두 보정이 모두 반영돼 저장된다")
 ok(len(st6.get("repairs") or []) == 2 and (st6.get("usage_repair") or {}).get("claude-sonnet-5-5", {}).get("n") == 2,
@@ -1244,7 +1240,7 @@ ok(len(rreqs7) == 1 and '"patches"' in c7 and "[재료 — 공시 확정치" in 
    "검토 요청 — 값싼 모델 · 작성 기준일 · 재료(실적 표) · 기계 검사에 걸린 곳")
 cl7.messages.batches.store[rbid7] = answer_batch(rbid7, rreqs7)
 M.pickup(cl7, "2026-09-05 03:30")
-g7 = RS.read(S.OUT_DIR / "000020.json") if (S.OUT_DIR / "000020.json").exists() else {}
+g7 = json.loads((S.OUT_DIR / "000020.json").read_text(encoding="utf-8")) if (S.OUT_DIR / "000020.json").exists() else {}
 ok(bool(g7) and "최근 5개 분기 중 최대였다." in g7["earnings"]["ko"] and "제공된" not in g7["earnings"]["ko"] and not T.check(g7),
    "검토의 고침을 적용해 저장한다 — 저장된 글은 검사를 통과한다")
 st7 = json.loads(S.batch_path("msgbatch_RV").read_text(encoding="utf-8"))
@@ -1704,7 +1700,7 @@ ok("005930" in log8 and "재무 조회에 공시" in log8 and "다음 실행에�
 ok("204840 공시" in log8 and "있는 숫자로 쓴다" in log8, f"{M.WAIT_QUARTER_DAYS}일이 지나면 있는 숫자로 쓰고 로그에 남긴다")
 ok(_marks() == _before and not _before[1], "기다리는 종목은 실패 · 보류 · 확인 기록을 남기지 않는다(공시 트리거가 다음 실행에서 다시 고른다)",
    f"{_before} → {_marks()}")
-ok(RS.read(S.OUT_DIR / "005930.json")["quant"] == GOOD, "기다리는 종목의 리포트는 그대로 둔다")
+ok(json.loads((S.OUT_DIR / "005930.json").read_text(encoding="utf-8"))["quant"] == GOOD, "기다리는 종목의 리포트는 그대로 둔다")
 # 새 분기가 들어오면 다음 실행에서 주문한다
 for p in S.BATCH_DIR.glob("*.json"):
     p.unlink()

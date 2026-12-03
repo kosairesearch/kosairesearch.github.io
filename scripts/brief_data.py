@@ -90,14 +90,12 @@ def coverage():
 
 
 def load_report(ticker):
-    """v2 우선, 없으면 v1. 없으면 None. 새 형식의 회원 전용 구간(체크포인트 · 강세 · 약세)은 봉인돼 있다(2026-12-03) —
-    열쇠(REPORTS_KEY)가 있으면 풀어서 합치고, 없으면 공개 칸만 쓴다(브리핑은 이 재료 없이도 나간다)."""
-    import report_store
+    """v2 우선, 없으면 v1. 없으면 None."""
     for d in (REPORTS_V2, REPORTS_V1):
         f = d / f"{ticker}.json"
         if f.exists():
             try:
-                r = report_store.read(f, required=False)
+                r = json.loads(f.read_text(encoding="utf-8"))
                 if isinstance(r, dict):
                     return r
             except Exception:

@@ -255,29 +255,6 @@ def scene_new_on_main():
         check("이 실행의 판", '"v": 4' in (main_text(origin, "data/reports_v2/011500.json") or ""))
 
 
-def scene_leak():
-    print("⑩ 회원 전용 구간이 공개 파일에 든 커밋은 올리지 않는다(2026-12-03 · report_store.py guard)")
-    with tempfile.TemporaryDirectory() as tmp:
-        origin, other, run = setup(tmp, BASE)
-        before = main_text(origin, "data/reports_v2/011500.json")
-        # 봉인(report_store.save)을 거치지 않고 쓴 리포트 — 실적 분석 칸이 공개 파일에 그대로 있다
-        commit(run, "봉인 없이 쓴 리포트", {"data/reports_v2/011500.json": '{"ticker": "011500", "earnings": {"ko": "회원 전용"}}\n'})
-        r = push_main(run)
-        check("올리지 않고 실패(1)로 끝났다", r.returncode == 1, f"rc={r.returncode} " + r.stdout[-300:])
-        check("오류 줄에 종목이 있다", "::error::" in r.stdout and "011500" in r.stdout, r.stdout[-300:])
-        check("main 은 그대로다", main_text(origin, "data/reports_v2/011500.json") == before)
-        # 중간 커밋에만 있었고 마지막 커밋에서 지웠어도 — 이력에 실리므로 올리지 않는다
-        commit(run, "고침", {"data/reports_v2/011500.json": '{"ticker": "011500", "gated": {"v": 1, "hash": "x"}}\n'})
-        r = push_main(run)
-        check("중간 커밋에 있었던 것도 막는다", r.returncode == 1, f"rc={r.returncode}")
-    with tempfile.TemporaryDirectory() as tmp:
-        origin, other, run = setup(tmp, BASE)
-        commit(run, "봉인한 리포트", {"data/reports_v2/011500.json": '{"ticker": "011500", "gated": {"v": 1, "hash": "x"}, "teaser": {}}\n',
-                                       "data/reports_v2_sealed/011500.bin": "KSR1"})
-        r = push_main(run)
-        check("봉인한 꼴(gated · teaser)은 올린다(0)", r.returncode == 0, r.stdout[-300:] + r.stderr[-300:])
-
-
 # 결과를 커밋해 올리는 작업 파일 — 공용 단계를 쓴다.
 USERS = ["filing_reports.yml", "new_listings.yml", "classify_sectors.yml", "generate_sectors.yml",
          "sectors_watchdog.yml", "update_data.yml", "generate_reports_batch.yml",
@@ -311,7 +288,6 @@ if __name__ == "__main__":
     scene_two_commits()
     scene_never()
     scene_new_on_main()
-    scene_leak()
     workflows()
     print(f"\n통과 {ok} · 실패 {fail}")
     sys.exit(1 if fail else 0)

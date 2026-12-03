@@ -25,9 +25,6 @@
      ⑩ 지금 저장소의 페이지 — 시계를 시행 시각 앞으로 돌리면 잠그지 않고 안내 한 줄이 실적 분석 앞에 있다. 시행 시각 뒤로 돌리면
         (시행 뒤 첫 종목 페이지 생성 전의 몇 시간) 로그인하지 않은 사람은 잠기고 안내 한 줄이 걷히며 카드에 옷이 입혀져 있고,
         로그인한 사람은 열린다. 시행일 정리(ACCESS_GATE 켬) 뒤에는 시계와 관계없이 잠근다
-     ⑪ 회원 전용 구간은 공개 파일에 없다(2026-12-03 · scripts/report_store.py 봉인) — 로그인한 사람은 서버(가짜 getReport ·
-        lib/gated.mjs 가 저장소의 봉인을 풀어 준다)에서 받아 그린다. 서버가 주지 못하면 '불러오지 못했습니다' 카드와 다시 시도 단추,
-        자동 수집 제한이면 '열람이 잠시 제한되었습니다', 영어 카드, 로그인하지 않은 사람은 서버에 묻지 않는다
 
    실행
      node staging/tests/access-gate.test.mjs
@@ -39,7 +36,6 @@ import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FUNCTIONS_FAKE, routeGated, loadFull, gatedHits } from "./lib/gated.mjs";
 
 let chromium;
 try { ({ chromium } = await import("playwright-core")); }
@@ -95,7 +91,6 @@ const authModule = (signed) => `
   const U = ${signed ? `{ uid: ${JSON.stringify(UID)}, email: "t@example.com", displayName: "시험", emailVerified: true,
     providerData: [{ providerId: "google.com" }], getIdToken: async () => "t", reload: async () => {} }` : "null"};
   const A = { currentUser: U };
-  window.__fakeAuth = A;   /* ⑤ — 같은 페이지에서 로그인하면 시험이 currentUser 를 바꾼다 */
   export function getAuth(){ return A; }
   export function onAuthStateChanged(a, cb){ setTimeout(() => cb(U), 0); return () => {}; }
   export class GoogleAuthProvider { setCustomParameters(){} addScope(){} }
@@ -118,8 +113,7 @@ const FAKE = {
     export async function setDoc(ref, data){ localStorage.setItem(K(ref.path), JSON.stringify(Object.assign(read(ref.path) || {}, data))); }
     export async function updateDoc(ref, data){ localStorage.setItem(K(ref.path), JSON.stringify(Object.assign(read(ref.path) || {}, data))); }
     export async function deleteDoc(ref){ localStorage.removeItem(K(ref.path)); }`,
-  /* 회원 전용 구간은 공개 파일에 없다(2026-12-03) — getReport 를 흉내 내 저장소의 봉인을 풀어 준다(lib/gated.mjs) */
-  "firebase-functions": FUNCTIONS_FAKE,
+  "firebase-functions": `export function getFunctions(){ return {}; } export function httpsCallable(){ return async () => ({ data: {} }); }`,
 };
 
 let pass = 0, fail = 0;
@@ -129,9 +123,8 @@ const ok = (cond, name, extra = "") => {
 
 const browser = await chromium.launch({ executablePath: CHROME });
 /* signed — 파이어베이스가 사용자를 알려 준다 · remember — 기억 값(kos-signed) · lang — 저장된 말 · at — 시계(밀리초) */
-async function ctxOf({ signed = false, remember = false, lang = null, at = null, width = 1280, js = true, gated = {} } = {}) {
+async function ctxOf({ signed = false, remember = false, lang = null, at = null, width = 1280, js = true } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 }, javaScriptEnabled: js });
-  await routeGated(ctx, ROOT, gated);
   const fake = Object.assign({ "firebase-auth": authModule(signed) }, FAKE);
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (route) => {
     const m = route.request().url().match(/gstatic\.com\/firebasejs\/[\d.]+\/(firebase-[a-z-]+)\.js/);
@@ -167,8 +160,6 @@ async function open(ctx, path) {
   await page.waitForFunction(() => { const m = document.getElementById("page"); return m && m.hasAttribute("data-tier"); }, null, { timeout: 20000 });
   await page.waitForFunction(() => typeof window.KOS_SIGNED === "boolean", null, { timeout: 10000 }).catch(() => {});
   await page.waitForTimeout(300);
-  /* 로그인 회원이면 회원 전용 구간을 서버(가짜 getReport)에서 받는다 — 받는 중 카드가 걷히거나 실패 카드(다시 시도)가 뜰 때까지 */
-  await page.waitForFunction(() => { const w = document.getElementById("gateWait"); return !w || !!w.querySelector("#gateRetry"); }, null, { timeout: 8000 }).catch(() => {});
   return { page, errors };
 }
 /* 화면 요약 — 절 · 카드 · 링크 · 안내 한 줄 · 자물쇠 · 구조화 데이터 · 로그인 상태 · 옷 */
@@ -195,8 +186,7 @@ const state = (page) => page.evaluate(() => {
 });
 
 // ── 잠근 절의 글(리포트 자료에서) — 이것이 잠근 판의 소스 · 화면에 있으면 안 된다 ──────────
-/* 회원 전용 구간은 공개 파일에 없고 봉인돼 있다(2026-12-03) — 풀어서 견준다(열쇠가 없으면 멈춘다) */
-const rep = loadFull(ROOT, V2);
+const rep = JSON.parse(readFileSync(join(ROOT, `data/reports_v2/${V2}.json`), "utf8"));
 const pick = (v, l) => (v && typeof v === "object" ? v[l] : (l === "ko" ? v : "")) || "";
 const head = (s, n = 24) => String(s).replace(/\s+/g, " ").trim().slice(0, n);
 const lockedText = (l) => [
@@ -261,15 +251,13 @@ try {
   for (const remember of [true, false]) {
     const ctx = await ctxOf({ signed: true, remember });
     const { page, errors } = await open(ctx, `/stock/${V2}.html`);
-    await page.waitForSelector("#s04", { timeout: 8000 }).catch(() => {});   /* 회원 전용 구간을 서버(가짜 getReport)에서 받아 그린다 */
     const s = await state(page);
     const tag = remember ? "기억 값이 있는 기기" : "기억 값이 없는 기기(로그인 알림으로 연다)";
     ok(s.signed === true, `${tag} — 로그인 상태 알림(KOS_SIGNED true)`, String(s.signed));
     ok(s.secs === ALL_SECS && !s.card && s.locks === 0, `${tag} — 잠근 절이 모두 그려지고 카드 · 자물쇠가 없다`, s.secs);
     ok(lockedText("ko").every(([, t]) => s.text.includes(t)), `${tag} — 잠근 절의 글이 화면에 있다`);
     ok(s.free === true, `${tag} — 구조화 데이터 isAccessibleForFree true`, String(s.free));
-    /* 자료를 받은 뒤 한 번(회원 전용 구간을 받는 중 — 미리보기와 안내 카드) + 서버에서 받은 뒤 한 번. 로그인 알림 뒤에 다시 그리지 않는다 */
-    if (remember) ok(s.swaps === 2, "기억 값이 있는 기기 — 받는 중 한 번 · 받은 뒤 한 번만 그렸다(로그인 알림 뒤에 다시 그리지 않는다)", `${s.swaps}번`);
+    if (remember) ok(s.swaps === 1, "기억 값이 있는 기기 — 한 번만 그렸다(로그인 알림 뒤에 다시 그리지 않는다)", `${s.swaps}번`);
     ok(errors.length === 0, `${tag} — 페이지 오류 없음`, errors.slice(0, 2).join(" | "));
     await ctx.close();
   }
@@ -289,12 +277,8 @@ try {
   {
     const ctx = await ctxOf();
     const { page, errors } = await open(ctx, `/stock/${V2}.html`);
-    /* 같은 페이지에서 로그인 — 파이어베이스가 사용자를 알게 되고(currentUser) 로그인 알림이 온다 */
-    const tell = (v) => page.evaluate((v) => {
-      if (window.__fakeAuth) window.__fakeAuth.currentUser = v ? { uid: "gate-test-uid", email: "t@example.com", emailVerified: true, providerData: [{ providerId: "google.com" }] } : null;
-      window.KOS_SIGNED = v; window.dispatchEvent(new CustomEvent("kos-auth", { detail: { signedIn: v } }));
-    }, v);
-    await tell(true); await page.waitForSelector("#s04", { timeout: 8000 }).catch(() => {}); await page.waitForTimeout(200);
+    const tell = (v) => page.evaluate((v) => { window.KOS_SIGNED = v; window.dispatchEvent(new CustomEvent("kos-auth", { detail: { signedIn: v } })); }, v);
+    await tell(true); await page.waitForTimeout(200);
     let s = await state(page);
     ok(s.secs === ALL_SECS && !s.card, "로그인하면 새로 고치지 않아도 열린다", s.secs);
     const n = s.swaps;
@@ -315,56 +299,6 @@ try {
     const s = await state(page);
     ok(!s.card && s.locks === 0 && s.secs.split(",").length >= 6, "잠그지 않는다 — 모든 절이 있다", s.secs);
     ok(errors.length === 0, "페이지 오류 없음", errors.slice(0, 2).join(" | "));
-    await ctx.close();
-  }
-
-  console.log("\n⑪ 회원 전용 구간은 서버에서 받는다(2026-12-03) — 공개 파일에는 없다 · 실패 · 다시 시도 · 자동 수집 제한 · 영어");
-  {
-    const ctx0 = await ctxOf({ js: false });
-    const pub = await (await ctx0.request.get(BASE + `/data/reports_v2/${V2}.json`)).json();
-    const GK = ["earnings", "industry", "outlook", "valuation_comment", "bull", "bear", "risks", "checkpoints", "verdict"];
-    ok(GK.every((k) => !(k in pub)) && !!pub.gated && !!pub.teaser, "공개 파일(data/reports_v2)에 회원 전용 구간이 없고 미리보기 · 지문만 있다",
-       GK.filter((k) => k in pub).join(","));
-    await ctx0.close();
-  }
-  {
-    let failing = true;
-    const ctx = await ctxOf({ signed: true, remember: true, gated: { fail: () => failing } });
-    const { page, errors } = await open(ctx, `/stock/${V2}.html`);
-    let s = await state(page);
-    const wait = await page.evaluate(() => { const c = document.getElementById("gateWait"); return c ? { h3: c.querySelector("h3").textContent, retry: !!c.querySelector("#gateRetry") } : null; });
-    ok(!!wait && wait.retry && /불러오지 못했습니다/.test(wait.h3) && s.secs === FREE_SECS && !s.card,
-       "서버가 주지 못하면 — 미리보기와 '리포트를 불러오지 못했습니다' 카드 · 다시 시도 단추(가입 카드가 아니다)", JSON.stringify(wait));
-    ok(lockedText("ko").every(([, t]) => !s.text.includes(t)), "  그때 잠긴 절의 글은 화면에 없다");
-    failing = false;
-    await page.click("#gateRetry");
-    await page.waitForSelector("#s04", { timeout: 8000 }).catch(() => {});
-    s = await state(page);
-    ok(s.secs === ALL_SECS && !(await page.$("#gateWait")) && lockedText("ko").every(([, t]) => s.text.includes(t)), "다시 시도하면 받아서 모두 그린다", s.secs);
-    ok(errors.length === 0, "페이지 오류 없음", errors.slice(0, 2).join(" | "));
-    await ctx.close();
-  }
-  {
-    const ctx = await ctxOf({ signed: true, remember: true, gated: { busy: () => true } });
-    const { page } = await open(ctx, `/stock/${V2}.html`);
-    const t = await page.evaluate(() => (document.getElementById("gateWait") || {}).innerText || "");
-    ok(/열람이 잠시 제한되었습니다/.test(t) && /다시 시도/.test(t), "자동 수집 제한(서버가 거절) — '열람이 잠시 제한되었습니다' · 다시 시도", t.replace(/\s+/g, " ").slice(0, 80));
-    await ctx.close();
-  }
-  {
-    const ctx = await ctxOf({ signed: true, remember: true, gated: { fail: () => true } });
-    const { page, errors } = await open(ctx, `/en/stock/${V2}.html`);
-    const t = await page.evaluate(() => (document.getElementById("gateWait") || {}).innerText || "");
-    ok(/Could not load the report/.test(t) && /Try again/.test(t) && !/[가-힣]/.test(t), "영어 — 실패 카드도 영어", t.replace(/\s+/g, " ").slice(0, 80));
-    ok(errors.length === 0, "영어 — 페이지 오류 없음", errors.slice(0, 2).join(" | "));
-    await ctx.close();
-  }
-  {
-    const before = gatedHits.length;
-    const ctx = await ctxOf({ signed: false });
-    const { page } = await open(ctx, `/stock/${V2}.html`);
-    await page.waitForTimeout(400);
-    ok(gatedHits.length === before, "로그인하지 않은 사람은 서버에 묻지 않는다", `${gatedHits.length - before}번`);
     await ctx.close();
   }
 

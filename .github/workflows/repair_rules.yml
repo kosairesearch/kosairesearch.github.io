@@ -43,13 +43,6 @@ jobs:
       - name: 패키지 설치
         run: pip install -r requirements.txt
 
-      # 회원 전용 구간(실적 분석 ~ 종합 의견)은 공개 파일에 없고 봉인돼 있다(2026-12-03 · scripts/report_store.py) — 열쇠를 받아
-      # 다음 단계들이 REPORTS_KEY 로 쓴다(실행 기록에서는 가린다).
-      - name: 🔑 리포트 열쇠 받기
-        env:
-          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
-        run: python scripts/report_store.py key-env
-
       - name: 1) 대상 세기
         run: |
           set -o pipefail
@@ -84,17 +77,9 @@ jobs:
         run: |
           git config --global user.email "bot@kosairesearch.github.io"
           git config --global user.name "KOS ai Bot"
-          git add data/reports_v2 data/reports_v2_sealed data/reports
+          git add data/reports_v2 data/reports
           git commit -m "✏️ 리포트 표현 교정(${{ inputs.rule }}) $(TZ='Asia/Seoul' date +'%Y-%m-%d %H:%M KST')" || { echo "변경 없음"; exit 0; }
           bash scripts/push_main.sh
-
-      # 회원 전용 구간의 서버 사본(Firestore reports_paid — 함수 getReport 가 회원에게 준다)을 main 의 봉인 파일에 맞춘다(2026-12-03).
-      # main 에 올라간 판으로만 맞춘다 — 올리지 못한 글을 서버에 먼저 내지 않게. 못 맞추면 워치독이 다시 맞춘다.
-      - name: 🔐 회원 전용 구간 서버 사본 맞추기
-        if: ${{ always() && github.ref == 'refs/heads/main' }}
-        env:
-          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
-        run: bash scripts/publish_main.sh
 
       # 수동 실행은 워치독의 workflow_run 대상이 아니다 — 고친 글이 있으면 정리(목록 · 종목 페이지 · 첫 화면 숫자)를 직접 부른다
       - name: 6) 리포트 목록 정리 요청(워치독 · 정리만)

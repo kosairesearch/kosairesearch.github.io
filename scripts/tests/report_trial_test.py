@@ -46,9 +46,7 @@ CONTENT_KEYS = ("title", "lead", "keypoints", "business", "earnings", "industry"
 
 
 def stored(tk):
-    """저장된 리포트 전체 — 회원 전용 구간은 봉인돼 있다(2026-12-03) · 풀어서 합친다(열쇠가 없으면 멈춘다)."""
-    import report_store
-    return report_store.read(v2.OUT_DIR / f"{tk}.json")
+    return json.loads((v2.OUT_DIR / f"{tk}.json").read_text(encoding="utf-8"))
 
 
 def fake_message(tk, text=None, usage=None, stop="end_turn"):

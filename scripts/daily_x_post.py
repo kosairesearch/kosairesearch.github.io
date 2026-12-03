@@ -179,8 +179,7 @@ def t2(node, lang="en"):
 def build_brief(stock):
     """Claude에 넘길 종목 브리프(한국어) — 당일 급등 + 리포트 본문 + 시세 스냅샷."""
     tk = stock["ticker"]
-    import report_store   # 회원 전용 구간은 봉인돼 있다(2026-12-03) — 풀어서 합친다(열쇠가 없으면 멈춘다)
-    rp = report_store.read(ROOT / "data" / "reports_v2" / f"{tk}.json")
+    rp = json.loads((ROOT / "data" / "reports_v2" / f"{tk}.json").read_text(encoding="utf-8"))
     val = loadjs("data/valuation.js", "window.KOS_VALUATION")["stocks"].get(tk, {})
     p = stock.get("price")
     eps, bps, dps = val.get("eps"), val.get("bps"), val.get("dps")

@@ -61,7 +61,6 @@ import number_spacing       # 저장 직전 금액 표기 통일(79조3,187억�
 import fix_hanja             # 본문에 섞인 한자를 한글로(모델이 '전년比' 처럼 쓴다)
 import check_valuation       # 종목별 항등식 — 숫자가 깨진 종목은 글을 쓰지 않는다
 import _reports_state as S   # skip·hold·fail 마커 · 배치 상태 파일 · 갱신 기준일
-import report_store          # 회원 전용 구간 봉인 — 저장은 report_store.save_file 로만(2026-12-03)
 
 OUT_DIR = S.OUT_DIR
 BATCH_DIR = S.BATCH_DIR
@@ -3407,8 +3406,8 @@ def collect(cl, as_of, state):
                     f"저장하지 않음 ({n}번째 실패) — [{h0['section']}] {h0['match']!r} · {h0['sentence'][:60]}")
                 continue
 
-            # 회원 전용 구간(실적 분석 ~ 종합 의견)은 공개 파일에 쓰지 않는다 — 봉인해 옆 폴더에 둔다(2026-12-03 · report_store)
-            report_store.save_file(OUT_DIR / f"{tk}.json", rep)
+            (OUT_DIR / f"{tk}.json").write_text(
+                json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
             S.clear_fail(tk)
             S.clear_hold(tk)
             done.append(tk)

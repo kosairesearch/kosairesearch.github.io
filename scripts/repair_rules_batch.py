@@ -33,7 +33,6 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import check_report_text as C  # noqa: E402
-import report_store as RS      # noqa: E402 — 회원 전용 구간 봉인(2026-12-03)
 
 STATE = Path(os.getenv("REPAIR_STATE", "/tmp/repair_rules_state.json"))
 WAIT_SEC = int(os.getenv("REPAIR_WAIT_SEC", str(4 * 3600)))
@@ -60,17 +59,8 @@ def report_files(root=None):
 
 
 def load(f):
-    """리포트 파일 → (전체 리포트, 원래 글). 새 형식은 회원 전용 구간이 봉인돼 있어(2026-12-03) 풀어서 합친다 — 열쇠가 없으면 멈춘다."""
     text = f.read_text(encoding="utf-8")
-    return (RS.read(f) if f.parent.name == "reports_v2" else json.loads(text)), text
-
-
-def write(f, rep, text):
-    """고친 리포트를 쓴다 — 새 형식은 나눠서(공개 파일에 회원 전용 구간을 쓰지 않는다 · report_store.save), 옛 형식은 원래 꼴 그대로."""
-    if f.parent.name == "reports_v2":
-        RS.save_file(f, rep)
-    else:
-        f.write_text(dump_like(rep, text), encoding="utf-8")
+    return json.loads(text), text
 
 
 def dump_like(obj, text):
@@ -305,7 +295,7 @@ def cmd_apply(cl, state=None):
             why_skip[key] = why_skip.get(key, 0) + 1
             log(f"  · 건너뜀 {cid} — {why}")
             continue
-        write(f, rep2, text)
+        f.write_text(dump_like(rep2, text), encoding="utf-8")
         saved.append(f.stem)
         left += len(RULES[rule](rep2))
     usd = sum(use[k] * PRICE[k] for k in use) / 1e6

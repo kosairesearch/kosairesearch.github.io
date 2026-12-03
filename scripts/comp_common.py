@@ -336,9 +336,6 @@ PAGE_SCRIPTS = {
 MEMBERSHIP_JS = ('paywall.js', 'checkout.js', 'subscription-api.js', 'payment-config.js', 'demo-backend.js')
 MEMBERSHIP_PAGES = ('pricing.html', 'checkout.html', 'billing.html')
 LIVE_PAGE_SCRIPTS = {k: [m for m in v if m not in MEMBERSHIP_JS] for k, v in PAGE_SCRIPTS.items() if k not in MEMBERSHIP_PAGES}
-# 실사이트 종목 페이지 — 회원 전용 구간(실적 분석 ~ 종합 의견)은 공개 파일에 없어 로그인 회원이면 서버에서 받는다(report-access.js ·
-# 2026-12-03 CLAUDE.md '회원 전용 구간을 공개 파일에서 뺐다'). 스테이징은 paywall.js 가 같은 일을 한다.
-LIVE_PAGE_SCRIPTS['stock.html'] = ['report-access.js'] + LIVE_PAGE_SCRIPTS['stock.html']
 
 # STAGING 띠 — 맨 위에 붙어 있고(sticky) 높이를 --kos-bar-h 로 넘긴다. 헤더(50)·메뉴(49) 위, 확인 창(80) 아래. staging/tests/layout.test.mjs 가 잰다.
 STAGING_BAR = '''<div class="kos-staging-bar">

@@ -22,7 +22,6 @@ import { readFile, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
-import { routeGated, installReportFake, loadFull } from "./lib/gated.mjs";
 
 let chromium;
 try { ({ chromium } = await import("playwright-core")); }
@@ -44,8 +43,7 @@ for (const f of await readdir(join(ROOT, "data/reports_v2"))) {
   const tk = f.slice(0, 6);
   if (!existsSync(join(ROOT, "stock", tk + ".html"))) continue;
   let r;
-  /* 회원 전용 구간(체크포인트 · 위험 요인)은 봉인돼 있다(2026-12-03) — 풀어서 고른다(열쇠가 없으면 멈춘다) */
-  try { r = loadFull(ROOT, tk); } catch (e) { if (/열쇠/.test(String(e && e.message))) throw e; continue; }
+  try { r = JSON.parse(await readFile(join(ROOT, "data/reports_v2", f), "utf8")); } catch (e) { continue; }
   for (const lang of ["ko", "en"]) {
     const w = Math.max(0, ...(r.checkpoints || []).map((c) => String((c && c.when && c.when[lang]) || "").length));
     const k = Math.max(0, ...(r.risks || []).map((c) => String((c && c.cat && c.cat[lang]) || "").length));
@@ -121,9 +119,6 @@ const ctx = await browser.newContext({ viewport: { width: WIDTHS[0], height: 900
 /* 로그인한 회원의 화면으로 잰다 — 리포트 열람 방법 변경(2026-12-03 시행) 뒤 체크포인트 · 위험 요인은 회원에게만 그려진다. 바깥 요청
    (파이어베이스)을 막아 로그인 확인이 오지 않으므로 기억 값(kos-signed)으로 회원 화면을 그린다. 잠금 카드 쪽 화면은 access-gate.test 가 본다 */
 await ctx.addInitScript(() => { try { localStorage.setItem("kos-signed", "1"); } catch (e) {} });
-/* 회원 전용 구간은 서버에서 받는다(2026-12-03) — 파이어베이스를 막았으니 받는 길(window.KOSReport)을 세우고 저장소의 봉인을 풀어 답한다 */
-await installReportFake(ctx);
-await routeGated(ctx, ROOT);
 const page = await ctx.newPage();
 await page.route(new RegExp("^(?!" + BASE.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&") + ")"), (r) => r.abort());
 const settle = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 30)))));
@@ -131,7 +126,6 @@ async function open(p) {
   await page.setViewportSize({ width: WIDTHS[0], height: 900 });
   await page.goto(BASE + p, { waitUntil: "load" });
   await page.waitForFunction(() => { const g = document.getElementById("page"); return !g || g.hasAttribute("data-tier"); }, null, { timeout: 15000 }).catch(() => {});
-  await page.waitForFunction(() => !document.getElementById("gateWait"), null, { timeout: 8000 }).catch(() => {});   /* 회원 전용 구간을 받은 뒤 */
   await page.evaluate(() => document.fonts.ready);
 }
 
