@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="i18n.js?v=8cac23cd"></script>
-<script type="module" src="demo-backend.js?v=1988819f"></script>
+<script type="module" src="demo-backend.js?v=b18626e0"></script>
 <script src="analytics.js?v=ed47f609"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
@@ -677,7 +677,7 @@ function statsH(st){
   return {html:html, note:note};
 }
 
-/* ── 본문 v2 — 13개 절. 앞 셋과 참고 출처는 무료, 04~12 는 구독 구간(scripts/report_split.py 의 PAID_KEYS) ── */
+/* ── 본문 v2 — 13개 절. 앞 셋과 참고 출처는 무료, 04~12 는 회원 전용 구간(scripts/report_store.py 의 GATED_KEYS — 공개 파일에 없다 · 2026-12-03) ── */
 function v2Parts(){
   var q=REP.quant||{}, val=q.valuation||{};
   var annual=(q.annual||[]).slice().sort(function(a,b){ return a.year-b.year; }), quarterly=q.quarterly||[];
@@ -707,13 +707,16 @@ function v2Parts(){
   };
 }
 function bodyV2(){
-  var P=v2Parts(), locked=paywalled();
+  /* wait — 로그인 회원인데 회원 전용 구간이 아직 없다(공개 파일에 없다 · 서버에서 받는 중이거나 받지 못함). 미리보기와 안내 카드를 둔다 */
+  var P=v2Parts(), locked=paywalled(), wait=!locked&&needGated();
   var sec=function(s){ return secH(s[0],s[1],s[2],s[3],s[4]); };
   var html=P.free.map(sec).join('');
   if(locked) html+=lockBlock(teaserPane(P));
+  else if(wait) html+=waitBlock(teaserPane(P));
   else html+=ACCESS_NOTE+P.paid.map(sec).join('');
   html+=P.tail.map(sec).join('');
-  return {titles:SECTIONS_V2, html:html, locked:locked?P.paid.map(function(s){ return s[0]-1; }):[]};
+  if(wait) setTimeout(getGated,0);
+  return {titles:SECTIONS_V2, html:html, gate:locked, locked:(locked||wait)?P.paid.map(function(s){ return s[0]-1; }):[]};
 }
 /* 옛 형식(v1) — 재무 수치·체크포인트가 없다. 있는 절만 그린다(stock_page._body_v1). 잠그지 않는다. */
 function bodyV1(){
@@ -731,6 +734,7 @@ function bodyV1(){
    스테이징은 기본이 잠금(FORCE_LOCK) — ?paywall=0 으로 끈다. */
 var PAID=null, _lockOff=null, _lockWait=false, FORCE_LOCK=(qp('paywall')!=='0');
 function paywalled(){ return TIER==='v2' && !PAID && (FORCE_LOCK || (REP&&REP.hasPaid===true)); }
+function needGated(){ return false; } function waitBlock(){ return ''; } function getGated(){}   /* 구독 잠금이 받는다(wireLock · fetchPaid) */
 function nextParam(){ var page=location.pathname.split('/').pop()||'stock.html'; return encodeURIComponent(page+(location.search||'')); }
 
 /* 미리보기 — 잠긴 첫 절의 제목과 앞 문단들만 실제 글로 보여 준다(.tz-fade 가 열두 줄에서 자르고 옅어지게 한다).
@@ -772,6 +776,7 @@ function deriveTeaser(){
    이어지는 것으로 읽힌다(첫 문단이 '연간 흐름은 뚜렷하다.' 처럼 한 줄이어도). 본문에서 가져올 때는 절의 마지막 문단을 늘 남긴다 —
    실적 분석이 짧은 리포트(600자대 · 26편)가 미리보기에 통째로 실리지 않게. 산문 절만 — 요인 · 리스크 · 일정은 쓰지 않는다. */
 function tzLead(key,t){
+  if(t&&Array.isArray(t.lead)) return t.lead.slice();   /* 봉인한 리포트 — 공개 파일에 화면과 같은 자르기로 미리 잘라 둔 앞 문단(scripts/report_store.py teaser) */
   var own=!(t&&t.lead), txt=String(pk(own?(TZ_PROSE.indexOf(key)<0?'':REP[key]):t.lead));
   var all=[], out=[], n=0, budget=3*(/[가-힣]/.test(txt)?PARA_KO:PARA_EN);
   txt.split(/\n\n+/).forEach(function(b){ chunkPara(b.trim()).forEach(function(c){ if(c) all.push(c); }); });
@@ -781,7 +786,8 @@ function tzLead(key,t){
 }
 /* 잠긴 절 04~12 중 첫 절 하나만 그린다. 절 번호는 열렸을 때와 같아야 목차가 흔들리지 않는다. */
 function teaserPane(P){
-  var tz=REP.teaser; if(!tz||!tz.length) tz=deriveTeaser();
+  var tz=REP.teaser; if(tz&&!Array.isArray(tz)) tz=tz[EN()?'en':'ko'];   /* 공개 파일의 teaser 는 말마다 따로다(글자 수가 말마다 다르다) */
+  if(!tz||!tz.length) tz=deriveTeaser();
   var byKey={}; (tz||[]).forEach(function(t){ byKey[t.k]=t; });
   var h='', chars=0, names=[];
   P.paid.forEach(function(s){
@@ -932,7 +938,7 @@ function render(){
   if(LOADED){
     if(REP){
       var b=(TIER==='v2')?bodyV2():bodyV1(), t=tocH(b.titles,b.locked);
-      locked=b.locked.length>0; _gated=locked;
+      locked=b.locked.length>0; _gated=!!b.gate;
       h+='<div class="body"><aside class="toc" id="toc">'+t.toc+'</aside><div class="content"><div class="chips-mark" id="chipsMark"></div><div class="chips-bar" id="chipsBar"><nav class="chips" id="chips">'+t.chips+'</nav></div>'
         +b.html+'<p class="rdate">리포트 작성 '+esc(REP.reportDate)+' · 데이터 기준 '+fdate(REP.dataDate)+'</p><p class="disc">'+DISC+'</p>'+peersH(st)+'</div></div>';
     }

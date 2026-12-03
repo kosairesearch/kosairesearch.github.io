@@ -96,6 +96,14 @@ jobs:
           cache: 'pip'
       - run: pip install -r requirements.txt
 
+      # 회원 전용 구간(체크포인트 · 강세 · 약세 — 브리핑 재료)은 봉인돼 있다(2026-12-03 · scripts/report_store.py). 열쇠를 받으면 재료에
+      # 넣고, 받지 못해도 브리핑은 그 재료 없이 나간다(brief_data.load_report 가 공개 칸만 쓴다).
+      - name: 🔑 리포트 열쇠 받기
+        continue-on-error: true
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: python scripts/report_store.py key-env
+
       # ① 장이 열리는 날인가. 안 열리면 여기서 끝낸다 — API 도 부르지 않고
       #    페이지도 건드리지 않는다. 워크플로는 초록으로 끝난다(주말마다 붉은
       #    X 가 뜨면 정작 봐야 할 실패와 구분이 안 된다).

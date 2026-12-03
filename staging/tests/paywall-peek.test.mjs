@@ -28,6 +28,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadFull } from "../../scripts/report_store.mjs";
 
 let chromium;
 try { ({ chromium } = await import("playwright-core")); }
@@ -94,10 +95,13 @@ async function open({ w, theme = "light", lang = "ko", css = [], tk = "005930", 
   await ctx.addInitScript(([th, lg]) => { try { localStorage.setItem("kos-theme", th); localStorage.setItem("theme", th); if (lg === "en") localStorage.setItem("kos-lang", "en"); } catch (e) {} }, [theme, lang]);
   const page = await ctx.newPage();
   await page.route(new RegExp("^(?!" + BASE.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&") + ")"), (r) => r.abort());
-  if (strip) await page.route(new RegExp(`/data/reports_v2/${tk}\\.json`), async (r) => {   // 산문 절 넷의 글을 뺀 리포트
-    const res = await r.fetch(), j = await res.json();
-    for (const k of ["earnings", "industry", "outlook", "valuation_comment"]) delete j[k];
-    await r.fulfill({ response: res, body: JSON.stringify(j) });
+  /* 회원 전용 구간은 공개 파일에 없다(2026-12-03 · scripts/report_store.py 봉인). 잠금을 푼 화면(?paywall=0)은 저장소의 봉인을 풀어
+     전체 리포트를 준다(서버에서 받은 것과 같다). strip — 산문 절 넷의 글을 뺀 리포트(공개 파일의 미리보기 teaser 도 뺀다 · 화면이 리포트에서
+     미리보기를 만드는 길). 잠긴 화면(그 밖)은 공개 파일 그대로 — 공개 파일의 teaser 로 그리는 진짜 길이다. */
+  if (unlocked || strip) await page.route(new RegExp(`/data/reports_v2/${tk}\\.json`), async (r) => {
+    const j = loadFull(ROOT, tk);
+    if (strip) for (const k of ["earnings", "industry", "outlook", "valuation_comment"]) delete j[k];
+    await r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(j) });
   });
   await page.goto(`${BASE}/staging/stock.html?ticker=${tk}${unlocked ? "&paywall=0" : ""}`, { waitUntil: "load" });
   if (unlocked) {

@@ -42,6 +42,13 @@ jobs:
           cache: 'pip'
       - run: pip install -r requirements.txt
 
+      # 회원 전용 구간(실적 분석 ~ 종합 의견)은 공개 파일에 없고 봉인돼 있다(2026-12-03 · scripts/report_store.py) — 열쇠를 받아
+      # 다음 단계들이 REPORTS_KEY 로 쓴다(실행 기록에서는 가린다).
+      - name: 🔑 리포트 열쇠 받기
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: python scripts/report_store.py key-env
+
       - name: 리포트 비용 시험 (배치 · 저장 안 함)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

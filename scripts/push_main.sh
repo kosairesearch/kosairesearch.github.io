@@ -64,6 +64,16 @@ finish_rebase() {
   return 0
 }
 
+# 회원 전용 구간(실적 분석 ~ 종합 의견 · 2026-12-03)이 공개 파일(data/reports_v2)에 든 커밋은 올리지 않는다 — 봉인
+# (scripts/report_store.py save)을 거치지 않고 쓴 리포트다. 올리면 공개 저장소와 사이트에 그 글이 나간다. 고쳐서 다시 돌릴 일이라
+# 재시도하지 않고 실패로 끝낸다(지키는 검사 push_main_test ④). report_store.py 가 없는 저장소(시험)에서는 보지 않는다.
+leak_guard() {
+  local here
+  here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  [ -f "$here/report_store.py" ] || return 0
+  python3 "$here/report_store.py" guard --since origin/main
+}
+
 for i in $(seq 1 "$tries"); do
   git fetch -q origin main || true
   if ! git rebase -X theirs -X no-renames origin/main; then
@@ -73,6 +83,10 @@ for i in $(seq 1 "$tries"); do
       nap "$i"
       continue
     fi
+  fi
+  if ! leak_guard; then
+    echo "::error::회원 전용 구간이 공개 파일에 들어간 리포트가 있어 main 에 올리지 않는다 — scripts/report_store.py strip 으로 봉인한 뒤 다시"
+    exit 1
   fi
   if git push origin HEAD:main; then
     exit 0
