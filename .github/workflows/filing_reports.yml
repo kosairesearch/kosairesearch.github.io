@@ -33,6 +33,13 @@ jobs:
           cache: 'pip'
       - run: pip install -r requirements.txt
 
+      # 회원 전용 구간(실적 분석 ~ 종합 의견)은 공개 파일에 없고 봉인돼 있다(2026-12-03 · scripts/report_store.py) — 열쇠를 받아
+      # 다음 단계들이 REPORTS_KEY 로 쓴다(실행 기록에서는 가린다).
+      - name: 🔑 리포트 열쇠 받기
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: python scripts/report_store.py key-env
+
       - name: 최신 시세 갱신
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
@@ -114,6 +121,14 @@ jobs:
           git commit --allow-empty -m "🗓️ 공시 트리거 리포트 $(TZ='Asia/Seoul' date +'%Y-%m-%d %H:%M KST')"
           # 받아 합치기 · 충돌 · 재시도 · 실패 처리는 공용 단계가 한다(scripts/push_main.sh · 2026-11-13).
           bash scripts/push_main.sh
+
+      # 회원 전용 구간의 서버 사본(Firestore reports_paid — 함수 getReport 가 회원에게 준다)을 main 의 봉인 파일에 맞춘다(2026-12-03).
+      # main 에 올라간 판으로만 맞춘다 — 올리지 못한 글을 서버에 먼저 내지 않게. 못 맞추면 워치독이 다시 맞춘다.
+      - name: 🔐 회원 전용 구간 서버 사본 맞추기
+        if: ${{ always() && github.ref == 'refs/heads/main' }}
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: bash scripts/publish_main.sh
 
       # 맡긴 배치(본 배치 · 교정 배치)를 받으러 배치 회수를 곧바로 부른다(2026-11-18). 회수 예약(30분마다)이 실제로는 몇 시간에 한 번만
       # 돌아, 11/17 01:50 에 맡긴 교정 53편이 그 뒤 몇 시간 동안 저장되지 않았다. 회수는 배치가 끝날 때까지 45분까지 기다렸다 받는다.

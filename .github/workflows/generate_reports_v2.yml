@@ -56,6 +56,13 @@ jobs:
       - name: 의존성 설치
         run: pip install -r requirements.txt
 
+      # 회원 전용 구간(실적 분석 ~ 종합 의견)은 공개 파일에 없고 봉인돼 있다(2026-12-03 · scripts/report_store.py) — 열쇠를 받아
+      # 다음 단계들이 REPORTS_KEY 로 쓴다(실행 기록에서는 가린다).
+      - name: 🔑 리포트 열쇠 받기
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: python scripts/report_store.py key-env
+
       - name: 백필 진행 측정(시작)
         id: before
         run: |
@@ -124,7 +131,7 @@ jobs:
           #
           # 전역 파일(reports-index.js·index.json·run.log)은 커밋하지 않아 rebase 충돌이
           # 없다. reports-index.js 는 워치독의 reindex(단일 직렬)가 재생성한다.
-          for p in data/reports_v2 data/reports_v2_skip data/reports_v2_hold data/reports_v2_fail \
+          for p in data/reports_v2 data/reports_v2_sealed data/reports_v2_skip data/reports_v2_hold data/reports_v2_fail \
                    data/batches_v2 data/dart_quota_exhausted data/anthropic_credit_exhausted \
                    data/_debug_eps.txt; do
             [ -e "$p" ] && git add -A "$p"
@@ -153,6 +160,14 @@ jobs:
           else
             echo "새로 쓴 리포트 없음 — 정리 요청 안 함"
           fi
+
+      # 회원 전용 구간의 서버 사본(Firestore reports_paid — 함수 getReport 가 회원에게 준다)을 main 의 봉인 파일에 맞춘다(2026-12-03).
+      # main 에 올라간 판으로만 맞춘다 — 올리지 못한 글을 서버에 먼저 내지 않게. 못 맞추면 워치독이 다시 맞춘다.
+      - name: 🔐 회원 전용 구간 서버 사본 맞추기
+        if: ${{ always() && github.ref == 'refs/heads/main' }}
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: bash scripts/publish_main.sh
 
       # 맡긴 배치(본 배치 · 교정 배치)를 받으러 배치 회수를 곧바로 부른다(2026-11-18 · 공시 트리거와 같다). 회수 예약(30분마다)이 실제로는
       # 몇 시간에 한 번만 돈다. 회수는 배치가 끝날 때까지 45분까지 기다렸다 받는다. 청크 여럿이 불러도 회수 실행 순서가 하나로 줄인다.

@@ -136,7 +136,8 @@ def take(br, url, shots, prefix, route=None, css=None, lang="ko"):
 
 
 def report(br, base, langs):
-    d = json.load(open(os.path.join(ROOT, "data", "reports_v2", f"{TK}.json"), encoding="utf-8"))
+    import report_store   # 회원 전용 구간은 봉인돼 있다(2026-12-03) — 풀어서 검사한다(열쇠가 없으면 멈춘다)
+    d = report_store.read(os.path.join(ROOT, "data", "reports_v2", f"{TK}.json"))
     bad = CR.defects(d) or CR.check(d)
     if bad:
         sys.exit(f"{TK} 리포트가 검사에 걸려 찍지 않는다: {bad}")

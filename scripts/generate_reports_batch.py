@@ -587,7 +587,7 @@ def collect(cl, as_of):
                 log(f"  · ⚠️ {tk} 불완전(잘림 의심 · 중단 사유 {why}) — 건너뜀, 기존 유지")
                 d = diagnose(result.result.message)
                 log(f"    사정: JSON {d.get('json')} · 필수 항목 {d.get('need')} · 표시 {d.get('markers')}개"
-                    + (f" · 깨진 곳 …{d['near']}…" if d.get("near") else ""))
+                    + (f" · 깨진 곳 …{_skeleton(d['near'])}…" if d.get("near") else ""))   # 글자는 가리고 꼴만(실행 기록은 공개)
                 continue
             srcs = g.collect_sources(result.result.message)
             if srcs:
@@ -729,9 +729,21 @@ def collect_pending(cl, as_of):
     collect(cl, as_of)
 
 
+def _skeleton(t):
+    """깨진 글의 둘레를 공개 실행 기록에 찍을 때 — 글자는 가리고 JSON 의 꼴만(report_store.skeleton · 2026-12-03)."""
+    try:
+        import report_store
+        return report_store.skeleton(t)
+    except Exception:                                    # noqa: BLE001 — 가리지 못하면 찍지 않는다
+        return "(가림)"
+
+
 def dump(cl):
     """회수한 배치의 결과를 다시 읽어 종목마다 사정(diagnose)과 글의 끝부분을 찍는다. 모델을 부르지 않는다 — 결과 조회는
-    무료다. 대상은 REPORT_TICKERS(비우면 저장하지 못한 종목 — data/new_listing_fail.json), 배치는 DUMP_BATCH_ID(비우면 상태 파일)."""
+    무료다. 대상은 REPORT_TICKERS(비우면 저장하지 못한 종목 — data/new_listing_fail.json), 배치는 DUMP_BATCH_ID(비우면 상태 파일).
+    글의 끝부분은 DUMP_SHOW_TEXT=1 일 때만 찍는다 — 작업 파일은 key(세션의 공개 열쇠)를 넣은 실행에서만 켜고 출력을 잠근다
+    (리포트 글은 회원 전용 구간이고 실행 기록은 공개다 · 2026-12-03)."""
+    show_text = os.getenv("DUMP_SHOW_TEXT", "") == "1"
     st = json.loads(STATE_JS.read_text(encoding="utf-8")) if STATE_JS.exists() else {}
     bid = os.getenv("DUMP_BATCH_ID", "").strip() or st.get("batch_id")
     want = [t for t in os.getenv("REPORT_TICKERS", "").replace(" ", "").split(",") if t] or sorted(load_fails())
@@ -747,8 +759,9 @@ def dump(cl):
             continue
         log(f"### {tk}")
         for k, v in diagnose(r.result.message).items():
-            log(f"  · {k}: {v}")
-        log("  · 끝 400자: " + g.extract_text(r.result.message)[-400:].replace("\n", "⏎"))
+            log(f"  · {k}: {v if (show_text or k != 'near') else _skeleton(v)}")
+        if show_text:
+            log("  · 끝 400자: " + g.extract_text(r.result.message)[-400:].replace("\n", "⏎"))
     missing = [t for t in want if t not in seen]
     if missing:
         log(f"- 이 배치에 없는 종목: {','.join(missing)}")

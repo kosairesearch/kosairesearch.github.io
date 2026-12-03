@@ -46,7 +46,9 @@ CONTENT_KEYS = ("title", "lead", "keypoints", "business", "earnings", "industry"
 
 
 def stored(tk):
-    return json.loads((v2.OUT_DIR / f"{tk}.json").read_text(encoding="utf-8"))
+    """저장된 리포트 전체 — 회원 전용 구간은 봉인돼 있다(2026-12-03) · 풀어서 합친다(열쇠가 없으면 멈춘다)."""
+    import report_store
+    return report_store.read(v2.OUT_DIR / f"{tk}.json")
 
 
 def fake_message(tk, text=None, usage=None, stop="end_turn"):
@@ -230,8 +232,26 @@ wf = (ROOT / ".github" / "workflows" / "report_trial.yml").read_text(encoding="u
 ok("workflow_dispatch" in wf and "schedule" not in wf and "contents: read" in wf and "git push" not in wf
    and "git commit" not in wf, "수동 실행 · 읽기 권한 · 커밋 없음")
 ok(wf.count("secrets.ANTHROPIC_API_KEY") == 1 and "scripts/report_trial.py" in wf, "시험 단계에만 모델 열쇠를 넘긴다")
-ok("actions/upload-artifact" in wf and wf.count("inputs.save == '1'") == 3 and "runner.temp" in wf
-   and "BEGIN-TRIAL-TGZ" in wf, "시험 글 첨부 · 기록 묶음은 save 를 켰을 때만 · 저장소 밖 폴더에서")
+# 시험 글은 회원 전용 구간과 같은 글이고 실행 기록 · 첨부는 공개다(2026-12-03 사장 "숨겨야지") — 첨부로 올리지 않고,
+# 본문(show) · 묶음(save)은 key(세션의 공개 열쇠)를 넣은 실행만 잠가 찍는다. key 가 없으면 show 0 · 묶음 없음.
+import yaml  # noqa: E402
+_y = yaml.safe_load(wf)
+_steps = _y["jobs"]["trial"]["steps"]
+_run = next(x for x in _steps if "scripts/report_trial.py" in (x.get("run") or ""))
+_bun = next((x for x in _steps if "BEGIN-TRIAL-TGZ" in (x.get("run") or "")), {})
+_e = _run.get("env") or {}
+ok("actions/upload-artifact" not in wf and "key" in (_y.get(True) or _y.get("on"))["workflow_dispatch"]["inputs"],
+   "시험 글을 첨부로 올리지 않는다 · key 입력이 있다")
+ok(_e.get("REPORT_TRIAL_SHOW") == "${{ inputs.key != '' && inputs.show || '0' }}"
+   and _e.get("REPORT_TRIAL_SAVE", "").startswith("${{ inputs.key != '' && inputs.save == '1'"),
+   "key 가 없으면 본문을 찍지 않고(show 0) 묶음을 만들지 않는다")
+_r = _run["run"]
+ok(_r.index('if [ -z "$KEY" ]') < _r.index("exec python3 scripts/report_trial.py") < _r.index("marketing_seal.py seal")
+   and '> "$RUNNER_TEMP/trial.txt"' in _r and "marketing_seal.py check" in _r,
+   "key 가 있으면 출력 전부를 파일로 받아 잠가 찍는다(그대로 찍지 않는다)")
+ok("inputs.key != ''" in str(_bun.get("if")) and "marketing_seal.py seal" in (_bun.get("run") or "")
+   and "base64" in (_bun.get("run") or "") and "runner.temp" not in (_bun.get("run") or "").replace("RUNNER_TEMP", ""),
+   "시험 글 묶음은 save · key 를 넣었을 때만 · 잠가서 찍는다")
 
 print("⑧ 시험 글 첨부 — 저장소 밖 폴더에만 쓴다")
 import tempfile  # noqa: E402

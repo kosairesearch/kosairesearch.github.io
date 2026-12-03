@@ -206,7 +206,10 @@ def evaluate(message, cfg, st, q):
 def stored_size(tk):
     """지금 저장된 리포트(지금 설정으로 쓴 글)의 글자 수와 출처 수 — 비교용."""
     try:
-        rep = json.loads((v2.OUT_DIR / f"{tk}.json").read_text(encoding="utf-8"))
+        import report_store   # 회원 전용 구간은 봉인돼 있다(2026-12-03) — 풀어서 글자 수를 센다(열쇠가 없으면 멈춘다)
+        rep = report_store.read(v2.OUT_DIR / f"{tk}.json")
+    except report_store.KeyMissing:
+        raise
     except Exception:                                        # noqa: BLE001
         return None
     ko, en = text_size(rep)

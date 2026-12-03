@@ -536,9 +536,23 @@ try:
     GB.STATE_JS.write_text(json.dumps({"batch_id": "msgbatch_DUMP", "model": "claude-sonnet-5-5", "count": 2}), encoding="utf-8")
     GB.FAIL_JS.write_text(json.dumps({D: {"n": 1, "last": "2026-10-27 17:40", "why": "불완전"}}), encoding="utf-8")
     _fb7 = FakeBatches("ended", [bres(D, text=_broken), bres(E)])
+    os.environ.pop("DUMP_SHOW_TEXT", None)
     _seen = GB.dump(types.SimpleNamespace(messages=types.SimpleNamespace(batches=_fb7)))
     ok(_seen == {D} and any("Expecting" in x for x in _logs) and not any(f"### {E}" in x for x in _logs) and _fb7.reviews == [],
        "dump — 저장하지 못한 종목만 다시 읽어 사정을 찍는다(모델 호출 · 저장 없음)", str(sorted(_seen)))
+    # 리포트 글은 회원 전용 구간이고 실행 기록은 공개다(2026-12-03) — 열쇠 없이 돈 dump 는 글을 찍지 않는다(깨진 자리는 꼴만)
+    _txt7 = "\n".join(_logs)
+    ok("드론" not in _txt7 and "회사는" not in _txt7 and "끝 400자" not in _txt7 and any("near:" in x and '"business"' in x for x in _logs),
+       "dump(열쇠 없음) — 글 끝부분을 찍지 않고 깨진 자리는 글자를 가린 꼴만 찍는다", next((x for x in _logs if "near:" in x), "")[:120])
+    _logs.clear()
+    os.environ["DUMP_SHOW_TEXT"] = "1"
+    try:
+        GB.dump(types.SimpleNamespace(messages=types.SimpleNamespace(batches=FakeBatches("ended", [bres(D, text=_broken)]))))
+    finally:
+        os.environ.pop("DUMP_SHOW_TEXT", None)
+    ok(any("끝 400자" in x and "드론" in x for x in _logs) and any("near:" in x and "드론" in x for x in _logs),
+       "dump(DUMP_SHOW_TEXT=1 — 작업 파일이 key 를 넣은 실행에서만 켜고 잠근다) — 글까지 찍는다")
+    _logs.clear()
     # 회수 때도 버리는 자리에서 사정을 남긴다
     _logs.clear()
     written.clear()
@@ -548,6 +562,9 @@ try:
                        "2026-10-27 17:40")
     ok(D not in written and any("사정: JSON" in x and "Expecting" in x for x in _logs), "회수 — 버리는 글의 사정을 기록에 남긴다",
        next((x for x in _logs if "사정" in x), "")[:120])
+    ok(not any("드론" in x or "회사는" in x for x in _logs) and any("깨진 곳" in x and '"business"' in x for x in _logs),
+       "회수 — 깨진 자리는 글자를 가리고 꼴(따옴표 · 괄호 · 칸 이름)만 찍는다(실행 기록은 공개 · 2026-12-03)",
+       next((x for x in _logs if "깨진 곳" in x), "")[:120])
 finally:
     GB.log = _saved7b
 # 지시문 — 그날 3편은 Sonnet 5.5 가 outlook · bull · bear · risks · verdict 를 빈칸으로 닫고 끝냈다(출력 5천~1만 3천 토큰 ·
@@ -613,6 +630,13 @@ _wfb_t = (HERE.parent.parent / ".github" / "workflows" / "generate_reports_batch
 ok("batch_id" in ((_wfb.get(True) or _wfb.get("on"))["workflow_dispatch"]["inputs"])
    and "DUMP_BATCH_ID: ${{ inputs.batch_id" in _wfb_t,
    "작업 파일 — dump 가 읽을 배치를 고를 수 있다(리포트 v2 배치의 버린 글도 읽는다 · 2026-11-13)")
+_run_b = next((x.get("run") or "" for x in _bs if "generate_reports_batch.py" in (x.get("run") or "")), "")
+_env_b = next((x.get("env") or {} for x in _bs if "generate_reports_batch.py" in (x.get("run") or "")), {})
+ok("key" in ((_wfb.get(True) or _wfb.get("on"))["workflow_dispatch"]["inputs"])
+   and _env_b.get("KEY") == "${{ inputs.mode == 'dump' && inputs.key || '' }}"
+   and _run_b.count("DUMP_SHOW_TEXT=1") == 1 and "marketing_seal.py seal" in _run_b
+   and _run_b.index("DUMP_SHOW_TEXT=1") < _run_b.index("marketing_seal.py seal") and '> "$RUNNER_TEMP/dump.txt"' in _run_b,
+   "작업 파일 — dump 의 글은 key 를 넣은 실행만 켜고, 그 출력을 잠가 찍는다(그대로 찍지 않는다)")
 
 print("⑧ 리포트 작업 직후 정리 — 워치독이 목록 · 지표 표 · 첫 화면 숫자 · 종목 페이지를 곧바로 맞춘다(2026-11-16)")
 # 30분 예약이 실제로는 4~7시간에 한 번만 돌아 새로 쓴 리포트와 상단 지표 줄 · 첫 화면 숫자가 그동안 달랐다.

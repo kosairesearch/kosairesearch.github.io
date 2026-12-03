@@ -1,12 +1,16 @@
 name: 🔎 저장 전 검토 시험 (수동 · 저장 안 함)
 
 # 업종 분석 · 리포트 생성기가 저장 전에 거치는 검토(check_report_text.review)를 지금 사이트에 걸린 글에 시험으로 돌린다.
-# 고침 목록만 실행 기록과 첨부파일로 남기고, 아무것도 저장 · 커밋하지 않는다(2026-10-09).
+# 고침 목록만 실행 기록에 남기고(잠가서 — 아래), 아무것도 저장 · 커밋하지 않는다(2026-10-09).
 #
 #   · sectors — 업종 분석 전부(30편 · 약 $1)
 #   · reports — 고른 리포트, 또는 최근에 쓴 리포트 N편(한 편 3~5센트)
 #
 # 배치로만 보낸다. 리포트 생성기의 검토(REPORT_REVIEW)를 켜기 전에 고침의 품질과 값을 이 잡으로 확인한다.
+#
+# 고침 목록(옛 글 · 새 글)에는 리포트의 회원 전용 구간 글이 들어간다. 이 저장소는 공개라 실행 기록 · 첨부를 누구나 본다(2026-12-03
+# 사장 "숨겨야지"). 그래서 고침 목록은 key(세션의 공개 열쇠 · marketing_seal.py newkey)를 넣은 실행만 잠가서 찍고 첨부로 올리지 않는다.
+# key 가 없으면 머리 · 종목별 고침 수 · 합계만 찍는다. 세션은 python3 scripts/marketing_seal.py open --job <job 번호> 로 연다.
 
 on:
   workflow_dispatch:
@@ -23,6 +27,9 @@ on:
       ref:
         description: '어느 가지의 코드로 돌릴지'
         default: 'main'
+      key:
+        description: '세션 공개 열쇠(marketing_seal.py newkey) — 고침 목록을 잠가 찍는다. 비우면 고침 수 · 합계만'
+        default: ''
 
 jobs:
   replay:
@@ -38,25 +45,36 @@ jobs:
           cache: 'pip'
       - run: pip install -r requirements.txt
 
+      # 회원 전용 구간(실적 분석 ~ 종합 의견)은 공개 파일에 없고 봉인돼 있다(2026-12-03 · scripts/report_store.py) — 열쇠를 받아
+      # 다음 단계들이 REPORTS_KEY 로 쓴다(실행 기록에서는 가린다).
+      - name: 🔑 리포트 열쇠 받기
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: python scripts/report_store.py key-env
+
       - name: 검토 시험 (배치 · 저장 안 함)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TARGET: ${{ inputs.target }}
           TICKERS: ${{ inputs.tickers }}
           RECENT: ${{ inputs.recent }}
+          KEY: ${{ inputs.key }}
         run: |
-          set -o pipefail
+          [ -n "$KEY" ] && python3 scripts/marketing_seal.py check --key "$KEY"
+          out="$RUNNER_TEMP/review_replay.log"
+          st=0
           if [ "$TARGET" = "sectors" ]; then
-            python3 scripts/review_replay.py sectors | tee review_replay.log
+            python3 scripts/review_replay.py sectors > "$out" 2>&1 || st=$?
           elif [ -n "$TICKERS" ]; then
-            python3 scripts/review_replay.py reports $TICKERS | tee review_replay.log
+            python3 scripts/review_replay.py reports $TICKERS > "$out" 2>&1 || st=$?
           else
-            python3 scripts/review_replay.py reports --recent "$RECENT" | tee review_replay.log
+            python3 scripts/review_replay.py reports --recent "$RECENT" > "$out" 2>&1 || st=$?
           fi
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: review-replay
-          path: review_replay.log
-          if-no-files-found: ignore
+          # 글이 없는 줄만 그대로 찍는다 — 머리 · 종목별 고침 수 · 합계 · 오류
+          grep -E '^(## |### |■ |❌|보낼 글)' "$out" || true
+          if [ -n "$KEY" ]; then
+            python3 scripts/marketing_seal.py seal --key "$KEY" --in "$out"
+          else
+            echo "고침 목록(옛 글 · 새 글)은 찍지 않았다 — key 를 넣어 다시 돌리면 잠가 찍는다"
+          fi
+          exit $st

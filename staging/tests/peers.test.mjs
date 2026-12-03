@@ -25,6 +25,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { FUNCTIONS_FAKE, routeGated } from "./lib/gated.mjs";
 
 let chromium;
 try { ({ chromium } = await import("playwright-core")); }
@@ -153,11 +154,12 @@ const FAKE = {
     export function getFirestore(){ return {}; } export function doc(){ return {}; } export function deleteField(){ return {}; }
     export function onSnapshot(r, next){ return () => {}; } export async function getDoc(){ return { exists: () => false, data: () => null }; }
     export async function setDoc(){} export async function updateDoc(){} export async function deleteDoc(){}`,
-  "firebase-functions": `export function getFunctions(){ return {}; } export function httpsCallable(){ return async () => ({ data: {} }); }`,
+  "firebase-functions": FUNCTIONS_FAKE,   /* 회원 전용 구간은 공개 파일에 없다(2026-12-03) — getReport 흉내(lib/gated.mjs) */
 };
 const browser = await chromium.launch({ executablePath: CHROME });
 async function open(path, { width = 1280, height = 900, lang = null } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+  await routeGated(ctx, ROOT);
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (route) => {
     const m = route.request().url().match(/gstatic\.com\/firebasejs\/[\d.]+\/(firebase-[a-z-]+)\.js/);
     if (m && FAKE[m[1]]) return route.fulfill({ status: 200, contentType: "text/javascript", body: FAKE[m[1]] });

@@ -71,6 +71,14 @@ jobs:
       - if: steps.gate.outputs.go == 'true'
         run: pip install -r requirements.txt
 
+      # 회원 전용 구간(실적 분석 ~ 종합 의견)은 공개 파일에 없고 봉인돼 있다(2026-12-03 · scripts/report_store.py) — 열쇠를 받아
+      # 다음 단계들이 REPORTS_KEY 로 쓴다(실행 기록에서는 가린다).
+      - name: 🔑 리포트 열쇠 받기
+        if: steps.gate.outputs.go == 'true'
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: python scripts/report_store.py key-env
+
       # 배치를 맡긴 작업이 곧바로 부른 실행 — 배치가 끝날 때까지 기다렸다 받는다(조회만 · 돈 안 듦).
       - name: 진행 중인 배치를 기다린다
         if: ${{ steps.gate.outputs.go == 'true' && github.event_name == 'workflow_dispatch' }}
@@ -100,7 +108,7 @@ jobs:
           git config user.email "bot@kosairesearch.github.io"
           # 종목별 리포트 · 종목별 마커 · 배치 상태(collected 표시)만 커밋한다.
           # 회수한 배치는 상태 파일에 표시가 남아야 다음 30분에 또 받지 않는다.
-          for p in data/reports_v2 data/batches_v2 data/reports_v2_fail data/reports_v2_hold; do
+          for p in data/reports_v2 data/reports_v2_sealed data/batches_v2 data/reports_v2_fail data/reports_v2_hold; do
             [ -e "$p" ] && git add -A "$p"
           done
           git reset -q data/reports_v2/index.json 2>/dev/null || true
@@ -126,6 +134,14 @@ jobs:
           else
             echo "새로 쓴 리포트 없음 — 정리 요청 안 함"
           fi
+
+      # 회원 전용 구간의 서버 사본(Firestore reports_paid — 함수 getReport 가 회원에게 준다)을 main 의 봉인 파일에 맞춘다(2026-12-03).
+      # main 에 올라간 판으로만 맞춘다 — 올리지 못한 글을 서버에 먼저 내지 않게. 못 맞추면 워치독이 다시 맞춘다.
+      - name: 🔐 회원 전용 구간 서버 사본 맞추기
+        if: ${{ always() && github.ref == 'refs/heads/main' }}
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: bash scripts/publish_main.sh
 
       # 이번 회수가 다음 교정 회차를 주문했으면(영문 · 표현이 다 걸리면 두 번 오간다) 그 답을 받으러 곧바로 다시 온다. 새로 주문한
       # 보정이 없으면 부르지 않는다 — 끝나지 않는 배치에 되풀이하지 않게(남은 것은 예약이 받는다).

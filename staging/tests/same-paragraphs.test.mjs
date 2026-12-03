@@ -19,6 +19,7 @@
      node staging/tests/same-paragraphs.test.mjs
    ============================================================ */
 import { readFileSync, readdirSync } from "node:fs";
+import { fullOf } from "../../scripts/report_store.mjs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -100,7 +101,10 @@ const ko = o => (o && typeof o === "object") ? (o.ko || o.KO || "") : (o || "");
 let bodies = 0, diffs = 0, firstDiff = "";
 for (const f of files) {
   let d;
-  try { d = JSON.parse(readFileSync(join(DIR, f), "utf8")); } catch (e) { continue; }
+  /* 회원 전용 구간(실적 분석 ~ 종합 의견)은 봉인돼 있다(2026-12-03 · scripts/report_store.mjs) — 풀어서 본다. 열쇠가 없으면 멈춘다
+     (공개 칸만 보고 통과하면 잠긴 절의 문단을 견주지 않은 채 지나간다). */
+  try { d = fullOf(ROOT, f.replace(/\.json$/, ""), readFileSync(join(DIR, f), "utf8")); }
+  catch (e) { if (/열쇠/.test(String(e && e.message))) { console.error("  FAIL " + e.message); process.exit(1); } continue; }
   const texts = [];
   for (const k of ["earnings", "industry", "outlook", "valuation_comment", "business", "recent"]) {
     const t = ko(d[k]); if (t) texts.push(t);

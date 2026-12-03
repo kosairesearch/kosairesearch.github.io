@@ -27,6 +27,10 @@ REPO = SCRIPTS.parent
 sys.path.insert(0, str(SCRIPTS))
 
 import repair_rules_batch as R  # noqa: E402
+import os  # noqa: E402
+if not R.RS.has_key():            # 새 형식 리포트는 봉인해서 쓴다(2026-12-03) — 임시 폴더만 쓰는 시험이라 열쇠가 없으면 시험용 열쇠로
+    import secrets
+    os.environ["REPORTS_KEY"] = secrets.token_hex(32)
 
 passed = failed = 0
 
@@ -129,12 +133,14 @@ ok(st["items"]["v2_111110"]["sections"] == ["earnings"] and len(st["items"]["v2_
 print("③ 끼우기 · ④ 저장 문턱")
 before3 = p3.read_text(encoding="utf-8")
 res = R.cmd_apply(cl)
-r1 = json.loads(p1.read_text(encoding="utf-8"))
+r1 = R.load(p1)[0]
 ok(res["saved"] == ["111110"] and r1["earnings"]["ko"].startswith("2026년 3분기 매출은 1,234억원") and r1["textRules"] == 2
    and R.C.year_hits(dict(r1, textRules=3)) == [], "연도로 바꾼 답은 저장한다 · textRules 는 그대로 · 위반 0", str(res))
-ok(p1.read_text(encoding="utf-8") == json.dumps(r1, ensure_ascii=False, indent=1), "원래 파일 꼴 그대로(들여쓰기 1 · 끝 줄바꿈 없음)")
+pub1 = json.loads(p1.read_text(encoding="utf-8"))
+ok(p1.read_text(encoding="utf-8") == json.dumps(pub1, ensure_ascii=False, indent=1) and not R.RS.leaked(pub1) and R.RS.is_sealed(pub1),
+   "새 형식은 나눠 쓴다 — 공개 파일에 회원 전용 구간이 없고(봉인) 꼴은 그대로(들여쓰기 1 · 끝 줄바꿈 없음)")
 ok(p3.read_text(encoding="utf-8") == before3 and res["skip"].get("숫자가") == 1, "숫자를 지운 답은 저장하지 않는다", str(res["skip"]))
-ok(json.loads(p5.read_text(encoding="utf-8"))["earnings"]["ko"].startswith("내년") and res["skip"].get("연도가") == 1,
+ok(R.load(p5)[0]["earnings"]["ko"].startswith("내년") and res["skip"].get("연도가") == 1,
    "연도가 아닌 숫자를 더한 답(15%)은 저장하지 않는다")
 ok(res["usd"] > 0 and res["left"] == 0, "사용량을 적는다(배치 단가)")
 rep = R.load(p5)[0]
@@ -178,7 +184,7 @@ R.cmd_order(cl2, "stale_year", 0, sleep=lambda s: None)
 again = rep_of("555550", "올해 매출은 45억원이다(공시로 다시 씀).", "Revenue this year was KRW 4.5 billion.")
 write("reports_v2", "555550", again)                       # 배치를 기다리는 동안 다른 작업이 다시 썼다
 res2 = R.cmd_apply(cl2)
-ok("555550" not in res2["saved"] and json.loads(p6.read_text(encoding="utf-8"))["earnings"]["ko"].startswith("올해 매출은 45억원")
+ok("555550" not in res2["saved"] and R.load(p6)[0]["earnings"]["ko"].startswith("올해 매출은 45억원")
    and res2["skip"].get("그 사이 다시 쓰임") == 1, "그 사이 다시 쓰인 글은 건드리지 않는다", str(res2["skip"]))
 ok(sorted(res2["saved"]) == ["333330", "444440"] and p3.read_text(encoding="utf-8").endswith("\n")
    and p3.read_text(encoding="utf-8") == json.dumps(json.loads(p3.read_text(encoding="utf-8")), ensure_ascii=False, indent=2) + "\n",

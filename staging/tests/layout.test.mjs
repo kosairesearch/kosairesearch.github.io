@@ -38,6 +38,7 @@ import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { existsSync, readdirSync } from "node:fs";
+import { FUNCTIONS_FAKE, routeGated } from "./lib/gated.mjs";
 
 let chromium;
 try { ({ chromium } = await import("playwright-core")); }
@@ -214,7 +215,7 @@ console.log("\n── 확인 창이 띠에 가리지 않는다 ──\n");
       + " const no = async () => ({}); export const signOut = no, deleteUser = no, signInWithCustomToken = no, signInWithEmailAndPassword = no;",
     "firebase-firestore": "export function getFirestore(){ return {}; } export function doc(){ return {}; } export async function getDoc(){ return { exists: () => false, data: () => null }; }"
       + " export async function setDoc(){} export async function deleteDoc(){} export function onSnapshot(){ return () => {}; } export function serverTimestamp(){ return 0; }",
-    "firebase-functions": "export function getFunctions(){ return {}; } export function httpsCallable(){ return async () => ({ data: {} }); }",
+    "firebase-functions": FUNCTIONS_FAKE,   /* 회원 전용 구간은 공개 파일에 없다(2026-12-03) — getReport 흉내(lib/gated.mjs) */
   };
   await page.route(/gstatic\.com\/firebasejs\/[\d.]+\/firebase-[a-z-]+\.js/, (route) => {
     const m = route.request().url().match(/(firebase-[a-z-]+)\.js/);
@@ -415,6 +416,7 @@ for (const [label, pre] of [["실사이트", ""], ["스테이징", "/staging"]])
   /* 워치리스트 — 로그인 상태였다고 기억하면 가리지 않는다 */
   {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await routeGated(ctx, ROOT);
     await ctx.addInitScript(() => { try { localStorage.setItem("kos-signed", "1"); } catch (e) {} });
     const page = await ctx.newPage();
     await page.route("**gstatic.com/**", (r) => r.abort());

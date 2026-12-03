@@ -61,6 +61,7 @@ import number_spacing       # 저장 직전 금액 표기 통일(79조3,187억�
 import fix_hanja             # 본문에 섞인 한자를 한글로(모델이 '전년比' 처럼 쓴다)
 import check_valuation       # 종목별 항등식 — 숫자가 깨진 종목은 글을 쓰지 않는다
 import _reports_state as S   # skip·hold·fail 마커 · 배치 상태 파일 · 갱신 기준일
+import report_store          # 회원 전용 구간 봉인 — 저장은 report_store.save_file 로만(2026-12-03)
 
 OUT_DIR = S.OUT_DIR
 BATCH_DIR = S.BATCH_DIR
@@ -3026,7 +3027,7 @@ def _log_shape(message):
     log(f"    (사정: 중단 {d.get('stop')} · 글 {d.get('len')}자 · 출력 {d.get('out_tokens')} · 표지 {d.get('markers')}"
         f" · 닫힘 {d.get('closed')} · 블록 {d.get('blocks')} · JSON {d.get('json')} · 항목 {d.get('keys') or d.get('parse')})")
     if d.get("near"):
-        log(f"    (깨진 자리: …{d['near']}…)")
+        log(f"    (깨진 자리: …{report_store.skeleton(d['near'])}…)")   # 글자는 가리고 꼴만 — 실행 기록은 공개다(2026-12-03)
     if d.get("items"):
         # 항목 목록의 칸 이름(2026-11-16) — 위험 요인에 분류만 남은 글(033790)은 dump 로 다시 읽어야 본문 칸 이름을 알았다
         log(f"    (항목 칸: {d['items']})")
@@ -3389,8 +3390,9 @@ def collect(cl, as_of, state):
                 flagged.append(tk)
                 kinds = sorted({h["rule"] for h in bad_text})
                 risky = any(h["level"] == "위험" for h in bad_text)
+                # 걸린 말(match)만 찍는다 — 문장은 회원 전용 구간의 글이고 실행 기록은 공개다(2026-12-03 · 글은 dump 를 key 와 함께)
                 log(f"  · {'🚫' if risky else '⚠️'} {tk} 금지 표현 {len(bad_text)}건 "
-                    f"({', '.join(kinds)}) — {bad_text[0]['sentence'][:70]}")
+                    f"({', '.join(kinds)}) — [{bad_text[0]['section']}] {str(bad_text[0].get('match', ''))[:30]!r}")
             # 깨진 글자·태그는 표현이 아니라 글자가 망가진 것이다 — 화면에 '경�쟁'·'경쁴력'·'<sup …>' 가
             # 그대로 찍힌다(2026-09-26 사장이 먼저 봤다). 교정 뒤에도 남았으면 저장하지 않는다. 있던
             # 리포트는 그대로 둔다(낡아도 읽힌다). fail 에 세므로 다음 회차가 다시 만들고, 거듭 실패하면
@@ -3403,11 +3405,11 @@ def collect(cl, as_of, state):
                 n = S.bump_fail(tk)
                 h0 = bad_text[0]
                 log(f"  · 🚫 {tk} 검사 위반 {len(bad_text)}건({', '.join(sorted({h['rule'] for h in bad_text}))})이 교정 뒤에도 남아 "
-                    f"저장하지 않음 ({n}번째 실패) — [{h0['section']}] {h0['match']!r} · {h0['sentence'][:60]}")
+                    f"저장하지 않음 ({n}번째 실패) — [{h0['section']}] {str(h0.get('match', ''))[:30]!r}")
                 continue
 
-            (OUT_DIR / f"{tk}.json").write_text(
-                json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+            # 회원 전용 구간(실적 분석 ~ 종합 의견)은 공개 파일에 쓰지 않는다 — 봉인해 옆 폴더에 둔다(2026-12-03 · report_store)
+            report_store.save_file(OUT_DIR / f"{tk}.json", rep)
             S.clear_fail(tk)
             S.clear_hold(tk)
             done.append(tk)

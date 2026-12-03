@@ -29,6 +29,10 @@ REPO = SCRIPTS.parent
 sys.path.insert(0, str(SCRIPTS))
 
 import split_risks_batch as S  # noqa: E402
+import os  # noqa: E402
+if not S.R.RS.has_key():          # 새 형식 리포트는 봉인해서 쓴다(2026-12-03) — 임시 폴더만 쓰는 시험이라 열쇠가 없으면 시험용 열쇠로
+    import secrets
+    os.environ["REPORTS_KEY"] = secrets.token_hex(32)
 
 passed = failed = 0
 
@@ -178,18 +182,19 @@ ok(st["items"]["v2_111110"]["fp"] == S.fingerprint(rep_of("111110")) and st["ite
 print("③ 끼우기")
 before1 = rep_of("111110")
 res = S.cmd_apply(cl)
-r1 = json.loads(p1.read_text(encoding="utf-8"))
+r1 = S.R.load(p1)[0]
 ok(res["changed"] == 1 and res["items"] == 2 and r1["risks"][0]["cat"]["ko"] == "관세·통상" and r1["risks"][2]["cat"]["ko"] == "증설 실행",
    "같은 사안인 항목(1 · 3)을 바꾼다", str(res))
 ok(r1["risks"][1] == before1["risks"][1] and r1["bear"] == before1["bear"]
    and all(r1[k] == before1[k] for k in before1 if k not in ("risks",)),
    "같은 사안이 아닌 항목 · 약세 요인 · 다른 칸은 그대로 · textRules 그대로")
-ok(r1.get("riskSplit") == 1 and p1.read_text(encoding="utf-8") == json.dumps(r1, ensure_ascii=False, indent=1),
-   "본 글에 riskSplit 표시 · 원래 파일 꼴(들여쓰기 1 · 끝 줄바꿈 없음)")
+pub1 = json.loads(p1.read_text(encoding="utf-8"))
+ok(r1.get("riskSplit") == 1 and p1.read_text(encoding="utf-8") == json.dumps(pub1, ensure_ascii=False, indent=1) and not S.R.RS.leaked(pub1),
+   "본 글에 riskSplit 표시 · 새 형식은 나눠 쓴다(공개 파일에 회원 전용 구간 없음 · 들여쓰기 1 · 끝 줄바꿈 없음)")
 r3 = json.loads(p3.read_text(encoding="utf-8"))
 ok(r3.get("riskSplit") == 1 and r3["risks"] == rep_of("333330")["risks"] and p3.read_text(encoding="utf-8").endswith("\n"),
    "같은 사안이 없으면 글은 그대로 두고 표시만(옛 형식 · 들여쓰기 2 · 끝 줄바꿈 그대로)")
-ok("riskSplit" not in json.loads(p7.read_text(encoding="utf-8")) and any(k.startswith("리포트에") for k in res["skip"]),
+ok("riskSplit" not in S.R.load(p7)[0] and any(k.startswith("리포트에") for k in res["skip"]),
    "리포트에 없는 수치(2,000억원)를 쓴 답은 저장하지 않는다 — 다음 실행이 다시 묻는다", str(res["skip"]))
 ok(res["usd"] > 0, "사용량을 적는다(배치 단가)")
 ok(not S.targets(only={"111110", "333330"}), "본 글은 다시 묻지 않는다")
@@ -300,9 +305,9 @@ again = rep_of("888880")
 again["risks"][1]["body"] = T("공시로 다시 쓴 리스크다.", "Rewritten after a filing.")
 write("reports_v2", "888880", again)                       # 배치를 기다리는 동안 다른 작업이 다시 썼다
 res2 = S.cmd_apply(cl2)
-ok("888880" not in res2["saved"] and json.loads(p8.read_text(encoding="utf-8"))["risks"][1]["body"]["ko"] == "공시로 다시 쓴 리스크다."
+ok("888880" not in res2["saved"] and S.R.load(p8)[0]["risks"][1]["body"]["ko"] == "공시로 다시 쓴 리스크다."
    and res2["skip"].get("그 사이 다시 쓰임") == 1, "그 사이 다시 쓰인 글은 건드리지 않는다", str(res2["skip"]))
-ok(res2["saved"] == ["666660"] and json.loads(p7.read_text(encoding="utf-8")).get("riskSplit") == 1, "지난번에 막힌 글은 다음 실행에서 다시 묻는다")
+ok(res2["saved"] == ["666660"] and S.R.load(p7)[0].get("riskSplit") == 1, "지난번에 막힌 글은 다음 실행에서 다시 묻는다")
 fb3 = FakeBatches({"v2_888880": GOOD})
 cl3 = types.SimpleNamespace(messages=types.SimpleNamespace(batches=fb3))
 S.cmd_order(cl3, 0, sleep=lambda s: None)
@@ -346,7 +351,15 @@ ok(i_order < i_reset < i_apply < i_push and "git reset --hard origin/main" in st
    and "inputs.save" in steps[i_reset]["if"], "저장할 때는 배치 뒤 최신 main 으로 맞춘 다음 끼운다")
 ok("push_main.sh" in steps[i_push]["run"] and "inputs.save" in steps[i_push]["if"], "올리기는 push_main.sh 로 · 저장할 때만")
 ok(all("set -o pipefail" in s.get("run", "") for s in steps if "| tee" in s.get("run", "")), "실패를 넘기지 않는다(pipefail)")
-ok("--show --dry" in steps[i_apply]["run"], "시험은 전 · 후를 실행 요약에 찍기만 한다")
+ok("--show --dry" in steps[i_apply]["run"], "시험은 저장하지 않는다(--dry)")
+# 전 · 후 글(--show)은 리스크 요인 — 회원 전용 구간이고 실행 기록은 공개다(2026-12-03) — key 를 넣은 시험만 잠가 찍는다
+_ra = steps[i_apply]["run"]
+_show_line = next(l for l in _ra.splitlines() if "--show" in l)
+ok("key" in inp and steps[i_apply]["env"].get("KEY") == "${{ inputs.key }}"
+   and _ra.index('elif [ -n "$KEY" ]') < _ra.index("--show") < _ra.index("marketing_seal.py seal")
+   and "| tee" not in _show_line and '> "$out"' in _show_line,
+   "전 · 후 글은 key 를 넣은 시험에서만 파일로 받아 잠가 찍는다(실행 요약에 그대로 찍지 않는다)")
+ok(_ra.count("--show") == 1 and "apply --dry 2>&1 | tee" in _ra, "key 가 없는 시험은 판단 · 통과 수만 찍는다(--show 없이)")
 ok(any("reports_watchdog.yml" in s.get("run", "") and "sync_only=true" in s.get("run", "") for s in steps),
    "고친 글이 있으면 워치독 정리를 부른다")
 ok(all("${{ inputs.only }}" not in s.get("run", "") and "${{ inputs.limit }}" not in s.get("run", "") for s in steps),
