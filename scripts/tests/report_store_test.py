@@ -256,5 +256,17 @@ v2src = (ROOT / "scripts" / "generate_reports_v2.py").read_text(encoding="utf-8"
 ok("['sentence'][:" not in v2src and "report_store.skeleton(d['near'])" in v2src,
    "리포트 v2 회수 기록 — 걸린 문장 대신 걸린 말만, 깨진 자리는 꼴만 찍는다(자동 작업 · 공개 기록)")
 
+print("⑨ 실제 경로 점검 작업(report_access_probe.yml) — 수동 · 글을 찍지 않는다")
+pr = yaml.safe_load((W / "report_access_probe.yml").read_text(encoding="utf-8"))
+pr_on = pr.get(True) or pr.get("on")
+ok(list(pr_on) == ["workflow_dispatch"] and pr.get("permissions") == {"contents": "read"},
+   "수동 실행만 · 읽기 권한(예약 없음 · 커밋 없음)")
+ok(any("scripts/probe_report_access.cjs" in (x.get("run") or "") for x in pr["jobs"]["probe"]["steps"]), "점검 스크립트를 돌린다")
+ps = (ROOT / "scripts" / "probe_report_access.cjs").read_text(encoding="utf-8")
+ok(json.loads(re.search(r"const GATED = (\[[^\]]*\]);", ps).group(1)) == sorted(RS.GATED_KEYS),
+   "점검 스크립트의 잠긴 칸 = report_store.py GATED_KEYS")
+ok("JSON.stringify(paid" not in ps and "${paid" not in ps and "deleteUser(UID)" in ps and "finally" in ps,
+   "받은 글을 기록에 찍지 않고(글자 수 · 지문만) 점검용 회원을 끝에 지운다")
+
 print(f"\n통과 {PASS} · 실패 {FAIL}")
 sys.exit(1 if FAIL else 0)
