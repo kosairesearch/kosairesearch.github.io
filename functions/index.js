@@ -2334,6 +2334,19 @@ async function recordRead(db, uid, ticker) {
 const GATED_KEYS = ["earnings", "industry", "outlook", "valuation_comment",
                     "bull", "bear", "risks", "checkpoints", "verdict"];
 
+/* 서버 사본 문서 → 화면에 줄 잠긴 칸. scripts/report_store.py publish 는 잠긴 칸을 JSON 한 덩어리(body)로 올린다 — 칸마다 나눠
+   올리면 파이어스토어가 글마다 색인을 만들고, 배열 안의 배열 같은 꼴을 받지 못한다. 칸을 바로 둔 옛 꼴(시험 · 손으로 넣은 문서)도 읽는다.
+   잠긴 칸 밖의 것(종목 · 지문 · 올린 시각)은 주지 않는다. */
+function paidOf(d) {
+  let src = d || {};
+  if (typeof src.body === "string") {
+    try { src = JSON.parse(src.body) || {}; } catch (e) { src = {}; }
+  }
+  const paid = {};
+  for (const k of GATED_KEYS) if (src[k] !== undefined && src[k] !== null) paid[k] = src[k];
+  return paid;
+}
+
 /* 결제 전 무료 회원의 자동 수집 제한 — 열람 기록을 남기지 않으므로(지금 처리방침에 없는 기록이다) 함수 인스턴스의
    기억으로만 센다. 같은 회원이 최근 60분 안에 새로 연 서로 다른 종목이 60개에 이르면 61번째 새 종목부터 거절하고, 창 안에서
    이미 연 종목은 다시 열린다(유료의 recordRead 와 같은 선 — 사람이 읽는 속도로는 닿지 않는다). 인스턴스가 여럿이면 따로
@@ -2406,9 +2419,7 @@ exports.getReport = onCall(
         throw new HttpsError("resource-exhausted", burstMessage(lang));
       }
       const d = fsnap.data() || {};
-      const paid = {};
-      for (const k of GATED_KEYS) if (d[k] !== undefined && d[k] !== null) paid[k] = d[k];
-      return { ticker, paid, hash: typeof d.hash === "string" ? d.hash : null };
+      return { ticker, paid: paidOf(d), hash: typeof d.hash === "string" ? d.hash : null };
     }
 
     const subSnap = await db.doc(`subscriptions/${uid}`).get();
@@ -2433,7 +2444,7 @@ exports.getReport = onCall(
       throw new HttpsError("resource-exhausted", burstMessage(lang), { waitMs: use.waitMs });
     }
 
-    return { ticker, paid: snap.data(), plan, used: use.used };
+    return { ticker, paid: paidOf(snap.data() || {}), plan, used: use.used };
   }
 );
 
