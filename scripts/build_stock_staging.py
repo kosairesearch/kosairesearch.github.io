@@ -330,13 +330,16 @@ function v2Parts(){
   };
 }
 function bodyV2(){
-  var P=v2Parts(), locked=paywalled();
+  /* wait — 로그인 회원인데 회원 전용 구간이 아직 없다(공개 파일에 없다 · 서버에서 받는 중이거나 받지 못함). 미리보기와 안내 카드를 둔다 */
+  var P=v2Parts(), locked=paywalled(), wait=!locked&&needGated();
   var sec=function(s){ return secH(s[0],s[1],s[2],s[3],s[4]); };
   var html=P.free.map(sec).join('');
   if(locked) html+=lockBlock(teaserPane(P));
+  else if(wait) html+=waitBlock(teaserPane(P));
   else html+=ACCESS_NOTE+P.paid.map(sec).join('');
   html+=P.tail.map(sec).join('');
-  return {titles:SECTIONS_V2, html:html, locked:locked?P.paid.map(function(s){ return s[0]-1; }):[]};
+  if(wait) setTimeout(getGated,0);
+  return {titles:SECTIONS_V2, html:html, gate:locked, locked:(locked||wait)?P.paid.map(function(s){ return s[0]-1; }):[]};
 }
 /* 옛 형식(v1) — 재무 수치·체크포인트가 없다. 있는 절만 그린다(stock_page._body_v1). 잠그지 않는다. */
 function bodyV1(){
@@ -354,6 +357,7 @@ function bodyV1(){
    스테이징은 기본이 잠금(FORCE_LOCK) — ?paywall=0 으로 끈다. */
 var PAID=null, _lockOff=null, _lockWait=false, FORCE_LOCK=(qp('paywall')!=='0');
 function paywalled(){ return TIER==='v2' && !PAID && (FORCE_LOCK || (REP&&REP.hasPaid===true)); }
+function needGated(){ return false; } function waitBlock(){ return ''; } function getGated(){}   /* 구독 잠금이 받는다(wireLock · fetchPaid) */
 function nextParam(){ var page=location.pathname.split('/').pop()||'stock.html'; return encodeURIComponent(page+(location.search||'')); }/*@/paid*/
 
 /* 미리보기 — 잠긴 첫 절의 제목과 앞 문단들만 실제 글로 보여 준다(.tz-fade 가 열두 줄에서 자르고 옅어지게 한다).
@@ -395,6 +399,7 @@ function deriveTeaser(){
    이어지는 것으로 읽힌다(첫 문단이 '연간 흐름은 뚜렷하다.' 처럼 한 줄이어도). 본문에서 가져올 때는 절의 마지막 문단을 늘 남긴다 —
    실적 분석이 짧은 리포트(600자대 · 26편)가 미리보기에 통째로 실리지 않게. 산문 절만 — 요인 · 리스크 · 일정은 쓰지 않는다. */
 function tzLead(key,t){
+  if(t&&Array.isArray(t.lead)) return t.lead.slice();   /* 봉인한 리포트 — 공개 파일에 화면과 같은 자르기로 미리 잘라 둔 앞 문단(scripts/report_store.py teaser) */
   var own=!(t&&t.lead), txt=String(pk(own?(TZ_PROSE.indexOf(key)<0?'':REP[key]):t.lead));
   var all=[], out=[], n=0, budget=3*(/[가-힣]/.test(txt)?PARA_KO:PARA_EN);
   txt.split(/\n\n+/).forEach(function(b){ chunkPara(b.trim()).forEach(function(c){ if(c) all.push(c); }); });
@@ -404,7 +409,8 @@ function tzLead(key,t){
 }
 /* 잠긴 절 04~12 중 첫 절 하나만 그린다. 절 번호는 열렸을 때와 같아야 목차가 흔들리지 않는다. */
 function teaserPane(P){
-  var tz=REP.teaser; if(!tz||!tz.length) tz=deriveTeaser();
+  var tz=REP.teaser; if(tz&&!Array.isArray(tz)) tz=tz[EN()?'en':'ko'];   /* 공개 파일의 teaser 는 말마다 따로다(글자 수가 말마다 다르다) */
+  if(!tz||!tz.length) tz=deriveTeaser();
   var byKey={}; (tz||[]).forEach(function(t){ byKey[t.k]=t; });
   var h='', chars=0, names=[];
   P.paid.forEach(function(s){
@@ -485,12 +491,18 @@ function wireLock(){
    (글을 넣고 화면에서만 가리면 검색 엔진이 숨긴 글로 볼 소지가 있다). 카드의 영어는 여기 둔다(번역 사전을 거치지 않는다). */
 var _lockOff=null;
 var GATE_T={ko:{title:'리포트 전체는 로그인한 회원에게 제공됩니다', sub:'회원가입은 무료입니다', subN:'{s}개 섹션 · 약 {m}분 분량 · 회원가입 무료',
-                join:'무료 회원가입', login:'로그인하고 이어 보기'},
+                join:'무료 회원가입', login:'로그인하고 이어 보기',
+                loading:'리포트 전체를 불러오고 있습니다', fail:'리포트를 불러오지 못했습니다', failSub:'잠시 후 다시 시도하여 주시기 바랍니다.',
+                busy:'열람이 잠시 제한되었습니다', busySub:'짧은 시간에 리포트를 너무 많이 열어 열람이 잠시 제한되었습니다. 잠시 후 다시 이용하여 주시기 바랍니다.',
+                retry:'다시 시도'},
             en:{title:'The full report is available to signed-in members', sub:'Signing up is free', subN:'{s} sections · about {m} min read · Free to sign up',
-                join:'Sign up free', login:'Sign in to keep reading'}};
+                join:'Sign up free', login:'Sign in to keep reading',
+                loading:'Loading the full report', fail:'Could not load the report', failSub:'Please try again shortly.',
+                busy:'Viewing is paused for a while', busySub:'You opened too many reports in a short time, so viewing is paused for a while. Please try again shortly.',
+                retry:'Try again'}};
 function GT(k){ return GATE_T[EN()?'en':'ko'][k]; }
 function signedIn(){ if(typeof window.KOS_SIGNED==='boolean') return window.KOS_SIGNED; try{ return localStorage.getItem('kos-signed')==='1'; }catch(e){ return false; } }
-function paywalled(){ return !!GATE && TIER==='v2' && !signedIn(); }
+function paywalled(){ return !!GATE && TIER==='v2' && (!signedIn()||(GET_ERR==='unauthenticated'&&!GOT)); }
 /* 로그인 · 가입 뒤 이 페이지로 — 하위 폴더까지(stock/005930.html · en/stock/005930.html · auth-util NEXT_OK) */
 function nextParam(){ return encodeURIComponent(location.pathname.replace(/^\/+/,'')+(location.search||'')); }
 function lockBlock(tz){
@@ -505,8 +517,41 @@ function lockBlock(tz){
     +'</div></div></div>';
 }
 function wireLock(){}
-/* 로그인 상태가 정해지거나 바뀌었을 때 — 잠금 여부가 달라질 때만 다시 그린다(같으면 읽던 자리 · 펼친 출처를 그대로 둔다) */
-window.addEventListener('kos-auth',function(){ if(GATE&&LOADED&&REP&&TIER==='v2'&&paywalled()!==_gated) render(); });
+/* 회원 전용 구간은 공개 파일에 없다(2026-12-03 — scripts/report_store.py 가 봉인하고 서버 사본을 함수 getReport 가 회원에게 준다).
+   로그인 회원이면 report-access.js(window.KOSReport)로 받아 REP 에 채우고 다시 그린다. 받는 동안 · 받지 못하면 미리보기와 안내 카드를 둔다.
+   받지 못한 사정이 로그인이면(세션 만료 · 메일 미인증) 로그인 카드를 그린다. */
+var GOT=null, _getting=false, _waitR=false, GET_ERR=null;
+function needGated(){ return !!(GATE&&REP&&REP.gated&&TIER==='v2'&&!GOT&&GET_ERR!=='unauthenticated'); }
+function getGated(){
+  if(GOT||_getting||!needGated()||GET_ERR) return;
+  var R=window.KOSReport;
+  if(!R){ if(!_waitR){ _waitR=true; document.addEventListener('kos-report-ready',function(){ _waitR=false; getGated(); },{once:true}); } return; }
+  _getting=true;
+  R.fetch(TK,EN()?'en':'ko').then(function(r){
+    var p=r&&r.paid; if(!p||!Object.keys(p).length){ var e0=new Error('빈 응답'); e0.code='not-found'; throw e0; }
+    _getting=false; GOT=p; TZ_KEYS.forEach(function(k){ if(p[k]!=null) REP[k]=p[k]; });
+    render();
+  }).catch(function(e){ _getting=false; GET_ERR=(e&&e.code)||'internal'; render(); });
+}
+function waitBlock(tz){
+  var e=GET_ERR, busy=e==='resource-exhausted';
+  var t=e?(busy?GT('busy'):GT('fail')):GT('loading'), sub=e?(busy?GT('busySub'):GT('failSub')):'';
+  return '<div class="tz" id="tz">'+(tz&&tz.html?'<div class="tz-peek" aria-hidden="true">'+tz.html+'</div>':'')
+    +'<div class="lockwrap"><div class="lock" id="gateWait" aria-live="polite">'
+    +'<h3>'+esc(t)+'</h3>'+(sub?'<p class="lock-sub">'+esc(sub)+'</p>':'')
+    +(e?'<div class="lock-cta"><a class="btn btn-soft" id="gateRetry" href="#">'+esc(GT('retry'))+'</a></div>':'')
+    +'</div></div></div>';
+}
+document.addEventListener('click',function(ev){
+  var a=ev.target.closest&&ev.target.closest('#gateRetry'); if(!a) return;
+  ev.preventDefault(); GET_ERR=null; render();
+});
+/* 로그인 상태가 정해지거나 바뀌었을 때 — 잠금 여부가 달라질 때만 다시 그린다(같으면 읽던 자리 · 펼친 출처를 그대로 둔다).
+   다시 로그인했으면 받지 못한 사정(로그인)을 지우고 다시 받는다 */
+window.addEventListener('kos-auth',function(){
+  if(GET_ERR==='unauthenticated'&&signedIn()) GET_ERR=null;
+  if(GATE&&LOADED&&REP&&TIER==='v2'&&(paywalled()!==_gated||(needGated()&&!_getting))) render();
+});
 @*/
 
 /* ── 목차 · 페이지 ── */
@@ -584,7 +629,7 @@ function render(){
   if(LOADED){
     if(REP){
       var b=(TIER==='v2')?bodyV2():bodyV1(), t=tocH(b.titles,b.locked);
-      locked=b.locked.length>0; _gated=locked;
+      locked=b.locked.length>0; _gated=!!b.gate;
       h+='<div class="body"><aside class="toc" id="toc">'+t.toc+'</aside><div class="content"><div class="chips-mark" id="chipsMark"></div><div class="chips-bar" id="chipsBar"><nav class="chips" id="chips">'+t.chips+'</nav></div>'
         +b.html+'<p class="rdate">리포트 작성 '+esc(REP.reportDate)+' · 데이터 기준 '+fdate(REP.dataDate)+'</p><p class="disc">'+DISC+'</p>'+peersH(st)+'</div></div>';
     }

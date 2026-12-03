@@ -2229,7 +2229,10 @@ exports.submitForm = onCall(
    ------------------------------------------------------------
    무료 구간은 정적 파일(data/reports_v2/{ticker}.json)로 공개되고,
    유료 구간은 Firestore(reports_paid/{ticker})에만 두어 이 함수를 통해서만
-   나간다. 구독이 확인된 사용자에게만 응답한다.
+   나간다. 구독이 확인된 사용자에게만 응답한다. 결제를 켜기 전(KOSAI_PAYMENTS 꺼짐 —
+   지금)에는 로그인한 회원에게 무료로 준다(2026-12-03 리포트 열람 방법 변경 · 아래 !PAYMENTS_LIVE).
+   공개 파일(data/reports_v2)에는 그 구간이 없다 — 봉인본(data/reports_v2_sealed)에서
+   scripts/report_store.py publish 가 이 문서들을 올린다.
 
    전제(파이프라인이 만들어 줌):
      reports_paid/{ticker}   — 유료 섹션(earnings·bull·bear·verdict 등)
@@ -2326,6 +2329,31 @@ async function recordRead(db, uid, ticker) {
   });
 }
 
+/* 잠긴 구간의 칸 — scripts/report_store.py 의 GATED_KEYS 와 같아야 한다(functions/tests/free-report.test ⑥ 이 견준다).
+   reports_paid/{종목} 문서에는 이 칸들과 hash(봉인한 글의 지문) · 올린 시각이 있다. 화면에는 이 칸들만 내준다. */
+const GATED_KEYS = ["earnings", "industry", "outlook", "valuation_comment",
+                    "bull", "bear", "risks", "checkpoints", "verdict"];
+
+/* 결제 전 무료 회원의 자동 수집 제한 — 열람 기록을 남기지 않으므로(지금 처리방침에 없는 기록이다) 함수 인스턴스의
+   기억으로만 센다. 같은 회원이 최근 60분 안에 새로 연 서로 다른 종목이 60개에 이르면 61번째 새 종목부터 거절하고, 창 안에서
+   이미 연 종목은 다시 열린다(유료의 recordRead 와 같은 선 — 사람이 읽는 속도로는 닿지 않는다). 인스턴스가 여럿이면 따로
+   세고(최대 CAP_PUBLIC) 새로 뜨면 비어서 시작한다 — 막는 것이 아니라 늦추는 장치다. */
+const FREE_OPENS = new Map();   // 회원 번호 → [[종목, 처음 연 시각], …] (최근 60분)
+const FREE_OPENS_MAX = 5000;    // 기억하는 회원 수 — 넘으면 오래 안 온 회원부터 비운다
+function freeBurstOk(uid, ticker, now = Date.now()) {
+  const win = BURST_WINDOW_MIN * 60 * 1000;
+  const list = (FREE_OPENS.get(uid) || []).filter((x) => x[1] > now - win);
+  FREE_OPENS.delete(uid);       // 다시 넣어 맨 뒤(최근)로 — Map 은 넣은 순서를 지킨다
+  let ok = true;
+  if (!list.some((x) => x[0] === ticker)) {
+    if (list.length >= BURST_MAX) ok = false;
+    else list.push([ticker, now]);
+  }
+  if (list.length) FREE_OPENS.set(uid, list);
+  while (FREE_OPENS.size > FREE_OPENS_MAX) FREE_OPENS.delete(FREE_OPENS.keys().next().value);
+  return ok;
+}
+
 /* 자동 수집 제한 안내. 화면이 언어를 보내면(lang) 그 말로 준다 — 메일 횟수 제한
    (mailQuotaMessage)과 같은 방식이다. */
 function burstMessage(lang) {
@@ -2357,6 +2385,31 @@ exports.getReport = onCall(
     const lang = (req.data && req.data.lang) === "en" ? "en" : "ko";
 
     const db = admin.firestore();
+
+    /* 결제를 켜기 전(지금) — 리포트 열람 방법 변경(2026-12-03 시행): 실적 분석 ~ 종합 의견은 로그인한 회원에게
+       무료로 준다(CLAUDE.md '리포트 열람 방법 변경' · '회원 전용 구간을 공개 파일에서 뺐다'). 글은 공개 파일에 없고
+       여기서만 나간다. 화면(실사이트 종목 페이지)이 로그인 회원으로 보는 것과 같은 기준이다 — 비밀번호 계정은 메일을
+       인증해야 로그인이 끝나므로(auth_staging · auth-guard verified) 인증 전 토큰은 받지 않는다.
+       열람 기록(report_reads)은 남기지 않는다 — 지금 처리방침에 없는 기록이다(유료판 처리방침에서 처음 적는다).
+       자동 수집 제한은 이 인스턴스의 기억으로만 센다(freeBurstOk). */
+    if (!PAYMENTS_LIVE) {
+      const tok = req.auth.token || {};
+      const prov = tok.firebase && tok.firebase.sign_in_provider;
+      if (prov === "password" && tok.email_verified !== true) {
+        throw new HttpsError("unauthenticated", "이메일 인증 후 이용하실 수 있습니다.");
+      }
+      // 리포트가 없으면 세지 않는다 — 없는 종목을 눌러 제한의 한 칸을 쓰면 안 된다(유료와 같다).
+      const fsnap = await db.doc(`reports_paid/${ticker}`).get();
+      if (!fsnap.exists) throw new HttpsError("not-found", "리포트를 찾을 수 없습니다.");
+      if (!freeBurstOk(uid, ticker)) {
+        console.warn(`[getReport] 자동 수집 제한(무료 회원 · ${BURST_WINDOW_MIN}분 ${BURST_MAX}종목)`);
+        throw new HttpsError("resource-exhausted", burstMessage(lang));
+      }
+      const d = fsnap.data() || {};
+      const paid = {};
+      for (const k of GATED_KEYS) if (d[k] !== undefined && d[k] !== null) paid[k] = d[k];
+      return { ticker, paid, hash: typeof d.hash === "string" ? d.hash : null };
+    }
 
     const subSnap = await db.doc(`subscriptions/${uid}`).get();
     const sub = subSnap.exists ? subSnap.data() : null;
