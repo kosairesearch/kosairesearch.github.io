@@ -351,7 +351,15 @@ ok(i_order < i_reset < i_apply < i_push and "git reset --hard origin/main" in st
    and "inputs.save" in steps[i_reset]["if"], "저장할 때는 배치 뒤 최신 main 으로 맞춘 다음 끼운다")
 ok("push_main.sh" in steps[i_push]["run"] and "inputs.save" in steps[i_push]["if"], "올리기는 push_main.sh 로 · 저장할 때만")
 ok(all("set -o pipefail" in s.get("run", "") for s in steps if "| tee" in s.get("run", "")), "실패를 넘기지 않는다(pipefail)")
-ok("--show --dry" in steps[i_apply]["run"], "시험은 전 · 후를 실행 요약에 찍기만 한다")
+ok("--show --dry" in steps[i_apply]["run"], "시험은 저장하지 않는다(--dry)")
+# 전 · 후 글(--show)은 리스크 요인 — 회원 전용 구간이고 실행 기록은 공개다(2026-12-03) — key 를 넣은 시험만 잠가 찍는다
+_ra = steps[i_apply]["run"]
+_show_line = next(l for l in _ra.splitlines() if "--show" in l)
+ok("key" in inp and steps[i_apply]["env"].get("KEY") == "${{ inputs.key }}"
+   and _ra.index('elif [ -n "$KEY" ]') < _ra.index("--show") < _ra.index("marketing_seal.py seal")
+   and "| tee" not in _show_line and '> "$out"' in _show_line,
+   "전 · 후 글은 key 를 넣은 시험에서만 파일로 받아 잠가 찍는다(실행 요약에 그대로 찍지 않는다)")
+ok(_ra.count("--show") == 1 and "apply --dry 2>&1 | tee" in _ra, "key 가 없는 시험은 판단 · 통과 수만 찍는다(--show 없이)")
 ok(any("reports_watchdog.yml" in s.get("run", "") and "sync_only=true" in s.get("run", "") for s in steps),
    "고친 글이 있으면 워치독 정리를 부른다")
 ok(all("${{ inputs.only }}" not in s.get("run", "") and "${{ inputs.limit }}" not in s.get("run", "") for s in steps),

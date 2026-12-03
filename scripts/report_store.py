@@ -79,6 +79,27 @@ ORDER = ("title", "lead", "keypoints", "business") + GATED_KEYS + (
 PREFIX = b"KSR1"
 
 
+# 깨진 글의 둘레를 공개 실행 기록에 찍을 때 — 글자는 가리고 JSON 의 꼴만 남긴다(2026-12-03). 생성기는 모양 검증에서 떨어진 글의 사정을
+# 남기는데(깨진 자리의 앞뒤 160자), 그 글은 회원 전용 구간과 같은 글이고 실행 기록은 공개다. 따옴표 · 괄호 · 쉼표 · 쌍점과 리포트의 칸
+# 이름만 두면 '문자열 끝에 덧붙은 ","' · '닫는 } 누락' 같은 사정은 그대로 읽힌다.
+_SKEL_NAMES = sorted(set(ORDER + DERIVED + ("ko", "en", "cat", "body", "when", "what", "desc", "recent", "items", "head", "hash")),
+                     key=len, reverse=True)
+_SKEL_KEY = re.compile('"(?:' + "|".join(map(re.escape, _SKEL_NAMES)) + ')"')
+_SKEL_MASK = re.compile(r'[^\s"{}\[\]:,\\⏎]')
+
+
+def skeleton(text):
+    """글자는 '·' 로 가리고 JSON 의 꼴(따옴표 · 괄호 · 쉼표 · 쌍점 · 줄바꿈 표시 ⏎)과 리포트 칸 이름만 남긴다(길이는 그대로)."""
+    t = str(text or "")
+    out, last = [], 0
+    for m in _SKEL_KEY.finditer(t):
+        out.append(_SKEL_MASK.sub("·", t[last:m.start()]))
+        out.append(m.group(0))
+        last = m.end()
+    out.append(_SKEL_MASK.sub("·", t[last:]))
+    return "".join(out)
+
+
 class KeyMissing(RuntimeError):
     pass
 

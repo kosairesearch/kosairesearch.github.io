@@ -4,7 +4,9 @@ name: 🔀 리스크 요인 나누기 (약세 요인과 같은 사안만 · 배�
 # 2026-11-26 사장 "약세 요인 3가지 내용이랑 리스크 요인 3가지 내용이 … 내용이 같은 내용이야" — 무작위 30편 중 28편이 그랬다.
 # 고친 지시문(textRules 4) 전에 쓴 리포트만 본다. 글 전체를 다시 쓰지 않는다. 저장 문턱 · 돈은 스크립트 머리말.
 #   dry(기본)  대상만 센다 — 돈 안 듦
-#   save 끔    답을 받아 전 · 후를 실행 요약에 찍기만 한다(저장 · 커밋 없음 · 가지에서도 된다) — 시험
+#   save 끔    답을 받아 판단 · 통과 수를 찍는다(저장 · 커밋 없음 · 가지에서도 된다) — 시험. 전 · 후 글은 key(세션의 공개 열쇠 ·
+#              marketing_seal.py newkey)를 넣었을 때만 잠가 찍는다 — 리스크 요인은 회원 전용 구간이고 실행 기록은 공개다(2026-12-03).
+#              세션은 python3 scripts/marketing_seal.py open --job <job 번호> 로 연다.
 #   save 켬    main 에서만 · 최신 main 으로 맞춘 뒤 끼우고 커밋한다
 on:
   workflow_dispatch:
@@ -20,9 +22,12 @@ on:
         type: boolean
         default: true
       save:
-        description: '저장 · 커밋(main 에서만 · 끄면 전 · 후만 찍는 시험)'
+        description: '저장 · 커밋(main 에서만 · 끄면 판단 · 통과 수만 찍는 시험)'
         type: boolean
         default: false
+      key:
+        description: '시험(save 끔) — 세션 공개 열쇠(marketing_seal.py newkey). 넣으면 전 · 후 글을 잠가 찍는다'
+        default: ''
 
 concurrency:
   group: kos-repair
@@ -83,18 +88,28 @@ jobs:
           git fetch origin main
           git reset --hard origin/main
 
+      # 전 · 후 글(--show)은 회원 전용 구간이라 공개 기록에 그대로 찍지 않는다 — key 를 넣은 시험만 잠가 찍는다(2026-12-03).
       - name: 4) 받은 답 끼우기(저장 문턱을 넘은 글만)
         id: apply
         if: ${{ !inputs.dry }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SAVE: ${{ inputs.save }}
+          KEY: ${{ inputs.key }}
         run: |
           set -o pipefail
           if [ "$SAVE" = "true" ]; then
             python scripts/split_risks_batch.py apply 2>&1 | tee -a $GITHUB_STEP_SUMMARY
+          elif [ -n "$KEY" ]; then
+            python scripts/marketing_seal.py check --key "$KEY"
+            out="$RUNNER_TEMP/split_show.txt"
+            st=0
+            python scripts/split_risks_batch.py apply --show --dry > "$out" 2>&1 || st=$?
+            grep -E '^(## 리스크 나누기|- 판단 —|- 사용량|- 배치 |받을 배치)' "$out" | tee -a $GITHUB_STEP_SUMMARY || true
+            python scripts/marketing_seal.py seal --key "$KEY" --in "$out"
+            exit $st
           else
-            python scripts/split_risks_batch.py apply --show --dry 2>&1 | tee -a $GITHUB_STEP_SUMMARY
+            python scripts/split_risks_batch.py apply --dry 2>&1 | tee -a $GITHUB_STEP_SUMMARY
           fi
 
       - name: 5) 커밋 · 올리기

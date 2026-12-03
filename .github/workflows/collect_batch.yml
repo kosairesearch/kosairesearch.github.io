@@ -120,14 +120,6 @@ jobs:
           # 받아 합치기 · 충돌 · 재시도 · 실패 처리는 공용 단계가 한다(scripts/push_main.sh · 2026-11-13).
           PUSH_TRIES=25 bash scripts/push_main.sh
 
-      # 회원 전용 구간의 서버 사본(Firestore reports_paid — 함수 getReport 가 회원에게 준다)을 main 의 봉인 파일에 맞춘다(2026-12-03).
-      # main 에 올라간 판으로만 맞춘다 — 올리지 못한 글을 서버에 먼저 내지 않게. 못 맞추면 워치독이 다시 맞춘다.
-      - name: 🔐 회원 전용 구간 서버 사본 맞추기
-        if: ${{ always() && github.ref == 'refs/heads/main' }}
-        env:
-          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
-        run: bash scripts/publish_main.sh
-
       # 리포트 목록 · 첫 화면 숫자는 워치독이 맞춘다. 이 작업이 끝나면 워치독이 workflow_run 으로 도는데, 다른 작업이 GITHUB_TOKEN 으로
       # 부른 실행(실행 주체 github-actions[bot])은 끝나도 workflow_run 이 생기지 않는다. 그런 실행만, 리포트를 썼을 때 직접 부른다.
       - name: 리포트 목록 정리 요청(워치독 · 정리만)
@@ -142,6 +134,14 @@ jobs:
           else
             echo "새로 쓴 리포트 없음 — 정리 요청 안 함"
           fi
+
+      # 회원 전용 구간의 서버 사본(Firestore reports_paid — 함수 getReport 가 회원에게 준다)을 main 의 봉인 파일에 맞춘다(2026-12-03).
+      # main 에 올라간 판으로만 맞춘다 — 올리지 못한 글을 서버에 먼저 내지 않게. 못 맞추면 워치독이 다시 맞춘다.
+      - name: 🔐 회원 전용 구간 서버 사본 맞추기
+        if: ${{ always() && github.ref == 'refs/heads/main' }}
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: bash scripts/publish_main.sh
 
       # 이번 회수가 다음 교정 회차를 주문했으면(영문 · 표현이 다 걸리면 두 번 오간다) 그 답을 받으러 곧바로 다시 온다. 새로 주문한
       # 보정이 없으면 부르지 않는다 — 끝나지 않는 배치에 되풀이하지 않게(남은 것은 예약이 받는다).

@@ -4,6 +4,10 @@ name: 🧪 리포트 비용 시험 (수동 · 저장 · 커밋 안 함)
 # 배치로 써 보고, 응답의 실제 사용량 × 공식 배치 단가로 편당 비용 · 전 종목 환산 · 저장 전 검사 결과를 실행 요약에 찍는다
 # (scripts/report_trial.py). 모델을 부르므로 돈이 든다 — 설정 셋 × 8편이면 1달러 안팎. 아무것도 저장 · 커밋하지 않는다.
 # 설정 이름: 모델(h 하이쿠 5.5 · s 소넷 5.5 · o 오퍼스 5.5) + 웹 검색 최대 횟수 + 사고 깊이(l · m · h · 없으면 기본).
+#
+# 시험 글은 회원 전용 구간(실적 분석 ~ 종합 의견)과 같은 글이다. 이 저장소는 공개라 실행 기록 · 첨부를 누구나 본다(2026-12-03 사장
+# "숨겨야지"). 그래서 본문(show) · 시험 글 묶음(save)은 key(세션의 공개 열쇠)를 넣은 실행만 잠가서 찍고, 첨부로는 올리지 않는다.
+# 세션은 python3 scripts/marketing_seal.py open --job <job 번호> 로 연다. key 가 없으면 비용 · 검사 줄만 찍는다.
 
 on:
   workflow_dispatch:
@@ -24,7 +28,10 @@ on:
         description: '기록에 찍을 칸만(쉼표 · 예: bear,risks · 비우면 핵심 칸)'
         default: ''
       save:
-        description: '시험 글 전부를 실행 첨부로 남긴다(1 · 저장소에는 쓰지 않는다 · 7일 보관)'
+        description: '시험 글 전부를 묶어 잠가 기록에 남긴다(1 · key 가 있어야 한다 · 저장소에는 쓰지 않는다)'
+        default: ''
+      key:
+        description: '세션 공개 열쇠(marketing_seal.py newkey) — 본문 · 시험 글 묶음을 잠가 찍는다. 비우면 비용 줄만 찍는다'
         default: ''
 
 permissions:
@@ -49,31 +56,36 @@ jobs:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
         run: python scripts/report_store.py key-env
 
+      # key 가 없으면 본문을 찍지 않는다(show 0 · 묶음 없음). key 가 있으면 이 단계의 출력 전부를 잠가 찍는다.
       - name: 리포트 비용 시험 (배치 · 저장 안 함)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          KEY: ${{ inputs.key }}
           REPORT_TRIAL_CONFIGS: ${{ inputs.configs }}
           REPORT_TRIAL_TICKERS: ${{ inputs.tickers }}
           REPORT_TRIAL_BATCH: ${{ inputs.batch_id }}
-          REPORT_TRIAL_SHOW: ${{ inputs.show }}
+          REPORT_TRIAL_SHOW: ${{ inputs.key != '' && inputs.show || '0' }}
           REPORT_TRIAL_SECTIONS: ${{ inputs.sections }}
-          REPORT_TRIAL_SAVE: ${{ inputs.save == '1' && format('{0}/trial_out', runner.temp) || '' }}
-        run: python3 scripts/report_trial.py
-
-      # 시험 글을 사람이 읽고 견주도록 실행 첨부로 남긴다(저장소 밖 폴더 · 커밋 없음).
-      - name: 시험 글 첨부 (save 를 켰을 때만)
-        if: ${{ inputs.save == '1' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: report-trial
-          path: ${{ runner.temp }}/trial_out
-          retention-days: 7
-
-      # 첨부 저장소에 닿지 못하는 곳(클로드 세션의 네트워크)에서도 읽도록 같은 묶음을 기록에 한 번 찍는다.
-      # 리포트 글과 비용 줄뿐이다 — 비밀 값 · 마케팅 숫자는 없다.
-      - name: 시험 글 묶음을 기록에 찍기 (save 를 켰을 때만)
-        if: ${{ inputs.save == '1' }}
+          REPORT_TRIAL_SAVE: ${{ inputs.key != '' && inputs.save == '1' && format('{0}/trial_out', runner.temp) || '' }}
+          SAVE: ${{ inputs.save }}
         run: |
-          echo "=====BEGIN-TRIAL-TGZ====="
-          tar -C "$RUNNER_TEMP" -czf - trial_out | base64 -w 4000
-          echo "=====END-TRIAL-TGZ====="
+          if [ -z "$KEY" ]; then
+            [ "$SAVE" = "1" ] && echo "::warning::save 는 key 가 있어야 한다 — 시험 글을 남기지 않는다"
+            exec python3 scripts/report_trial.py
+          fi
+          python3 scripts/marketing_seal.py check --key "$KEY"
+          st=0
+          python3 scripts/report_trial.py > "$RUNNER_TEMP/trial.txt" 2>&1 || st=$?
+          python3 scripts/marketing_seal.py seal --key "$KEY" --in "$RUNNER_TEMP/trial.txt"
+          exit $st
+
+      # 시험 글 묶음(글 · 결과 줄 · 가공 전 글)도 잠가 찍는다 — 첨부로 올리지 않는다(공개 저장소의 첨부는 누구나 받는다).
+      - name: 시험 글 묶음을 잠가 기록에 찍기 (save · key 를 넣었을 때만)
+        if: ${{ inputs.save == '1' && inputs.key != '' }}
+        env:
+          KEY: ${{ inputs.key }}
+        run: |
+          [ -d "$RUNNER_TEMP/trial_out" ] || { echo "시험 글 묶음 없음"; exit 0; }
+          { echo "=====BEGIN-TRIAL-TGZ====="; tar -C "$RUNNER_TEMP" -czf - trial_out | base64 -w 4000; echo "=====END-TRIAL-TGZ====="; } \
+            > "$RUNNER_TEMP/trial_tgz.txt"
+          python3 scripts/marketing_seal.py seal --key "$KEY" --in "$RUNNER_TEMP/trial_tgz.txt"

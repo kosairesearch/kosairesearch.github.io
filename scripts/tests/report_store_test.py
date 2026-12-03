@@ -203,5 +203,58 @@ lst = lambda t, pat: re.findall(r'"(\w+)"', (re.search(pat, t, re.S) or re.searc
 ok(lst(mjs, r"export const GATED_KEYS = \[([^\]]*)\]") == list(RS.GATED_KEYS), "노드(report_store.mjs)")
 ok(lst(fn, r"const GATED_KEYS = \[([^\]]*)\]") == list(RS.GATED_KEYS), "서버 함수(functions/index.js)")
 
+print("⑧ 공개 실행 기록 · 첨부에 본문을 싣지 않는다(수동 시험 작업 · 버린 글의 사정 — 2026-12-03)")
+# 이 저장소는 공개라 실행 기록 · 첨부를 누구나 본다. 리포트 본문(회원 전용 구간과 같은 글)을 그대로 찍던 수동 시험 작업 넷과
+# 자동 회수의 '깨진 자리' 기록을 고쳤다 — 글은 key(세션의 공개 열쇠)를 넣은 실행만 잠가 찍고, 자동 작업은 글자를 가린 꼴만 찍는다.
+import subprocess  # noqa: E402
+import yaml  # noqa: E402
+sk = RS.skeleton('매출은 2025년 3조원이다.","},"industry":{"ko":"반도체 업황 in 2025')
+ok(sk == '··· ····· ······","},"industry":{"ko":"··· ·· ·· ····' and len(sk) == len('매출은 2025년 3조원이다.","},"industry":{"ko":"반도체 업황 in 2025'),
+   "skeleton — 글자는 가리고 따옴표 · 괄호 · 쉼표 · 쌍점 · 칸 이름만 남긴다(길이 그대로)", sk)
+ok(RS.skeleton(None) == "" and RS.skeleton('{"verdict":{"body":{"en":"Overall"}}}') == '{"verdict":{"body":{"en":"·······"}}}',
+   "skeleton — 영어 글도 가리고 칸 이름은 둔다")
+for name in ("report_trial.yml", "review_replay.yml"):
+    t = (W / name).read_text(encoding="utf-8")
+    ok("actions/upload-artifact" not in t and "marketing_seal.py seal" in t and "key:" in t,
+       f"{name} — 첨부로 올리지 않고, 글은 key 를 넣은 실행만 잠가 찍는다")
+rr = yaml.safe_load((W / "review_replay.yml").read_text(encoding="utf-8"))
+rrun = next(x["run"] for x in rr["jobs"]["replay"]["steps"] if "review_replay.py" in (x.get("run") or ""))
+ok("| tee" not in rrun and rrun.count('> "$out"') == 3, "검토 시험 — 출력을 기록에 흘리지 않고 파일로만 받는다")
+# 실제 출력 꼴로 걸러 본다 — 그대로 찍는 줄(grep)에 옛 글 · 새 글이 하나도 없어야 한다
+pat = re.search(r"grep -E '([^']+)' \"\$out\"", rrun).group(1)
+sample = "\n".join([
+    "## 저장 전 검토 시험 — reports 2편 · claude-sonnet-5-5 배치 · 요청 2건",
+    "", "### 005930 삼성전자 — 고침 1곳 · 버림 1곳",
+    "  · [earnings.ko] 수치 오기",
+    "      - 2025년 영업이익은 32조 7,260억원으로 전년 대비 늘었다.",
+    "      + 2025년 영업이익은 32조 7,206억원으로 전년 대비 늘었다.",
+    'PATCH\t{"doc": "005930", "path": "earnings", "old": "옛 글", "new": "새 글"}',
+    "  ✗ 버림: 새 글에 재료에 없던 수치 — '9.9억원'",
+    "  ! 고친 뒤에도 남는 위반 1건: style",
+    "", "■ 합계 — 고침 1곳 · 버림 1곳 · 답 없음 0편 · 입력 10 · 출력 20 토큰 → 약 $0.01(배치 추정)"])
+got = subprocess.run(["grep", "-E", pat], input=sample, capture_output=True, text=True).stdout
+ok("영업이익" not in got and "옛 글" not in got and "9.9억원" not in got and "## 저장 전 검토 시험" in got and "■ 합계" in got
+   and "### 005930" in got, "검토 시험 — 그대로 찍는 줄은 머리 · 종목별 고침 수 · 합계뿐이다", got.replace("\n", " ⏎ ")[:160])
+sr = yaml.safe_load((W / "split_risks.yml").read_text(encoding="utf-8"))
+srun = next(x["run"] for x in sr["jobs"]["split"]["steps"] if "split_risks_batch.py apply" in (x.get("run") or ""))
+pat2 = re.search(r"grep -E '([^']+)' \"\$out\"", srun).group(1)
+sample2 = "\n".join([
+    "", "### split_005930 삼성전자",
+    "- 리스크 1 → 약세 2 · 같은 환율 사안",
+    "- 리스크 1 전: [환율] 원화 강세가 이어지면 수출 채산성이 낮아진다.",
+    "  리스크 1 후: [규제] 수출 규제가 강화되면 출하가 늦어질 수 있다.",
+    "  영어: [Rules] Tighter export rules could delay shipments.",
+    "  · 건너뜀 split_000660 — 리포트에 없는 수치(ko) 12%",
+    "", "## 리스크 나누기 — 저장하지 않음(시험) · 통과 1편(리스크를 바꾼 글 1편 · 1항목) · 건너뜀 1편 {}",
+    "- 판단 — 리스크 항목 3개 중 약세 요인과 같은 사안 1개",
+    "- 사용량 입력 1 · 캐시 쓰기 0 · 캐시 읽기 0 · 출력 1 · 배치 단가 약 0.00달러(콘솔이 기준)"])
+got2 = subprocess.run(["grep", "-E", pat2], input=sample2, capture_output=True, text=True).stdout
+ok("원화" not in got2 and "수출" not in got2 and "Tighter" not in got2 and "환율" not in got2 and "## 리스크 나누기" in got2
+   and "- 판단 —" in got2 and "- 사용량" in got2, "리스크 나누기 시험 — 그대로 찍는 줄은 통과 · 판단 · 사용량뿐이다",
+   got2.replace("\n", " ⏎ ")[:160])
+v2src = (ROOT / "scripts" / "generate_reports_v2.py").read_text(encoding="utf-8")
+ok("['sentence'][:" not in v2src and "report_store.skeleton(d['near'])" in v2src,
+   "리포트 v2 회수 기록 — 걸린 문장 대신 걸린 말만, 깨진 자리는 꼴만 찍는다(자동 작업 · 공개 기록)")
+
 print(f"\n통과 {PASS} · 실패 {FAIL}")
 sys.exit(1 if FAIL else 0)
