@@ -557,7 +557,7 @@ document.addEventListener('click',function(ev){
    다시 로그인했으면 받지 못한 사정(로그인)을 지우고 다시 받는다 */
 window.addEventListener('kos-auth',function(){
   if(GET_ERR==='unauthenticated'&&signedIn()) GET_ERR=null;
-  if(GATE&&LOADED&&REP&&TIER==='v2'&&(paywalled()!==_gated||(needGated()&&!_getting))) render();
+  if(GATE&&LOADED&&REP&&TIER==='v2'&&(paywalled()!==_gated||(!paywalled()&&needGated()&&!_getting&&!GET_ERR))) render();
 });
 @*/
 

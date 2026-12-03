@@ -40,5 +40,16 @@ export async function routeGated(ctx, root, opts = {}) {
   });
 }
 
+/* 파이어베이스를 통째로 막은 시험(바깥 요청을 모두 끊는 시험) — report-access.js 가 뜨지 못하므로 window.KOSReport 를 미리 세운다 */
+export async function installReportFake(ctx) {
+  await ctx.addInitScript(() => {
+    window.KOSReport = { fetch: async (tk) => {
+      const r = await fetch("/__gated/" + encodeURIComponent(tk) + ".json", { cache: "no-store" });
+      if (!r.ok) { const e = new Error("리포트를 찾을 수 없습니다."); e.code = r.status === 429 ? "resource-exhausted" : "not-found"; throw e; }
+      return r.json();
+    } };
+  });
+}
+
 /* 전체 리포트(시험이 잠긴 절의 글을 견줄 때) */
 export { loadFull, gatedOf };

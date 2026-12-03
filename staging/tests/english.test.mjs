@@ -30,6 +30,7 @@ import { readFile } from "node:fs/promises";
 import { readFileSync, existsSync, readdirSync, writeFileSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { FUNCTIONS_FAKE, routeGated } from "./lib/gated.mjs";
 
 let chromium;
 try { ({ chromium } = await import("playwright-core")); }
@@ -86,7 +87,7 @@ const FAKE = (signedIn) => ({
   "firebase-app": `export function initializeApp(c){ return { options: c || {} }; } export function getApp(){ return {}; } export function getApps(){ return []; }`,
   "firebase-auth": fakeAuth(signedIn),
   "firebase-firestore": FAKE_FS,
-  "firebase-functions": `export function getFunctions(){ return {}; } export function httpsCallable(){ return async () => ({ data: {} }); }`,
+  "firebase-functions": FUNCTIONS_FAKE,   /* 회원 전용 구간은 공개 파일에 없다(2026-12-03) — getReport 흉내(lib/gated.mjs) */
   "firebase-app-check": `export function initializeAppCheck(){ return {}; } export class ReCaptchaV3Provider { constructor(){} } export class ReCaptchaEnterpriseProvider { constructor(){} }`,
   "firebase-analytics": `export function getAnalytics(){ return {}; } export function logEvent(){} export function isSupported(){ return Promise.resolve(false); }`,
 });
@@ -116,6 +117,7 @@ const PENDING = "0220W0";   // 준비 중 화면은 이 종목의 리포트 파�
 
 async function scan(path, { signedIn = false, act = null, width = 1280, init = null, must = null } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+  await routeGated(ctx, ROOT);
   const fake = FAKE(signedIn);
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => {
     const m = route.request().url().match(/gstatic\.com\/firebasejs\/[\d.]+\/(firebase-[a-z-]+)\.js/);
@@ -287,6 +289,7 @@ for (const [name, path, opt] of CASES) {
    되돌린 화면이 처음 한국어 화면과 글자 하나까지 같아야 한다. 스크립트가 그린 설정 칸이 영어로 남던 자리다 */
 async function roundTrip(pre) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await routeGated(ctx, ROOT);
   const fake = FAKE(true);
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => {
     const m = route.request().url().match(/gstatic\.com\/firebasejs\/[\d.]+\/(firebase-[a-z-]+)\.js/);
