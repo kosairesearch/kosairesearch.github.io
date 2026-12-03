@@ -1,61 +1,12 @@
-Traceback (most recent call last):
-  File "/home/runner/work/kosairesearch.github.io/kosairesearch.github.io/scripts/collect_data.py", line 492, in collect_pykrx_bulk
-    cap = krx.get_market_cap_by_ticker(date, market=market_code)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pykrx/stock/stock_api.py", line 32, in wrapper
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pykrx/stock/stock_api.py", line 429, in get_market_cap_by_ticker
-    holiday = (df[["종가", "시가총액", "거래량", "거래대금"]] == 0).all(axis=None)
-               ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/frame.py", line 4119, in __getitem__
-    indexer = self.columns._get_indexer_strict(key, "columns")[1]
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
-    self._raise_if_missing(keyarr, indexer, axis_name)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
-    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
-KeyError: "None of [Index(['종가', '시가총액', '거래량', '거래대금'], dtype='object')] are in the [columns]"
-Traceback (most recent call last):
-  File "/home/runner/work/kosairesearch.github.io/kosairesearch.github.io/scripts/collect_data.py", line 492, in collect_pykrx_bulk
-    cap = krx.get_market_cap_by_ticker(date, market=market_code)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pykrx/stock/stock_api.py", line 32, in wrapper
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pykrx/stock/stock_api.py", line 429, in get_market_cap_by_ticker
-    holiday = (df[["종가", "시가총액", "거래량", "거래대금"]] == 0).all(axis=None)
-               ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/frame.py", line 4119, in __getitem__
-    indexer = self.columns._get_indexer_strict(key, "columns")[1]
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
-    self._raise_if_missing(keyarr, indexer, axis_name)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
-    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
-KeyError: "None of [Index(['종가', '시가총액', '거래량', '거래대금'], dtype='object')] are in the [columns]"
-Traceback (most recent call last):
-  File "/home/runner/work/kosairesearch.github.io/kosairesearch.github.io/scripts/collect_data.py", line 492, in collect_pykrx_bulk
-    cap = krx.get_market_cap_by_ticker(date, market=market_code)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pykrx/stock/stock_api.py", line 32, in wrapper
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pykrx/stock/stock_api.py", line 429, in get_market_cap_by_ticker
-    holiday = (df[["종가", "시가총액", "거래량", "거래대금"]] == 0).all(axis=None)
-               ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/frame.py", line 4119, in __getitem__
-    indexer = self.columns._get_indexer_strict(key, "columns")[1]
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 6212, in _get_indexer_strict
-    self._raise_if_missing(keyarr, indexer, axis_name)
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 6261, in _raise_if_missing
-    raise KeyError(f"None of [{key}] are in the [{axis_name}]")
-KeyError: "None of [Index(['종가', '시가총액', '거래량', '거래대금'], dtype='object')] are in the [columns]"
+DART_KEY_SET=true (len=40)
+=== 스크립트 시작 Thu Dec  3 13:19:15 UTC 2026 ===
 =======================================================
   KOS ai 데이터 수집 시작
 =======================================================
-KRX 로그인 실패: KRX_ID 또는 KRX_PW 환경 변수가 설정되지 않았습니다.
+KRX 로그인 시도...
+  로그인 ID: (가림)
+  [기준일] pykrx 경로 실패: JSONDecodeError: Expecting value: line 13 column 1 (char 25)
+  [기준일] pykrx로 판정 실패 — KRX 캐시 CSV 로 재시도
   기준 거래일: 20261203  |  현재 게시본: 20261203
 
 ## KOS ai 데이터 수집 — 기준 거래일 20261203
@@ -63,30 +14,22 @@ KRX 로그인 실패: KRX_ID 또는 KRX_PW 환경 변수가 설정되지 않았�
   [krx-cache] 가격 유효 0개 종목 (우선주·스팩 180개 제외)
   [수집] 20261203 캐시 미확보 — pykrx 경로로 전환
   [pykrx] 20261203 전종목 벌크 수집 시도... (종목명 재사용 2700개)
-    [코스피] 시가총액 조회...
-Error occurred in get_market_cap_by_ticker: Expecting value: line 1 column 1 (char 0)
-    [코스피] 오류: "None of [Index(['종가', '시가총액', '거래량', '거래대금'], dtype='object')] are in the [columns]"
-    [코스닥] 시가총액 조회...
-Error occurred in get_market_cap_by_ticker: Expecting value: line 1 column 1 (char 0)
-    [코스닥] 오류: "None of [Index(['종가', '시가총액', '거래량', '거래대금'], dtype='object')] are in the [columns]"
-    [코넥스] 시가총액 조회...
-Error occurred in get_market_cap_by_ticker: Expecting value: line 1 column 1 (char 0)
-    [코넥스] 오류: "None of [Index(['종가', '시가총액', '거래량', '거래대금'], dtype='object')] are in the [columns]"
+KRX 로그인 시도...
+  로그인 ID: (가림)
+  [pykrx] 벌크 수집 오류: JSONDecodeError: Expecting value: line 13 column 1 (char 25)
   [pykrx] 벌크 수집 결과: 0개 (가격 유효: 0개)
   [pykrx] 벌크 결과 부족 — 개별 폴백으로 전환
   [pykrx] 20261203 개별 OHLCV 수집...
-  [폴백] 개별 종목 OHLCV 수집 중... (대상 119개)
-Error occurred in get_stock_name: 'NoneType' object is not subscriptable
-    [102780] 오류: The truth value of a DataFrame is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().
-  [폴백] 117개 종목 수집 완료
-  [디버그] data/debug.json 저장 완료
-  [pykrx] 수집 결과: 117개 (가격 유효: 117개)
-- 시세 수집: 117개 종목 (데이터 거래일 20261203)
-- 영문명 이월: 117개
-  [DART] 영문명 미보강 0개 종목 DART 수집 중...
-  [DART] 영문명·시총 보강 완료
-  [분류] AI 업종 캐시 2739개 적용
-  [분류] 카테고리 부여 완료 — 기타 0/117개
-  [영문명] 한국거래소 기본정보를 받지 못함 — 건너뜀: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
-- 영문명 한국거래소 보완: 0개 · 남은 빈 종목: 0개
-❌ 시가총액>0 종목 0/117개로 비정상(DART 수집 실패 추정) — stocks.js 갱신 건너뜀, 기존 데이터 유지
+KRX 로그인 시도...
+  로그인 ID: (가림)
+  [pykrx] 개별 폴백 오류: JSONDecodeError: Expecting value: line 13 column 1 (char 25)
+  [pykrx] 수집 결과: 0개 (가격 유효: 0개)
+  [수집] 살아 있는 경로 없음 — 캐시 과거분 최후 시도(라벨은 실제 날짜)
+  [krx-cache] 20261203 CSV 2880행 로드
+  [krx-cache] 가격 유효 0개 종목 (우선주·스팩 180개 제외)
+- 시세 수집: 0개 종목 (데이터 거래일 20261203)
+⏭️ 시세 확보 실패 — 기존 데이터 유지(덮어쓰지 않음)
+게시본: dataDate=20261203  종목 2700개  lastUpdated=2026-12-03 21:57
+valuation.js dataDate=20261203 — 시세와 일치
+KRX 로그인 실패: KRX_ID 또는 KRX_PW 환경 변수가 설정되지 않았습니다.
+✅ 신선도 정상 — 최신 거래일 20261203 종가가 게시돼 있다.
