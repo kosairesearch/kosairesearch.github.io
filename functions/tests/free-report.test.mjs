@@ -30,9 +30,13 @@ const GOOGLE = { firebase: { sign_in_provider: "google.com" }, email_verified: t
 const PW_OK = { firebase: { sign_in_provider: "password" }, email_verified: true };
 const PW_NO = { firebase: { sign_in_provider: "password" }, email_verified: false };
 
+/* 서버 사본 문서 — scripts/report_store.py publish 가 올리는 꼴 그대로: 잠긴 칸을 JSON 한 덩어리(body)로 */
 function doc(t) {
+  const g = gated(t);
+  return { ticker: t, hash: "h" + t, updatedAt: "2026-12-03T00:00:00Z", body: JSON.stringify(g) };
+}
+function gated(t) {
   return {
-    ticker: t, hash: "h" + t, updatedAt: "2026-12-03",
     earnings: { ko: "실적 분석 " + t, en: "Earnings " + t },
     industry: { ko: "산업", en: "Industry" }, outlook: { ko: "전망", en: "Outlook" },
     valuation_comment: { ko: "밸류", en: "Valuation" },
@@ -134,6 +138,22 @@ section("⑥ 잠긴 칸 목록 = scripts/report_store.py GATED_KEYS = 화면의 
   const js = readFileSync(join(ROOT, "scripts", "build_stock_staging.py"), "utf8");
   const tz = JSON.parse(((/var TZ_KEYS=(\[[^\]]*\]);/.exec(js)) || [, "[]"])[1].replace(/'/g, '"'));
   eq("종목 화면 TZ_KEYS", tz, GATED);
+}
+
+/* ── ⑦ 서버 사본 문서의 꼴 ── */
+section("⑦ 서버 사본 문서 — publish 가 올리는 꼴(body · JSON 한 덩어리)을 풀어 준다");
+{
+  begin();
+  const r = await open(LIST[0]);
+  eq("body 를 풀어 잠긴 칸을 준다", r.data && r.data.paid.checkpoints, gated(LIST[0]).checkpoints);
+  ok("body · 지문 · 올린 시각은 paid 에 섞이지 않는다", !!r.data && !("body" in r.data.paid) && !("hash" in r.data.paid));
+  store.set(`reports_paid/${LIST[1]}`, Object.assign({ ticker: LIST[1], hash: "old" }, gated(LIST[1])));
+  eq("칸을 바로 둔 옛 꼴도 읽는다", (await open(LIST[1])).data.paid.verdict, gated(LIST[1]).verdict);
+  store.set(`reports_paid/${LIST[2]}`, { ticker: LIST[2], hash: "x", body: "{깨진" });
+  eq("body 가 깨졌으면 빈 칸(화면은 '불러오지 못했습니다')", (await open(LIST[2])).data.paid, {});
+  const HERE = dirname(fileURLToPath(import.meta.url));
+  const py = readFileSync(join(HERE, "..", "..", "scripts", "report_store.py"), "utf8");
+  ok("publish 가 이 꼴로 올린다(report_store.py — ticker · hash · body · updatedAt)", /\{"ticker": tk, "hash": want\[tk\], "body": text,/.test(py));
 }
 
 done();
