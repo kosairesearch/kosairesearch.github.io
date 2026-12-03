@@ -84,7 +84,8 @@ def report_jobs(tickers, recent):
         if not p.exists():
             print(f"  · {tk}: 리포트 없음 — 건너뜀")
             continue
-        rep = json.loads(p.read_text(encoding="utf-8"))
+        import report_store   # 회원 전용 구간은 봉인돼 있다(2026-12-03) — 풀어서 합친다(열쇠가 없으면 멈춘다)
+        rep = report_store.read(p)
         part = {k: v for k, v in rep.items() if k not in C._NOT_TEXT}
         material = M.review_material(rep.get("name") or tk, rep.get("quant"))
         names = f"  - {rep.get('name') or tk}({C.clean_en(rep.get('name_en'))}) — 이 리포트의 회사"

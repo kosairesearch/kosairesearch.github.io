@@ -355,24 +355,31 @@ def public_of(tk, rep, master=None):
     return pub, seal(tk, hid, master)
 
 
-def save(tk, rep, master=None):
-    """전체 리포트를 나눠 쓴다. 봉인 파일은 글이 바뀌었을 때만 다시 쓴다. 공개 파일에 쓴 dict 를 돌려준다."""
+def save(tk, rep, master=None, pub_file=None):
+    """전체 리포트를 나눠 쓴다. 봉인 파일은 글이 바뀌었을 때만 다시 쓴다. 공개 파일에 쓴 dict 를 돌려준다.
+    pub_file 을 주면 그 자리에 쓰고 봉인 파일은 그 옆 폴더(../reports_v2_sealed)에 둔다 — 시험이 임시 폴더를 쓸 때."""
     if not TICKER.fullmatch(tk):
         raise ValueError(f"종목코드가 아니다: {tk!r}")
     pub, blob = public_of(tk, rep, master)
-    sp = seal_path(tk)
+    pp = Path(pub_file) if pub_file else pub_path(tk)
+    sp = pp.parent.parent / "reports_v2_sealed" / f"{tk}.bin"
     if blob is not None:
-        SEAL_DIR.mkdir(parents=True, exist_ok=True)
+        sp.parent.mkdir(parents=True, exist_ok=True)
         if not (sp.exists() and sp.read_bytes() == blob):
             sp.write_bytes(blob)
     elif sp.exists():
         sp.unlink()
-    pp = pub_path(tk)
-    PUB_DIR.mkdir(parents=True, exist_ok=True)
+    pp.parent.mkdir(parents=True, exist_ok=True)
     text = dumps(pub)
     if not (pp.exists() and pp.read_text(encoding="utf-8") == text):
         pp.write_text(text, encoding="utf-8")
     return pub
+
+
+def save_file(f, rep, master=None):
+    """리포트 파일 자리(공개 파일 경로)에 나눠 쓴다 — 고치는 도구(repair_rules_batch · split_risks_batch)가 쓴다."""
+    f = Path(f)
+    return save(f.stem, rep, master, pub_file=f)
 
 
 def _tk_of(x):
@@ -407,6 +414,22 @@ def loads(text, tk, master=None):
     if not is_sealed(pub):
         return pub
     return merge(pub, load_hidden(tk, master))
+
+
+def read(f, master=None, required=True):
+    """리포트 파일 하나(경로) → 전체 리포트. data/reports_v2 의 봉인한 파일이면 옆 폴더(reports_v2_sealed)의 봉인을 풀어 합친다 —
+    시험이 임시 폴더에 옮긴 사본을 읽어도 그 옆의 봉인 파일을 본다. 옛 형식(data/reports) · 봉인하지 않은 파일은 그대로.
+    열쇠가 없을 때 required 가 거짓이면 공개 칸만 돌려준다(모닝브리핑 재료처럼 없어도 되는 곳만 — 검사는 늘 required)."""
+    f = Path(f)
+    pub = json.loads(f.read_text(encoding="utf-8"))
+    if not is_sealed(pub):
+        return pub
+    if not required and not has_key():
+        return pub
+    sp = f.parent.parent / "reports_v2_sealed" / f"{f.stem}.bin"
+    if not sp.exists():
+        raise SealError(f"{f.stem}: 봉인 파일이 없다({sp})")
+    return merge(pub, unseal(f.stem, sp.read_bytes(), master))
 
 
 def tickers():

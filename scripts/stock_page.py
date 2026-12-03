@@ -181,9 +181,15 @@ def load_data():
     return {'stocks': stocks, 'dataDate': str(live.get('dataDate') or ''), 'val': val, 'v2': v2, 'v1': v1}
 
 
-def load_report(tk, D):
+def load_report(tk, D, full=False):
+    """리포트 한 편과 형식. 새 형식의 회원 전용 구간은 봉인돼 있다(2026-12-03) — full 이면 풀어서 합친다(열쇠가 없으면 멈춘다).
+    이름 · 제목만 쓰는 곳(build_stock_static)은 공개 칸으로 충분하다."""
     if tk in D['v2']:
-        return json.load(open(ROOT / f'data/reports_v2/{tk}.json', encoding='utf-8')), 'v2'
+        f = ROOT / f'data/reports_v2/{tk}.json'
+        if full:
+            import report_store
+            return report_store.read(f), 'v2'
+        return json.load(open(f, encoding='utf-8')), 'v2'
     if tk in D['v1']:
         return json.load(open(ROOT / f'data/reports/{tk}.json', encoding='utf-8')), 'v1'
     return None, 'none'
@@ -540,7 +546,7 @@ def _body_v1(rep):
 def render(tk, D, inline=True, assets=None, index=False, base=SITE, dir_path='stock', preview=False):
     """한 장. inline=True 면 CSS·JS 를 안에 넣고(시안), 아니면 assets={'css':href,'js':href} 를 잇는다."""
     st = D['stocks'].get(tk)
-    rep, tier = load_report(tk, D)
+    rep, tier = load_report(tk, D, full=True)
     if st is None:
         if rep is None:
             raise KeyError(tk)

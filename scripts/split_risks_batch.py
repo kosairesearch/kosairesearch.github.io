@@ -456,7 +456,7 @@ def cmd_apply(cl, state=None, show=False, dry=False):
         if show:
             _show(cid, rep_now, rep2, ans, want)
         if not dry:
-            f.write_text(R.dump_like(rep2, text), encoding="utf-8")
+            R.write(f, rep2, text)
         saved.append(f.stem)
         if want:
             changed += 1
