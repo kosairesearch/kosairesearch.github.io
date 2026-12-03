@@ -32,7 +32,8 @@ import { fileURLToPath } from "node:url";
 import { dirname, join, resolve as resolvePath } from "node:path";
 
 process.env.TZ = "UTC";
-process.env.KOSAI_PAYMENTS = "on";
+/* 결제 꺼짐(지금 · 무료 회원 열람)을 보려면 불러오기 전에 HARNESS_PAYMENTS=off — free-report.test 가 동적 import 로 쓴다 */
+process.env.KOSAI_PAYMENTS = process.env.HARNESS_PAYMENTS === "off" ? "" : "on";
 
 export const MIN = 60 * 1000, HOUR = 60 * MIN, DAY = 24 * HOUR;
 export const UID = "u1";
@@ -316,12 +317,12 @@ export const fns = require(INDEX);
 /* ── 부르기 ────────────────────────────────────────────────── */
 const quiet = { log: console.log, warn: console.warn, error: console.error };
 /* 함수가 남기는 기록 줄은 시험 출력에서 뺀다. 성공하면 {data}, 실패하면 {error}. */
-export async function call(name, data = {}, { uid = UID } = {}) {
+export async function call(name, data = {}, { uid = UID, token = {} } = {}) {
   const fn = fns[name];
   if (typeof fn !== "function") return { error: { code: "no-function", message: `${name} 함수가 없다` } };
   console.log = console.warn = console.error = () => {};
   try {
-    return { data: await fn({ data, auth: uid ? { uid, token: {} } : null, rawRequest: { headers: {} } }) };
+    return { data: await fn({ data, auth: uid ? { uid, token } : null, rawRequest: { headers: {} } }) };
   } catch (e) {
     return { error: { code: e.code || "?", message: e.message, details: e.details } };
   } finally { Object.assign(console, quiet); }

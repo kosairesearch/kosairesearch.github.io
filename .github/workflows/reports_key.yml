@@ -1,0 +1,72 @@
+name: 🔑 리포트 열쇠 (회원 전용 구간 봉인)
+
+# 리포트의 회원 전용 구간(실적 분석 ~ 종합 의견)은 공개 파일에 없고 봉인돼 있다(2026-12-03 사장 "숨겨야지" · scripts/report_store.py).
+# 봉인 열쇠는 Firestore(opsSecrets/reports)에 있다 — 서비스 계정만 읽는다. 이 작업은 손으로만 돈다.
+#   init     열쇠가 없으면 만든다(이미 있으면 그대로 — 바꾸면 봉인한 글을 열 수 없다)
+#   seal     클로드 세션의 공개 열쇠(marketing_seal.py newkey 가 찍는 한 줄)로 열쇠를 잠가 찍는다 → 세션이
+#            python3 scripts/report_store.py key-open --job <job 번호> 로 ~/.kosai/reports-key 에 둔다(열쇠는 어디에도 찍지 않는다)
+#   publish  서버 사본(Firestore reports_paid)을 이 실행의 판(ref)의 봉인 파일에 맞춘다 — 처음 올릴 때 · 손으로 맞출 때
+#   check    봉인 점검(새는 글 · 봉인 누락 · 지문 · 미리보기)
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'seal · init · publish · check'
+        type: choice
+        options: [seal, init, publish, check]
+        default: seal
+      key:
+        description: 'seal — 세션의 공개 열쇠 한 줄(공개 열쇠라 보여도 된다)'
+        required: false
+        default: ''
+      force:
+        description: 'publish — 지문이 같아도 모두 다시 올린다'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reports-key
+  cancel-in-progress: false
+
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q cryptography google-cloud-firestore
+
+      - name: 열쇠 만들기(없을 때만)
+        if: ${{ inputs.mode == 'init' }}
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: python scripts/report_store.py key-init
+
+      - name: 🔑 리포트 열쇠 받기
+        if: ${{ inputs.mode != 'init' }}
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: python scripts/report_store.py key-env
+
+      - name: 세션에 잠가 건네기
+        if: ${{ inputs.mode == 'seal' }}
+        env:
+          KEY: ${{ inputs.key }}
+        run: python scripts/report_store.py key-seal --key "$KEY"
+
+      - name: 서버 사본 맞추기(이 판)
+        if: ${{ inputs.mode == 'publish' }}
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE" = "true" ]; then python scripts/report_store.py publish --force; else python scripts/report_store.py publish; fi
+
+      - name: 봉인 점검
+        if: ${{ inputs.mode == 'check' }}
+        run: python scripts/report_store.py check
