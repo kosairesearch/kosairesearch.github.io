@@ -50,6 +50,38 @@ jobs:
         with:
           python-version: '3.11'
 
+      # 회원 전용 구간(실적 분석 ~ 종합 의견 · 2026-12-03 · scripts/report_store.py) — 공개 파일에 그 구간이 든 리포트(봉인 전 코드로 돈
+      # 실행 · 손으로 쓴 글)를 봉인하고, 두 작업이 같은 리포트를 엇갈려 고쳐 지문 · 미리보기가 봉인과 어긋난 공개 파일을 고친 뒤 올린다.
+      # 그다음 서버 사본(Firestore reports_paid)을 main 에 맞춘다. 이 단계가 실패해도 아래 정리는 돈다.
+      - name: 🔑 리포트 열쇠 받기
+        id: rkey
+        continue-on-error: true
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          pip install -q cryptography google-cloud-firestore
+          python scripts/report_store.py key-env
+
+      - name: 🔐 회원 전용 구간 봉인 정리 · 서버 사본 맞추기
+        if: ${{ steps.rkey.outcome == 'success' }}
+        continue-on-error: true
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          git config --global user.email "bot@kosairesearch.github.io"
+          git config --global user.name "KOS ai Bot"
+          for i in $(seq 1 10); do
+            git fetch origin main -q && git reset --hard FETCH_HEAD -q
+            python scripts/report_store.py strip
+            python scripts/report_store.py fix
+            git add -A data/reports_v2 data/reports_v2_sealed
+            if git diff --cached --quiet; then echo "봉인 정리할 것 없음"; break; fi
+            git commit -q -m "🔐 회원 전용 구간 봉인 정리 $(TZ='Asia/Seoul' date +'%Y-%m-%d %H:%M KST')"
+            if git push origin main 2>/dev/null; then echo "봉인 정리 반영"; break; fi
+            sleep $(( (RANDOM % 9) + 2 ))
+          done
+          bash scripts/publish_main.sh
+
       # 병렬 리포트 run은 종목 JSON만 커밋하므로, 전역 파일들은 여기서 단일
       # 직렬로 재생성한다(표준 라이브러리만 사용).
       #   · data/reports-index.js  목록 페이지 제목·날짜

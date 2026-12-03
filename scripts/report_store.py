@@ -502,24 +502,29 @@ def fix(master=None):
     return done
 
 
-def guard(since):
-    """since 뒤에 바뀐 공개 파일 가운데 잠긴 칸이 든 것 — 올리기 전에 막는다(열쇠 없이)."""
-    r = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", f"{since}..HEAD", "--", "data/reports_v2/"],
-                       cwd=ROOT, capture_output=True, text=True)
+def guard(since, repo=None):
+    """since 뒤에 바뀐 공개 파일 가운데 잠긴 칸(GATED_KEYS)이 든 것 — 올리기 전에 막는다(열쇠 없이). repo 는 지금 폴더의 저장소
+    (push_main.sh 는 작업 파일의 저장소에서 부른다). 범위 안의 커밋마다 본다 — 마지막 판에서 고쳤어도 중간 커밋에 남으면 이력에 실린다."""
+    repo = Path(repo or os.getcwd())
+    r = subprocess.run(["git", "rev-list", f"{since}..HEAD"], cwd=repo, capture_output=True, text=True)
     if r.returncode != 0:
-        raise SystemExit(f"git diff 실패: {r.stderr.strip()[:200]}")
-    bad = []
-    for f in r.stdout.split():
-        p = ROOT / f
-        if not (p.exists() and TICKER.fullmatch(p.stem) and p.suffix == ".json"):
-            continue
-        try:
-            pub = json.loads(p.read_text(encoding="utf-8"))
-        except Exception:                                    # noqa: BLE001
-            continue
-        if leaked(pub):
-            bad.append(p.stem)
-    return bad
+        raise SystemExit(f"git rev-list 실패: {r.stderr.strip()[:200]}")
+    bad = set()
+    for c in r.stdout.split():
+        d = subprocess.run(["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "--diff-filter=AM", c, "--", "data/reports_v2/"],
+                           cwd=repo, capture_output=True, text=True)
+        for f in d.stdout.split():
+            p = Path(f)
+            if not (TICKER.fullmatch(p.stem) and p.suffix == ".json"):
+                continue
+            t = subprocess.run(["git", "show", f"{c}:{f}"], cwd=repo, capture_output=True, text=True)
+            try:
+                pub = json.loads(t.stdout)
+            except Exception:                                # noqa: BLE001
+                continue
+            if isinstance(pub, dict) and any(k in pub for k in GATED_KEYS):
+                bad.add(p.stem)
+    return sorted(bad)
 
 
 # ── 서버 사본(Firestore reports_paid) ────────────────────────────────────────

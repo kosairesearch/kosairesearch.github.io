@@ -520,18 +520,25 @@ function wireLock(){}
 /* 회원 전용 구간은 공개 파일에 없다(2026-12-03 — scripts/report_store.py 가 봉인하고 서버 사본을 함수 getReport 가 회원에게 준다).
    로그인 회원이면 report-access.js(window.KOSReport)로 받아 REP 에 채우고 다시 그린다. 받는 동안 · 받지 못하면 미리보기와 안내 카드를 둔다.
    받지 못한 사정이 로그인이면(세션 만료 · 메일 미인증) 로그인 카드를 그린다. */
-var GOT=null, _getting=false, _waitR=false, GET_ERR=null;
+var GOT=null, _getting=false, _waitR=null, GET_ERR=null;
 function needGated(){ return !!(GATE&&REP&&REP.gated&&TIER==='v2'&&!GOT&&GET_ERR!=='unauthenticated'); }
 function getGated(){
   if(GOT||_getting||!needGated()||GET_ERR) return;
-  var R=window.KOSReport;
-  if(!R){ if(!_waitR){ _waitR=true; document.addEventListener('kos-report-ready',function(){ _waitR=false; getGated(); },{once:true}); } return; }
-  _getting=true;
-  R.fetch(TK,EN()?'en':'ko').then(function(r){
-    var p=r&&r.paid; if(!p||!Object.keys(p).length){ var e0=new Error('빈 응답'); e0.code='not-found'; throw e0; }
-    _getting=false; GOT=p; TZ_KEYS.forEach(function(k){ if(p[k]!=null) REP[k]=p[k]; });
-    render();
-  }).catch(function(e){ _getting=false; GET_ERR=(e&&e.code)||'internal'; render(); });
+  _getting=true;   /* 모듈을 기다리는 동안도 받는 중이다 — 그사이 로그인 알림이 와도 다시 그리지 않는다 */
+  var go=function(){
+    clearTimeout(_waitR);
+    window.KOSReport.fetch(TK,EN()?'en':'ko').then(function(r){
+      var p=r&&r.paid; if(!p||!Object.keys(p).length){ var e0=new Error('빈 응답'); e0.code='not-found'; throw e0; }
+      _getting=false; GOT=p; TZ_KEYS.forEach(function(k){ if(p[k]!=null) REP[k]=p[k]; });
+      render();
+    }).catch(function(e){ _getting=false; GET_ERR=(e&&e.code)||'internal'; render(); });
+  };
+  if(window.KOSReport) go();
+  else{
+    document.addEventListener('kos-report-ready',go,{once:true});
+    /* 모듈을 끝내 못 받으면(통신이 끊김 · 막힘) 기다리게 두지 않는다 — 다시 시도 단추를 둔다 */
+    _waitR=setTimeout(function(){ if(!window.KOSReport){ document.removeEventListener('kos-report-ready',go); _getting=false; GET_ERR='unavailable'; render(); } },15000);
+  }
 }
 function waitBlock(tz){
   var e=GET_ERR, busy=e==='resource-exhausted';
