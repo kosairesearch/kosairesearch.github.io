@@ -1,0 +1,44 @@
+name: 🔐 회원 전용 구간 전달 점검 (수동 · 돈 안 듦)
+
+# 실제 함수 getReport 를 비회원 · 점검용 회원으로 불러 본다(2026-12-03 · scripts/probe_report_access.cjs).
+# 비회원은 거절되고, kosai.kr 의 브라우저 요청(CORS)을 받고, 회원은 잠긴 아홉 칸을 받으며 그 지문이 공개 파일과 같은지 본다.
+# 저장소의 시험은 함수 묶음 · 파이어베이스를 가짜로 끼우므로 실제 경로는 이 점검으로만 본다 — 함수를 다시 배포하거나
+# report-access.js · report_store.py publish 를 고친 뒤에 돌린다. 점검용 회원(probe-report-access)은 끝나면 지운다.
+# 실행 기록은 공개다 — 스크립트는 글을 찍지 않는다(칸 이름 · 개수 · 글자 수 · 지문이 같은지만). 수동 실행만 — 예약을 걸지 말 것.
+on:
+  workflow_dispatch:
+    inputs:
+      tickers:
+        description: '종목코드(쉼표)'
+        default: '005930,000660,035420'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 함수 의존성 설치
+        run: cd functions && npm install --no-audit --no-fund
+
+      - name: 서비스 계정 인증
+        env:
+          SA: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          printf '%s' "$SA" > "$HOME/sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$HOME/sa.json" >> "$GITHUB_ENV"
+
+      - name: 점검
+        env:
+          TICKERS: ${{ inputs.tickers }}
+          GCLOUD_PROJECT: kosai-ae167
+          GOOGLE_CLOUD_PROJECT: kosai-ae167
+        run: node scripts/probe_report_access.cjs

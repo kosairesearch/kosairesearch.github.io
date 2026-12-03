@@ -1148,6 +1148,9 @@ KOSAI 계정은 없는데 연결만 남은 사람은 화면 없이 계정이 만
     본다. 화면의 미리보기 · 문단 자르기를 고치면 report_store.py 도 같이 고치고 `report_store.py fix` 로 공개 파일을 다시 만든다.
   · **시험** — 로그인 회원 화면을 그리는 브라우저 시험은 `staging/tests/lib/gated.mjs`(가짜 함수 묶음 FUNCTIONS_FAKE · routeGated — 저장소의 봉인을 풀어
     답한다)를 쓴다. 열쇠가 없으면 멈춘다 — 공개 칸만으로 통과하지 않게. 함수는 `functions/tests/free-report.test.mjs`(고치기 전 함수는 걸린다).
+    이 시험들은 함수 묶음 · 파이어베이스를 가짜로 끼우므로, 실제 경로(실제 함수 · 서버 사본 · kosai.kr 의 브라우저 요청)는 Actions → 🔐 회원 전용
+    구간 전달 점검(report_access_probe.yml · 수동 · 돈 안 듦 · `scripts/probe_report_access.cjs`)으로 본다 — 비회원 거절 · CORS · 점검용 회원(맞춤 토큰 ·
+    끝나면 지운다)이 아홉 칸을 받고 지문이 공개 파일과 같은지 · 없는 종목. **함수를 다시 배포하거나 report-access.js · publish 를 고치면 돌린다.**
   · **공개 실행 기록 · 첨부에도 본문을 싣지 않는다** — 이 저장소는 공개라 Actions 실행 기록과 첨부를 누구나 본다. 본문을 찍던 수동 작업 넷(비용 시험
     report_trial.yml · 저장 전 검토 시험 review_replay.yml · 리스크 나누기 시험 split_risks.yml · 버린 글 진단 generate_reports_batch.yml dump)은
     `key`(세션의 공개 열쇠 · `marketing_seal.py newkey`)를 넣은 실행에서만 본문을 잠가 찍고, 첨부로는 올리지 않는다(세션은
