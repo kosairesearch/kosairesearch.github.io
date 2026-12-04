@@ -181,7 +181,11 @@ const state = (page) => page.evaluate(() => {
   return {
     secs: [...pg.querySelectorAll("section.sec")].map((e) => e.id).join(","),
     card: !!card, cardH: card ? card.getBoundingClientRect().height : 0,
-    h3: card ? card.querySelector("h3").textContent : "",
+    h3: card ? card.querySelector("h3").textContent.replace(/\u00a0/g, " ") : "",
+    sub: card ? ((card.querySelector(".lock-sub") || {}).textContent || "") : "",
+    rows: card ? [...card.querySelectorAll(".lock-rows li")].map((li) => [li.querySelector(".n").textContent, li.lastElementChild.textContent]) : [],
+    btns: card ? [...card.querySelectorAll(".lock-cta a")].map((a) => a.textContent) : [],
+    cardText: card ? card.textContent : "",
     cta: card ? [...card.querySelectorAll(".lock-cta a")].map((a) => a.getAttribute("href")) : [],
     ctaFlex: card ? getComputedStyle(card.querySelector(".lock-cta")).display : "",
     mask: cs ? String(cs.maskImage || cs.webkitMaskImage || "") : "",
@@ -225,11 +229,21 @@ try {
       ok(src.includes(leadText(l)), `${path} — 미리보기(실적 분석 앞 문단)는 있다`);
       ok(s.card && s.cta[0] === SIGNUP(self) && s.cta[1] === LOGIN(self), `${path} — 로그인 카드 · 가입과 로그인 링크(돌아올 곳 ${self})`, s.cta.join(" , "));
       ok(s.locks === 9, `${path} — 목차의 04~12 에 자물쇠`, String(s.locks));
+      /* 카드 문구 — 2026-12-04 사장 확인(제목 · 항목 수와 분량 · 세로 목록 · 단추). 가운뎃점(아래아)과 '회원가입은 무료' 줄은 없다 */
+      const CARD = l === "en"
+        ? { h3: "Sign in to read the rest of this report", sub: /^9 sections, about \d+ min read$/, first: "Earnings analysis", last: "Overall view", btns: "Sign up,Sign in" }
+        : { h3: "이어지는 내용은 로그인 후 확인하실 수 있습니다", sub: /^9개 항목, 약 \d+분 분량$/, first: "실적 분석", last: "종합 의견", btns: "회원가입,로그인" };
+      ok(s.h3 === CARD.h3, `${path} — 카드 제목`, s.h3);
+      ok(CARD.sub.test(s.sub), `${path} — 항목 수와 분량 한 줄`, s.sub);
+      ok(s.rows.length === 9 && s.rows.map((r) => r[0]).join(",") === "04,05,06,07,08,09,10,11,12" && s.rows[0][1] === CARD.first && s.rows[8][1] === CARD.last,
+        `${path} — 잠긴 항목 아홉을 절 번호와 함께 세로로`, JSON.stringify(s.rows.slice(0, 2)) + " … " + JSON.stringify(s.rows.slice(-1)));
+      ok(s.btns.join(",") === CARD.btns, `${path} — 단추 이름`, s.btns.join(","));
+      ok(!/[·ㆍ]/.test(s.cardText) && !/무료|free/i.test(s.cardText), `${path} — 카드에 가운뎃점 · 무료 안내가 없다`, s.cardText.slice(0, 80));
       ok(s.free === false, `${path} — 구조화 데이터 isAccessibleForFree false`, String(s.free));
       ok(!s.note, `${path} — 시행 전 안내 한 줄이 없다`);
       ok(/^[0-9a-f]{8}$/.test(s.pre || ""), `${path} — 미리 그린 표시(data-pre)가 있다`);
       if (l === "en") {
-        ok(s.h3 === "The full report is available to signed-in members", "영어 페이지 — 카드가 영어", s.h3);
+        ok(s.h3 === "Sign in to read the rest of this report", "영어 페이지 — 카드가 영어", s.h3);
         ok(!/[가-힣]/.test(s.text), "영어 페이지 — 본문에 한글이 없다", (s.text.match(/[가-힣]+/g) || []).slice(0, 5).join(" "));
       }
       await page.close();
@@ -375,7 +389,8 @@ try {
     await page.waitForTimeout(300);
     const s = await state(page);
     const tag = lang ? "한국어 페이지를 영어로 정한 사람" : "영어 페이지";
-    ok(s.h3 === "The full report is available to signed-in members" && /Free to sign up/.test(s.text), `${tag} — 카드가 영어`, s.h3);
+    ok(s.h3 === "Sign in to read the rest of this report" && /^\d+ sections, about \d+ min read$/.test(s.sub) && s.rows.length === 9 && s.rows[0][1] === "Earnings analysis",
+      `${tag} — 카드가 영어`, s.h3 + " / " + s.sub + " / " + (s.rows[0] || []).join(" "));
     ok(!/[가-힣]/.test(s.text), `${tag} — 화면에 한글이 없다`, (s.text.match(/[가-힣]+/g) || []).slice(0, 5).join(" "));
     ok(s.cta[0] === SIGNUP(self) && s.cta[1] === LOGIN(self), `${tag} — 돌아올 곳 ${self}`, s.cta.join(" , "));
     ok(errors.length === 0, `${tag} — 페이지 오류 없음`, errors.slice(0, 2).join(" | "));

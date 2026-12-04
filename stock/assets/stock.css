@@ -252,10 +252,12 @@ html[lang="en"] #page[data-pre]:not([data-pre-lang="en"]){visibility:hidden;anim
 .tz-fade{max-height:336px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 56px,rgba(0,0,0,.6) 126px,rgba(0,0,0,.3) 224px,transparent 336px);mask-image:linear-gradient(to bottom,#000 0,#000 56px,rgba(0,0,0,.6) 126px,rgba(0,0,0,.3) 224px,transparent 336px)}
 .lockwrap{max-width:720px}
 .lockwrap.pending{visibility:hidden}
-.lock{border-top:1px solid var(--line);padding:32px 0;margin:24px 0 0}
-.lock h3{margin:0;font:700 22px/30px var(--font);letter-spacing:-.02em}
+.lock{border-top:2px solid var(--ink);padding:32px 0;margin:24px 0 0}
+.lock h3{margin:0;font:700 22px/30px var(--font);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
 .lock-sub{margin:8px 0 0;font:400 14px/22px var(--font);color:var(--ink-72)}
-.lock-list{margin:14px 0 0;font:400 13px/20px var(--font);color:var(--ink-62)} .lock-list span+span::before{content:" · "}
+.lock-rows{list-style:none;margin:18px 0 0;padding:0;max-width:460px;border-top:1px solid var(--line)}
+.lock-rows li{display:flex;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--hair);font:500 15px/22px var(--font);color:var(--ink)}
+.lock-rows .n{flex:none;min-width:20px;font:600 13px/20px var(--font);color:var(--ink-62)}
 .lock-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .lock-note{margin:14px 0 0;font:400 12px/18px var(--font);color:var(--ink-62)}
 .lock-err{display:none;margin:12px 0 0;font:400 13px/20px var(--font);color:var(--up)} .lock-err.show{display:block}
