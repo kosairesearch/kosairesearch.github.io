@@ -93,10 +93,12 @@ LOCK_CSS = '''/* 유료 구간 — 잠긴 첫 절의 제목과 앞 문단들을 
 .tz-fade{max-height:336px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 56px,rgba(0,0,0,.6) 126px,rgba(0,0,0,.3) 224px,transparent 336px);mask-image:linear-gradient(to bottom,#000 0,#000 56px,rgba(0,0,0,.6) 126px,rgba(0,0,0,.3) 224px,transparent 336px)}
 .lockwrap{max-width:720px}
 .lockwrap.pending{visibility:hidden}
-.lock{border-top:1px solid var(--line);padding:32px 0;margin:24px 0 0}
-.lock h3{margin:0;font:700 22px/30px var(--font);letter-spacing:-.02em}
+.lock{border-top:2px solid var(--ink);padding:32px 0;margin:24px 0 0}
+.lock h3{margin:0;font:700 22px/30px var(--font);letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
 .lock-sub{margin:8px 0 0;font:400 14px/22px var(--font);color:var(--ink-72)}
-.lock-list{margin:14px 0 0;font:400 13px/20px var(--font);color:var(--ink-62)} .lock-list span+span::before{content:" · "}
+.lock-rows{list-style:none;margin:18px 0 0;padding:0;max-width:460px;border-top:1px solid var(--line)}
+.lock-rows li{display:flex;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--hair);font:500 15px/22px var(--font);color:var(--ink)}
+.lock-rows .n{flex:none;min-width:20px;font:600 13px/20px var(--font);color:var(--ink-62)}
 .lock-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .lock-note{margin:14px 0 0;font:400 12px/18px var(--font);color:var(--ink-62)}
 .lock-err{display:none;margin:12px 0 0;font:400 13px/20px var(--font);color:var(--up)} .lock-err.show{display:block}
@@ -142,13 +144,13 @@ window.kosHash=function(s){ var x=0x811c9dc5; for(var k=0;k<s.length;k++){ x^=s.
 /* 영어 화면(staging/i18n.js) — 리포트 본문은 자료의 영어 쪽(pk), 라벨은 아래 T, 나머지 한국어 문구는 사전이 바꾼다. */
 var I18=window.KOSi18n; function EN(){ return !!(I18&&I18.lang==='en'); }
 var T_EN={ watch:'Add to Watchlist', watched:'In Watchlist', peers:'Other reports in this industry', peersMore:'View industry analysis',/*@paid*/
-  lockTitle:'The full report is available to members', lockSub:'Membership ₩__PRICE__ a month', lockSubN:'{s} sections · about {m} min read · Membership ₩__PRICE__ a month',
+  lockTitle:'The full report is available to members', lockSub:'Membership ₩__PRICE__ a month', lockSubN:'{s} sections, about {m} min read, Membership ₩__PRICE__ a month',
   cta:'See membership', ctaLogin:'Sign in to keep reading', ctaOpen:'Continue reading', loading:'Loading…',
   note:'Already a member? Please sign in.',
   burstT:'You opened too many reports in a short time, so viewing is paused for a while.', burstS:'Please try again shortly.',
   errNone:'The members-only sections for this stock are not ready yet.', errFail:'Could not load. Please try again shortly.'/*@/paid*/ };
 var T={ watch:'관심종목 추가', watched:'관심종목 추가됨', peers:'같은 업종의 다른 리포트', peersMore:'업종 분석 보기',/*@paid*/
-  lockTitle:'리포트 전체는 구독 회원에게 제공됩니다', lockSub:'멤버십 월 __PRICE__원', lockSubN:'{s}개 섹션 · 약 {m}분 분량 · 멤버십 월 __PRICE__원',
+  lockTitle:'리포트 전체는 구독 회원에게 제공됩니다', lockSub:'멤버십 월 __PRICE__원', lockSubN:'{s}개 항목, 약 {m}분 분량, 멤버십 월 __PRICE__원',
   cta:'멤버십 보기', ctaLogin:'로그인하고 이어 보기', ctaOpen:'이어서 읽기', loading:'불러오는 중…',
   note:'이미 구독 중이시라면 로그인하여 주시기 바랍니다.',
   burstT:'짧은 시간에 리포트를 너무 많이 열어 열람이 잠시 제한되었습니다.', burstS:'잠시 후 다시 이용하여 주시기 바랍니다.',
@@ -412,25 +414,30 @@ function teaserPane(P){
   var tz=REP.teaser; if(tz&&!Array.isArray(tz)) tz=tz[EN()?'en':'ko'];   /* 공개 파일의 teaser 는 말마다 따로다(글자 수가 말마다 다르다) */
   if(!tz||!tz.length) tz=deriveTeaser();
   var byKey={}; (tz||[]).forEach(function(t){ byKey[t.k]=t; });
-  var h='', chars=0, names=[];
+  var h='', chars=0, names=[], rows=[];
   P.paid.forEach(function(s){
     var key=TZ_KEYS[s[0]-4], t=byKey[key], lead;
-    chars+=tzChars(t); names.push(s[1]);
+    chars+=tzChars(t); names.push(s[1]); rows.push([s[0],s[1]]);
     if(!h && (lead=tzLead(key,t)).length) h=secH(s[0],s[1],'<div class="tz-fade"><div class="prose">'+lead.map(function(c){ return '<p>'+esc(c)+'</p>'; }).join('')+'</div></div>',s[3],s[4],'div');
   });
   /* 미리보기 글이 없으면(서버가 lead 를 주지 않은 경우 등) 첫 절의 제목만 — 흐린 글자로 메우지 않는다 */
   if(!h && P.paid.length){ var f=P.paid[0]; h=secH(f[0],f[1],'',f[3],f[4],'div'); }
   /* 묵독 분당 500자 — 영어는 같은 글이 한국어의 2.1배 길이라(리포트 104편 중앙값 · 2026-11-26) 분당 1,070자로 센다(두 말의 분량이 같게) */
-  return {html:h, secs:P.paid.length, names:names, mins:Math.max(1,Math.round(chars/(EN()?1070:500)))};
+  return {html:h, secs:P.paid.length, names:names, rows:rows, mins:Math.max(1,Math.round(chars/(EN()?1070:500)))};
+}
+/* 잠금 카드의 항목 목록 — 절 번호와 이름을 한 줄에 하나씩 세로로(2026-12-04 사장 "항목을 세로로 나열하면 안되나?" · 가운뎃점 없이 —
+   "아래아 좀 안 쓸 수 없나? ai 티 나"). 리포트 목차와 같은 번호다. 두 카드(실사이트 로그인 · 스테이징 구독)가 같이 쓴다. */
+function lockRows(tz){
+  var rows=(tz&&tz.rows&&tz.rows.length)?tz.rows:[[4,'실적 분석'],[5,'산업 분석'],[6,'전망'],[7,'밸류에이션'],[10,'리스크 요인'],[12,'종합 의견']];
+  return '<ol class="lock-rows">'+rows.map(function(r){ return '<li><span class="n">'+pad(r[0])+'</span><span>'+esc(r[1])+'</span></li>'; }).join('')+'</ol>';
 }
 /*@paid*//* 잠금 카드. 두 번째 단추는 스크립트가 못 떠도 죽지 않도록 링크로 두고, wireLock() 이 로그인·구독 상태에 맞는 동작을 얹는다. */
 function lockBlock(tz){
   var sub=tz?T.lockSubN.replace('{s}',tz.secs).replace('{m}',tz.mins):T.lockSub;
-  var names=(tz&&tz.names&&tz.names.length)?tz.names:['실적 분석','산업 분석','전망','밸류에이션','리스크 요인','종합 의견'];
   return '<div class="tz" id="tz">'+(tz&&tz.html?'<div class="tz-peek" aria-hidden="true">'+tz.html+'</div>':'')
     +'<div class="lockwrap"><div class="lock" id="lockCard">'
     +'<h3>'+esc(T.lockTitle)+'</h3><p class="lock-sub">'+esc(sub)+'</p>'
-    +'<div class="lock-list">'+names.map(function(x){ return '<span>'+esc(x)+'</span>'; }).join('')+'</div>'
+    +lockRows(tz)
     +'<div class="lock-cta"><a class="btn btn-ink" href="pricing.html">'+esc(T.cta)+'</a><a class="btn btn-soft" id="lockBtn" href="Login.html?next='+nextParam()+'">'+esc(T.ctaLogin)+'</a></div>'
     +'<p class="lock-note">'+esc(T.note)+'</p><div class="lock-err" id="lockErr"></div>'
     +'</div></div></div>';
@@ -490,13 +497,13 @@ function wireLock(){
    기억 값(kos-signed)으로 먼저 그린다. 잠근 절의 글은 페이지에 넣지 않는다 — 앞 문단 미리보기(teaserPane)와 로그인 카드만 둔다
    (글을 넣고 화면에서만 가리면 검색 엔진이 숨긴 글로 볼 소지가 있다). 카드의 영어는 여기 둔다(번역 사전을 거치지 않는다). */
 var _lockOff=null;
-var GATE_T={ko:{title:'리포트 전체는 로그인한 회원에게 제공됩니다', sub:'회원가입은 무료입니다', subN:'{s}개 섹션 · 약 {m}분 분량 · 회원가입 무료',
-                join:'무료 회원가입', login:'로그인하고 이어 보기',
+var GATE_T={ko:{title:'이어지는 내용은 로그인\u00a0후 확인하실 수\u00a0있습니다', subN:'{s}개 항목, 약 {m}분 분량',
+                join:'회원가입', login:'로그인',
                 loading:'리포트 전체를 불러오고 있습니다', fail:'리포트를 불러오지 못했습니다', failSub:'잠시 후 다시 시도하여 주시기 바랍니다.',
                 busy:'열람이 잠시 제한되었습니다', busySub:'짧은 시간에 리포트를 너무 많이 열어 열람이 잠시 제한되었습니다. 잠시 후 다시 이용하여 주시기 바랍니다.',
                 retry:'다시 시도'},
-            en:{title:'The full report is available to signed-in members', sub:'Signing up is free', subN:'{s} sections · about {m} min read · Free to sign up',
-                join:'Sign up free', login:'Sign in to keep reading',
+            en:{title:'Sign in to read the rest of this report', subN:'{s} sections, about {m} min read',
+                join:'Sign up', login:'Sign in',
                 loading:'Loading the full report', fail:'Could not load the report', failSub:'Please try again shortly.',
                 busy:'Viewing is paused for a while', busySub:'You opened too many reports in a short time, so viewing is paused for a while. Please try again shortly.',
                 retry:'Try again'}};
@@ -506,12 +513,11 @@ function paywalled(){ return !!GATE && TIER==='v2' && (!signedIn()||(GET_ERR==='
 /* 로그인 · 가입 뒤 이 페이지로 — 하위 폴더까지(stock/005930.html · en/stock/005930.html · auth-util NEXT_OK) */
 function nextParam(){ return encodeURIComponent(location.pathname.replace(/^\/+/,'')+(location.search||'')); }
 function lockBlock(tz){
-  var sub=tz?GT('subN').replace('{s}',tz.secs).replace('{m}',tz.mins):GT('sub');
-  var names=(tz&&tz.names&&tz.names.length)?tz.names:['실적 분석','산업 분석','전망','밸류에이션','리스크 요인','종합 의견'];
+  var sub=tz?GT('subN').replace('{s}',tz.secs).replace('{m}',tz.mins):'';
   return '<div class="tz" id="tz">'+(tz&&tz.html?'<div class="tz-peek" aria-hidden="true">'+tz.html+'</div>':'')
     +'<div class="lockwrap"><div class="lock" id="gateCard">'
-    +'<h3>'+esc(GT('title'))+'</h3><p class="lock-sub">'+esc(sub)+'</p>'
-    +'<div class="lock-list">'+names.map(function(x){ return '<span>'+esc(x)+'</span>'; }).join('')+'</div>'
+    +'<h3>'+esc(GT('title'))+'</h3>'+(sub?'<p class="lock-sub">'+esc(sub)+'</p>':'')
+    +lockRows(tz)
     +'<div class="lock-cta"><a class="btn btn-ink" href="/Signup.html?next='+nextParam()+'">'+esc(GT('join'))+'</a>'
     +'<a class="btn btn-soft" href="/Login.html?next='+nextParam()+'">'+esc(GT('login'))+'</a></div>'
     +'</div></div></div>';
