@@ -371,15 +371,17 @@ function tzChars(t){
 function deriveTeaser(){
   function paras(o){ var t=pk(o); if(!t) return []; var out=[]; String(t).split(/\n\n+/).forEach(function(b){ chunkPara(b.trim()).forEach(function(c){ if(c) out.push(c.length); }); }); return out; }
   function items(arr,a,b,split){ return (arr||[]).map(function(x){ return [pk(x[a]).length, split?paras(x[b]):pk(x[b]).length]; }); }
+  /* 항목의 머리 글(강세 · 약세 요인 제목, 리스크 분류) — 잠금 카드 목록에 보인다(2026-12-04 사장 2안 · report_store.py _heads 와 같다) */
+  function heads(arr,a){ return (arr||[]).map(function(x){ return String(pk(x&&typeof x==='object'?x[a]:null)); }); }
   var out=[];
-  function add(k,t,v){ if(v&&v.length) out.push({k:k,t:t,paras:(t==='prose'||t==='wrapup')?v:null,items:(t==='prose'||t==='wrapup')?null:v}); }
+  function add(k,t,v,hd){ if(v&&v.length){ var o={k:k,t:t,paras:(t==='prose'||t==='wrapup')?v:null,items:(t==='prose'||t==='wrapup')?null:v}; if(hd) o.heads=hd; out.push(o); } }
   add('earnings','prose',paras(REP.earnings));
   add('industry','prose',paras(REP.industry));
   add('outlook','prose',paras(REP.outlook));
   add('valuation_comment','prose',paras(REP.valuation_comment));
-  add('bull','factors',items(REP.bull,'title','body',true));
-  add('bear','factors',items(REP.bear,'title','body',true));
-  add('risks','pairs',items(REP.risks,'cat','body',true));
+  add('bull','factors',items(REP.bull,'title','body',true),heads(REP.bull,'title'));
+  add('bear','factors',items(REP.bear,'title','body',true),heads(REP.bear,'title'));
+  add('risks','pairs',items(REP.risks,'cat','body',true),heads(REP.risks,'cat'));
   add('checkpoints','pairs',items(REP.checkpoints,'when','what'));
   add('verdict','wrapup',REP.verdict?paras(REP.verdict.body):[]);
   return out;
@@ -402,22 +404,40 @@ function teaserPane(P){
   var tz=REP.teaser; if(tz&&!Array.isArray(tz)) tz=tz[EN()?'en':'ko'];   /* 공개 파일의 teaser 는 말마다 따로다(글자 수가 말마다 다르다) */
   if(!tz||!tz.length) tz=deriveTeaser();
   var byKey={}; (tz||[]).forEach(function(t){ byKey[t.k]=t; });
-  var h='', chars=0, names=[], rows=[];
+  var h='', chars=0, rows=[];
   P.paid.forEach(function(s){
     var key=TZ_KEYS[s[0]-4], t=byKey[key], lead;
-    chars+=tzChars(t); names.push(s[1]); rows.push([s[0],s[1]]);
+    chars+=tzChars(t); rows.push([s[0],s[1],key,t]);
     if(!h && (lead=tzLead(key,t)).length) h=secH(s[0],s[1],'<div class="tz-fade"><div class="prose">'+lead.map(function(c){ return '<p>'+esc(c)+'</p>'; }).join('')+'</div></div>',s[3],s[4],'div');
   });
   /* 미리보기 글이 없으면(서버가 lead 를 주지 않은 경우 등) 첫 절의 제목만 — 흐린 글자로 메우지 않는다 */
   if(!h && P.paid.length){ var f=P.paid[0]; h=secH(f[0],f[1],'',f[3],f[4],'div'); }
   /* 묵독 분당 500자 — 영어는 같은 글이 한국어의 2.1배 길이라(리포트 104편 중앙값 · 2026-11-26) 분당 1,070자로 센다(두 말의 분량이 같게) */
-  return {html:h, secs:P.paid.length, names:names, rows:rows, mins:Math.max(1,Math.round(chars/(EN()?1070:500)))};
+  return {html:h, secs:P.paid.length, rows:rows, mins:Math.max(1,Math.round(chars/(EN()?1070:500)))};
 }
 /* 잠금 카드의 항목 목록 — 절 번호와 이름을 한 줄에 하나씩 세로로(2026-12-04 사장 "항목을 세로로 나열하면 안되나?" · 가운뎃점 없이 —
-   "아래아 좀 안 쓸 수 없나? ai 티 나"). 리포트 목차와 같은 번호다. 두 카드(실사이트 로그인 · 스테이징 구독)가 같이 쓴다. */
+   "아래아 좀 안 쓸 수 없나? ai 티 나"). 리포트 목차와 같은 번호다. 두 카드(실사이트 로그인 · 스테이징 구독)가 같이 쓴다.
+   이름 옆에는 그 절이 다루는 것 — 강세 요인 · 약세 요인 · 리스크 요인은 이 리포트의 실제 제목과 분류(공개 파일 teaser 의 heads),
+   다음 체크포인트는 일정 수, 나머지는 절마다 같은 설명 한 줄(2026-12-04 사장 "2안이 좋다 … 빨간색, 파란색 점들은 빼줘. 그냥 글로만").
+   제목의 가운뎃점은 쉼표로 바꿔 보인다. 점 · 색 표시를 붙이지 말 것. */
+var TZ_DESC={ko:{earnings:'실적 변동의 원인',industry:'시장 구조와 경쟁 환경',outlook:'향후 실적을 좌우할 변수',valuation_comment:'주요 투자지표의 해석',
+                 bull:'실적과 사업에 우호적인 요인',bear:'이미 드러난 약점과 그 원인',risks:'앞으로 발생할 수 있는 위험',checkpoints:'다음에 확인할 공시와 일정',
+                 verdict:'분석 내용의 종합 정리',cpN:'확인할 공시와 일정 {n}건',cpN1:'확인할 공시와 일정 1건'},
+             en:{earnings:'What drove the results',industry:'Market structure and competition',outlook:'The variables that will shape results',valuation_comment:'Reading the key valuation metrics',
+                 bull:'Factors working in favor of the business',bear:'Weaknesses already visible, and their causes',risks:'Risks that may emerge',checkpoints:'Filings and dates to watch next',
+                 verdict:'A summary of the analysis',cpN:'{n} filings and dates to watch',cpN1:'1 filing or date to watch'}};
+function lockDetail(key,t){
+  var L=TZ_DESC[EN()?'en':'ko'], hd=((t&&t.heads)||[]).map(function(x){ return String(x||'').replace(/\s*[·ㆍ・]\s*/g,', ').trim(); }).filter(Boolean);
+  if(hd.length) return '<span class="d hd">'+hd.map(function(x){ return '<span>'+esc(x)+'</span>'; }).join('')+'</span>';
+  var n=key==='checkpoints'&&t&&t.items?t.items.length:0;
+  if(n) return '<span class="d">'+esc(n===1?L.cpN1:L.cpN.replace('{n}',n))+'</span>';
+  return L[key]?'<span class="d">'+esc(L[key])+'</span>':'';
+}
 function lockRows(tz){
   var rows=(tz&&tz.rows&&tz.rows.length)?tz.rows:[[4,'실적 분석'],[5,'산업 분석'],[6,'전망'],[7,'밸류에이션'],[10,'리스크 요인'],[12,'종합 의견']];
-  return '<ol class="lock-rows">'+rows.map(function(r){ return '<li><span class="n">'+pad(r[0])+'</span><span>'+esc(r[1])+'</span></li>'; }).join('')+'</ol>';
+  return '<ol class="lock-rows">'+rows.map(function(r){
+    return '<li><span class="n">'+pad(r[0])+'</span><span class="nm">'+esc(r[1])+'</span>'+lockDetail(r[2]||TZ_KEYS[r[0]-4],r[3])+'</li>';
+  }).join('')+'</ol>';
 }
 /* 실사이트 — 유료 구간 잠금이 없다. 리포트 열람 방법 변경(GATE · 2026-12-03 시행)부터 실적 분석 ~ 종합 의견은 로그인한 회원에게만 그린다
    (무료 · CLAUDE.md '리포트 열람 방법 변경'). 로그인 여부는 auth-state.js 가 알린다(window.KOS_SIGNED · kos-auth 이벤트) — 알리기 전에는

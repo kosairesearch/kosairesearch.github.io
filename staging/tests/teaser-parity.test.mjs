@@ -12,6 +12,7 @@
      1. 공개 파일에 잠긴 칸이 없다 · teaser(ko · en) · 지문이 있다
      2. 화면 스크립트의 deriveTeaser() + 첫 산문 절의 tzLead(앞 문단) = 공개 파일의 teaser — 전부 · 두 말
      3. 화면 스크립트가 공개 파일의 teaser 를 쓴다(말마다 · 미리 자른 앞 문단을 다시 자르지 않는다)
+     4. 강세 · 약세 요인과 리스크 요인에는 잠금 카드 목록의 머리 글(heads — 요인 제목, 리스크 분류)이 항목마다 있다(2026-12-04 사장 2안)
 
    실행   node staging/tests/teaser-parity.test.mjs        (열쇠가 없으면 멈춘다 — report_store.py key-open)
    ============================================================ */
@@ -54,7 +55,7 @@ console.log("1 · 2  공개 파일 · 화면 스크립트와 같은 미리보기
 reportsKey();   // 열쇠가 없으면 여기서 멈춘다
 const DIR = join(ROOT, "data", "reports_v2");
 const files = readdirSync(DIR).filter((f) => /^[0-9A-Z]{6}\.json$/.test(f)).sort();
-let n = 0, leaks = [], noTz = [], diffs = [];
+let n = 0, leaks = [], noTz = [], diffs = [], noHeads = [];
 for (const f of files) {
   const tk = f.slice(0, 6), text = readFileSync(join(DIR, f), "utf8"), pub = JSON.parse(text);
   if (GATED_KEYS.some((k) => k in pub)) { leaks.push(tk); continue; }
@@ -67,11 +68,18 @@ for (const f of files) {
     const want = JSON.stringify(vm.runInContext("expected()", ctx)), got = JSON.stringify(pub.teaser[lang]);
     if (want !== got && diffs.length < 5) diffs.push(`${tk} ${lang}: 화면 ${want.slice(0, 120)} · 파일 ${got.slice(0, 120)}`);
     else if (want !== got) diffs.push(tk);
+    /* 잠금 카드 목록의 머리 글 — 강세 · 약세 요인과 리스크 요인은 항목마다 하나(2026-12-04 사장 2안) */
+    for (const t of pub.teaser[lang]) {
+      if (!["bull", "bear", "risks"].includes(t.k)) { if ("heads" in t) noHeads.push(`${tk} ${lang} ${t.k} 에 heads`); continue; }
+      if (!Array.isArray(t.heads) || t.heads.length !== (t.items || []).length || !t.heads.every((h) => typeof h === "string" && h.trim()))
+        noHeads.push(`${tk} ${lang} ${t.k}`);
+    }
   }
 }
 ok(!leaks.length, `공개 파일 ${files.length}편 — 잠긴 칸 0`, leaks.slice(0, 5).join(","));
 ok(!noTz.length, "봉인한 리포트에 말마다의 미리보기(teaser)가 있다", noTz.slice(0, 5).join(","));
 ok(n > 0 && !diffs.length, `봉인한 리포트 ${n}편 × 두 말 — 화면 스크립트와 같은 미리보기`, diffs.slice(0, 3).join("\n        "));
+ok(n > 0 && !noHeads.length, `잠금 카드 목록 — 강세 · 약세 요인 제목과 리스크 분류가 항목마다 있고, 다른 절에는 없다`, noHeads.slice(0, 5).join(" · "));
 
 console.log("3  화면 스크립트가 공개 파일의 teaser 를 쓴다");
 const pane = grab(js, "function teaserPane(") || "";
