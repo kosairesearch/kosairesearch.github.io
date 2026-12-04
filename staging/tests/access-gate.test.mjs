@@ -10,9 +10,11 @@
 
    보는 것
      ① 잠금을 켠 판(임시 폴더에 다시 만든다 · ACCESS_GATE) — 자바스크립트 없이: 무료 구간(개요 · 사업 구조 · 실적 추이 · 참고 출처)이
-        있고, 잠근 절의 글(산업 분석 · 전망 · 밸류에이션 · 강세 요인 · 리스크 · 체크포인트 · 종합 의견)이 페이지 소스에 없다. 미리보기
-        (실적 분석 앞 문단)와 로그인 카드, 가입 · 로그인 링크가 맨 위 주소이고 돌아올 곳이 이 페이지, 목차의 04~12 에 자물쇠, 구조화
-        데이터 isAccessibleForFree false, 시행 전 안내 한 줄 없음. 영어 페이지도 같다. 공용 파일에 실사이트 금지 낱말이 없다
+        있고, 잠근 절의 글(산업 분석 · 전망 · 밸류에이션 · 강세 · 약세 요인 본문 · 리스크 본문 · 체크포인트 · 종합 의견)이 페이지 소스에
+        없다. 미리보기(실적 분석 앞 문단)와 로그인 카드, 가입 · 로그인 링크가 맨 위 주소이고 돌아올 곳이 이 페이지, 목차의 04~12 에
+        자물쇠, 구조화 데이터 isAccessibleForFree false, 시행 전 안내 한 줄 없음. 영어 페이지도 같다. 공용 파일에 실사이트 금지 낱말이 없다.
+        카드 목록은 항목마다 다루는 내용을 글로만 — 강세 요인, 약세 요인의 실제 제목과 리스크 분류(공개 · 2026-12-04 사장 2안), 일정 수,
+        나머지는 설명 한 줄이고 점 표시가 없다
      ② 로그인하지 않은 사람 — 본문을 다시 넣지 않는다(지문이 같다) · 카드가 보이고 옷(단추 줄 · 옅어지는 미리보기)이 입혀져 있다
      ③ 로그인한 사람 — 잠근 절이 모두 그려지고 카드가 없다 · 구조화 데이터 true · 로그인 알림 뒤에 한 번 더 그리지 않는다.
         기억 값이 없는 기기에서도 로그인 알림이 오면 열린다
@@ -183,9 +185,16 @@ const state = (page) => page.evaluate(() => {
     card: !!card, cardH: card ? card.getBoundingClientRect().height : 0,
     h3: card ? card.querySelector("h3").textContent.replace(/\u00a0/g, " ") : "",
     sub: card ? ((card.querySelector(".lock-sub") || {}).textContent || "") : "",
-    rows: card ? [...card.querySelectorAll(".lock-rows li")].map((li) => [li.querySelector(".n").textContent, li.lastElementChild.textContent]) : [],
+    /* [번호, 절 이름, 다루는 내용(실제 제목 · 분류는 줄마다의 목록, 나머지는 한 줄)] */
+    rows: card ? [...card.querySelectorAll(".lock-rows li")].map((li) => {
+      const d = li.querySelector(".d");
+      return [li.querySelector(".n").textContent, (li.querySelector(".nm") || li.lastElementChild).textContent,
+        d ? (d.classList.contains("hd") ? [...d.children].map((x) => x.textContent) : d.textContent) : ""];
+    }) : [],
+    dots: card ? card.querySelectorAll(".dot, i").length : -1,
     btns: card ? [...card.querySelectorAll(".lock-cta a")].map((a) => a.textContent) : [],
     cardText: card ? card.textContent : "",
+    cardHead: card ? [card.querySelector("h3"), card.querySelector(".lock-sub"), card.querySelector(".lock-cta")].filter(Boolean).map((e) => e.textContent).join(" ") : "",
     cta: card ? [...card.querySelectorAll(".lock-cta a")].map((a) => a.getAttribute("href")) : [],
     ctaFlex: card ? getComputedStyle(card.querySelector(".lock-cta")).display : "",
     mask: cs ? String(cs.maskImage || cs.webkitMaskImage || "") : "",
@@ -203,12 +212,33 @@ const state = (page) => page.evaluate(() => {
 const rep = loadFull(ROOT, V2);
 const pick = (v, l) => (v && typeof v === "object" ? v[l] : (l === "ko" ? v : "")) || "";
 const head = (s, n = 24) => String(s).replace(/\s+/g, " ").trim().slice(0, n);
+/* 강세 · 약세 요인의 제목과 리스크 분류는 잠금 카드 목록에 보인다(2026-12-04 사장 2안 · 공개 파일 teaser 의 heads) — 본문은 잠근다.
+   요인 본문은 첫머리가 무료 칸(요약 · 핵심 포인트)의 문장과 같은 경우가 있어(삼성전자 약세 요인 '2026년 3분기 영업이익 …') 가운데를 본다.
+   무료 칸에 원래 있는 글은 잠근 글로 치지 않는다 */
+const mid = (s, n = 24) => { const t = String(s).replace(/\s+/g, " ").trim(), i = Math.floor(t.length / 2); return t.slice(i, i + n); };
+const freeText = (l) => [rep.title, rep.lead, rep.business, ...(rep.keypoints || [])].map((v) => pick(v, l)).join(" ").replace(/\s+/g, " ");
 const lockedText = (l) => [
   ["산업 분석", head(pick(rep.industry, l))], ["전망", head(pick(rep.outlook, l))], ["밸류에이션", head(pick(rep.valuation_comment, l))],
-  ["강세 요인 제목", head(pick(rep.bull[0].title, l), 16)], ["약세 요인 제목", head(pick(rep.bear[0].title, l), 16)],
+  ["강세 요인 본문", mid(pick(rep.bull[0].body, l))], ["약세 요인 본문", mid(pick(rep.bear[0].body, l))],
   ["리스크 본문", head(pick(rep.risks[0].body, l))], ["체크포인트", head(pick(rep.checkpoints[0].what, l), 18)],
   ["종합 의견", head(pick(rep.verdict && rep.verdict.body, l))],
-].filter(([, t]) => t.length >= 10);
+].filter(([, t]) => t.length >= 10 && !freeText(l).includes(t));
+/* 카드 목록의 '다루는 내용' — 화면(lockDetail)과 같은 규칙으로 따로 쓴다. 제목 · 분류의 가운뎃점은 쉼표로 보인다 */
+const noDot = (x) => String(x || "").replace(/\s*[·ㆍ・]\s*/g, ", ").trim();
+const cardDetail = (l) => {
+  const en = l === "en", n = rep.checkpoints.length;
+  return {
+    "04": en ? "What drove the results" : "실적 변동의 원인",
+    "05": en ? "Market structure and competition" : "시장 구조와 경쟁 환경",
+    "06": en ? "The variables that will shape results" : "향후 실적을 좌우할 변수",
+    "07": en ? "Reading the key valuation metrics" : "주요 투자지표의 해석",
+    "08": rep.bull.map((x) => noDot(pick(x.title, l))),
+    "09": rep.bear.map((x) => noDot(pick(x.title, l))),
+    "10": rep.risks.map((x) => noDot(pick(x.cat, l))),
+    "11": en ? (n === 1 ? "1 filing or date to watch" : `${n} filings and dates to watch`) : `확인할 공시와 일정 ${n}건`,
+    "12": en ? "A summary of the analysis" : "분석 내용의 종합 정리",
+  };
+};
 const leadText = (l) => head(pick(rep.earnings, l), 18);
 const unesc = (h) => h.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 const SIGNUP = (p) => "/Signup.html?next=" + encodeURIComponent(p), LOGIN = (p) => "/Login.html?next=" + encodeURIComponent(p);
@@ -238,7 +268,12 @@ try {
       ok(s.rows.length === 9 && s.rows.map((r) => r[0]).join(",") === "04,05,06,07,08,09,10,11,12" && s.rows[0][1] === CARD.first && s.rows[8][1] === CARD.last,
         `${path} — 잠긴 항목 아홉을 절 번호와 함께 세로로`, JSON.stringify(s.rows.slice(0, 2)) + " … " + JSON.stringify(s.rows.slice(-1)));
       ok(s.btns.join(",") === CARD.btns, `${path} — 단추 이름`, s.btns.join(","));
-      ok(!/[·ㆍ]/.test(s.cardText) && !/무료|free/i.test(s.cardText), `${path} — 카드에 가운뎃점 · 무료 안내가 없다`, s.cardText.slice(0, 80));
+      /* 항목마다 다루는 내용 — 2026-12-04 사장 "2안이 좋다 … 빨간색, 파란색 점들은 빼줘. 그냥 글로만" */
+      const want = cardDetail(l), wrong = s.rows.filter((r) => JSON.stringify(r[2]) !== JSON.stringify(want[r[0]]));
+      ok(s.rows.length === 9 && !wrong.length, `${path} — 항목마다 다루는 내용(강세, 약세 요인 제목과 리스크 분류는 이 리포트의 것, 일정 수, 설명 한 줄)`,
+        wrong.slice(0, 2).map((r) => `${r[0]} 화면 ${JSON.stringify(r[2])} · 기대 ${JSON.stringify(want[r[0]])}`).join(" / "));
+      ok(s.dots === 0, `${path} — 목록에 점 표시가 없다(글로만)`, String(s.dots));
+      ok(!/[·ㆍ]/.test(s.cardText) && !/무료|free/i.test(s.cardHead), `${path} — 카드에 가운뎃점 · 무료 안내가 없다`, s.cardText.slice(0, 80));
       ok(s.free === false, `${path} — 구조화 데이터 isAccessibleForFree false`, String(s.free));
       ok(!s.note, `${path} — 시행 전 안내 한 줄이 없다`);
       ok(/^[0-9a-f]{8}$/.test(s.pre || ""), `${path} — 미리 그린 표시(data-pre)가 있다`);

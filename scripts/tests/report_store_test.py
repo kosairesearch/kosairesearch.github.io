@@ -5,7 +5,8 @@
 공개 저장소)에서 빼고 봉인 파일(data/reports_v2_sealed)에 암호로 둔다. 이 시험이 지키는 것
 
   ① 봉인 — 같은 글이면 같은 바이트 · 다른 열쇠 · 다른 종목 이름으로는 풀리지 않는다 · 압축해 담는다
-  ② 나누기 — 잠긴 칸 · 모르는 칸은 봉인으로, 무료 칸 · 미리보기 · 지문만 공개 파일로 · 합치면 원래 리포트(칸 순서까지)
+  ② 나누기 — 잠긴 칸 · 모르는 칸은 봉인으로, 무료 칸 · 미리보기 · 지문만 공개 파일로 · 합치면 원래 리포트(칸 순서까지) ·
+     미리보기에 실리는 잠긴 절의 글은 잠금 카드 목록의 강세 · 약세 요인 제목과 리스크 분류뿐(2026-12-04 사장 2안)
   ③ 저장 — 공개 파일에 잠긴 칸이 없다 · 글이 같으면 봉인 파일을 다시 쓰지 않는다 · 임시 폴더(pub_file)에도 쓴다
   ④ 점검 · 고치기 — 새는 글 · 봉인 누락 · 지문 어긋남을 잡고, strip · fix 가 고친다
   ⑤ 전수 — 저장소의 공개 파일 전부: 잠긴 칸 0 · 봉인 파일 있음(열쇠가 있으면 지문 · 미리보기까지 — 열쇠가 없으면 그 부분만 건너뛰고 알린다)
@@ -94,6 +95,15 @@ ok(full == REP and list(full) == [k for k in RS.ORDER if k in REP] + [k for k in
 tz = pub["teaser"]["ko"]
 ok(tz[0]["k"] == "earnings" and tz[0]["lead"] and all("lead" not in t for t in tz[1:]),
    "미리보기의 앞 문단은 처음으로 글이 있는 산문 절에만", json.dumps(tz[0], ensure_ascii=False)[:200])
+# 잠금 카드 목록 — 강세 · 약세 요인 제목과 리스크 분류만 공개한다(2026-12-04 사장 2안). 본문 · 체크포인트 글은 봉인
+hd = {lang: {t["k"]: t.get("heads") for t in pub["teaser"][lang]} for lang in ("ko", "en")}
+ok(hd["ko"] == {"earnings": None, "industry": None, "outlook": None, "valuation_comment": None, "bull": ["강세"], "bear": ["약세"],
+                "risks": ["규제"], "checkpoints": None, "verdict": None}
+   and (hd["en"]["bull"], hd["en"]["bear"], hd["en"]["risks"]) == (["Bull"], ["Bear"], ["Rules"]),
+   "미리보기에 강세 · 약세 요인 제목과 리스크 분류(잠금 카드 목록) — 말마다", hd)
+tzs = json.dumps(pub["teaser"], ensure_ascii=False)
+ok(not any(w in tzs for w in ("강세 본문", "약세 본문", "리스크 본문", "사업보고서", "Bull body", "Annual report")),
+   "미리보기에 요인 · 리스크 본문과 체크포인트 글은 없다", tzs[:200])
 ok(RS.public_of("123450", {k: v for k, v in REP.items() if k not in RS.GATED_KEYS and k != "title_note"}, K1)[1] is None,
    "잠긴 칸이 없는 리포트는 봉인하지 않는다")
 
