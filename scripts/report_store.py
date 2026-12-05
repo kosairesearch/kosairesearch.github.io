@@ -5,8 +5,8 @@
   12월 3일부터 그 구간은 로그인한 회원에게만 보인다(CLAUDE.md '리포트 열람 방법 변경'). 그런데 글이 공개 파일
   (data/reports_v2/{종목}.json)에 그대로 있어, 브라우저가 받는 파일과 공개 저장소에서 누구나 읽을 수 있었다 —
   화면에서만 가리고 있었다. 이제 세 곳에 나눠 둔다.
-    · 공개 파일 data/reports_v2/{종목}.json        무료 칸 + teaser(미리보기 · 화면이 그리는 첫 절의 앞 문단과 절마다 글자 수,
-                                                   잠금 카드 목록의 강세 · 약세 요인 제목과 리스크 분류 — 2026-12-04 사장 2안)
+    · 공개 파일 data/reports_v2/{종목}.json        무료 칸 + teaser(미리보기 · 화면이 그리는 첫 절의 앞 문단과 절마다 글자 수 —
+                                                   강세 · 약세 요인 제목과 리스크 분류는 싣지 않는다, 2026-12-05 사장 1안)
                                                    + gated(봉인한 글의 지문) + hasPaid
     · 봉인 파일 data/reports_v2_sealed/{종목}.bin  나머지 칸 — zlib 으로 줄여 AES-256-GCM 으로 잠근다(같은 글이면 같은 바이트)
     · 서버     Firestore reports_paid/{종목}       회원에게 보내는 사본 — publish 가 올리고 함수 getReport 가 준다
@@ -284,31 +284,23 @@ def _lead(rep, k, en):
     return out
 
 
-def _heads(arr, a, en):
-    """항목의 머리 글(강세 · 약세 요인 제목, 리스크 분류) — 잠금 카드의 목록에 그대로 보인다(2026-12-04 사장 2안). 본문은 싣지 않는다."""
-    return [_jsstr(pk(x.get(a) if isinstance(x, dict) else None, en)) for x in (arr if isinstance(arr, list) else [])]
-
-
 def teaser_for(rep, en):
     """한 말의 미리보기 — 화면의 deriveTeaser() 결과에, 처음으로 앞 문단이 나오는 산문 절에 lead(자른 문단 목록)를 단다.
-    강세 요인 · 약세 요인 · 리스크 요인에는 항목의 머리 글(heads)을 단다 — 로그인하지 않은 사람에게 보이는 잠금 카드의 목록이다
-    (2026-12-04 사장 "2안이 좋다" — 그 절의 본문과 체크포인트의 글은 그대로 봉인한다)."""
+    강세 요인 · 약세 요인의 제목과 리스크 분류는 싣지 않는다 — 잠금 카드는 항목 수만 보인다(2026-12-05 사장 "스포일러처럼 다 알려주는
+    것 같은데" → 1안). 제목을 다시 싣지 말 것."""
     out = []
 
-    def add(k, t, v, hd=None):
+    def add(k, t, v):
         if v:
             prose = t in ("prose", "wrapup")
-            d = {"k": k, "t": t, "paras": v if prose else None, "items": None if prose else v}
-            if hd is not None:
-                d["heads"] = hd
-            out.append(d)
+            out.append({"k": k, "t": t, "paras": v if prose else None, "items": None if prose else v})
     add("earnings", "prose", _paras(rep.get("earnings"), en))
     add("industry", "prose", _paras(rep.get("industry"), en))
     add("outlook", "prose", _paras(rep.get("outlook"), en))
     add("valuation_comment", "prose", _paras(rep.get("valuation_comment"), en))
-    add("bull", "factors", _items(rep.get("bull"), "title", "body", True, en), _heads(rep.get("bull"), "title", en))
-    add("bear", "factors", _items(rep.get("bear"), "title", "body", True, en), _heads(rep.get("bear"), "title", en))
-    add("risks", "pairs", _items(rep.get("risks"), "cat", "body", True, en), _heads(rep.get("risks"), "cat", en))
+    add("bull", "factors", _items(rep.get("bull"), "title", "body", True, en))
+    add("bear", "factors", _items(rep.get("bear"), "title", "body", True, en))
+    add("risks", "pairs", _items(rep.get("risks"), "cat", "body", True, en))
     add("checkpoints", "pairs", _items(rep.get("checkpoints"), "when", "what", False, en))
     v = rep.get("verdict")
     add("verdict", "wrapup", _paras(v.get("body"), en) if isinstance(v, dict) else [])
