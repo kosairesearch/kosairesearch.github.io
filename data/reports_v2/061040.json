@@ -168,9 +168,9 @@
    }
   ],
   "valuation": {
-   "price": 5990,
-   "mcap": 0.0768,
-   "shares": 12816027,
+   "price": 5750,
+   "mcap": 0.0821,
+   "shares": 14286614,
    "total_shares": 9048223,
    "wavg_shares": null,
    "per": null,
@@ -192,9 +192,9 @@
     "per": "loss"
    },
    "shares_patched": {
-    "on": "2026-11-17",
-    "was": 9048223,
-    "now": 12816027,
+    "on": "2026-12-07",
+    "was": 12816027,
+    "now": 14286614,
     "factor": null,
     "why": "주식수가 배수로 안 떨어진다(증자 등) — 자본을 다시 받아야 해서 값을 숨긴다"
    }
