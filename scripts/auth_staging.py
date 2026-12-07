@@ -435,6 +435,24 @@ function providerOf(user){
   return ((user.providerData || [])[0] || {}).providerId === 'google.com' ? 'google' : 'email';
 }
 
+/* 가입 기록을 보낸 뒤에 넘어간다(2026-12-07). 보내자마자 다른 화면으로 넘어가면 같은 기록이 같은 분에 두 번
+   찍히는 일이 있었다(구글 · 카카오 가입). 곧바로 넘어가지 않는 이메일 가입에는 없었다.
+   구글 애널리틱스가 보냈다고 알려 주거나(event_callback) 0.8초가 지나면 넘어간다 — 통계가 막혀 알림이 오지
+   않아도 가입은 멈추지 않는다. social-login.js 의 trackSent 와 같은 규칙이다. */
+function trackSent(name, params){
+  return new Promise(resolve => {
+    let done = false;
+    const fin = () => { if(!done){ done = true; resolve(); } };
+    try{
+      const K = window.KOSA;
+      if(!K){ fin(); return; }
+      if(typeof window.gtag !== 'function' || (K.on && !K.on())){ K.track(name, params); fin(); return; }
+      setTimeout(fin, 800);
+      K.track(name, Object.assign({}, params, { event_callback: fin, event_timeout: 800 }));
+    }catch(_){ fin(); }
+  });
+}
+
 $('#agreeBtn').addEventListener('click', async () => {
   const user = auth.currentUser;
   if(!user){ showErr('로그인이 필요합니다.'); return; }
@@ -450,7 +468,7 @@ $('#agreeBtn').addEventListener('click', async () => {
     const reconsent = r && typeof r.reconsent === 'boolean' ? r.reconsent : (stage === 'stale');
     if(reconsent){ location.replace(NEXT); return; }
 
-    if(window.KOSA) window.KOSA.track('sign_up', { method: provider });
+    await trackSent('sign_up', { method: provider });
 
     /* 이메일 가입은 메일 인증이 남아 있어 바로 들여보내지 않는다. 인증이 남은 사람만 — 동의 절차가
        생기기 전에 가입해 이미 인증을 마친 회원은 붙잡지 않는다(그 메일은 오지 않는다). */

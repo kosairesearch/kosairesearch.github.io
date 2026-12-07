@@ -71,6 +71,24 @@ function redirectToProvider(provider, next, reauth){
   location.href = url;
 }
 
+/* 가입 기록을 보낸 뒤에 넘어간다(2026-12-07). 보내자마자 다른 화면으로 넘어가면 같은 기록이 같은 분에 두 번
+   찍히는 일이 있었다(구글 · 카카오 가입). 곧바로 넘어가지 않는 이메일 가입에는 없었다.
+   구글 애널리틱스가 보냈다고 알려 주거나(event_callback) 0.8초가 지나면 넘어간다 — 통계가 막혀 알림이 오지
+   않아도 로그인은 멈추지 않는다. 동의 화면(scripts/auth_staging.py CONSENT_JS)의 trackSent 와 같은 규칙이다. */
+function trackSent(name, params){
+  return new Promise((resolve) => {
+    let done = false;
+    const fin = () => { if(!done){ done = true; resolve(); } };
+    try{
+      const K = window.KOSA;
+      if(!K){ fin(); return; }
+      if(typeof window.gtag !== "function" || (K.on && !K.on())){ K.track(name, params); fin(); return; }
+      setTimeout(fin, 800);
+      K.track(name, Object.assign({}, params, { event_callback: fin, event_timeout: 800 }));
+    }catch(_){ fin(); }
+  });
+}
+
 async function completeLogin(code, returnedState, saved, onError){
   try{
     const fns = getFunctions(app, SOCIAL.functionsRegion);
@@ -113,7 +131,7 @@ async function completeLogin(code, returnedState, saved, onError){
        거치지 않아, 그 화면이 보내는 sign_up 이 남지 않고 가입 숫자에서 빠졌다. 동의 화면으로 가는 계정(needConsent)은
        그 화면이 마칠 때 보낸다 — 여기서 같이 보내면 두 번 센다. */
     if(data.signedUp === true && data.needConsent !== true){
-      try{ if(window.KOSA) window.KOSA.track("sign_up", { method: saved.provider }); }catch(_){}
+      await trackSent("sign_up", { method: saved.provider });
     }
     /* 동의 기록이 없는 계정 — 곧바로 우리 동의 화면으로 간다. 다음 화면의
        guardConsent 에 맡기면 한 탭에 한 번만 보내므로 놓칠 수 있다. 돌아갈

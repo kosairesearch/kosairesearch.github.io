@@ -12,6 +12,8 @@
      ① reauth → 제공자로 한 번 더(새 요청 · reauth 표시), 돌아오면 reauth:true 로 다시 묻고 가입을 마친다
      ② 서버가 reauth 를 또 주면 다시 보내지 않고 안내한다(제공자와 끝없이 오가지 않는다)
      ③ needConsent → 우리 동의 화면(Consent.html?next=…)으로 곧바로
+     ③-3 · ⑥-2 가입 기록(sign_up)을 보냈다는 알림(event_callback)을 받은 뒤에 넘어가고, 알림이 오지 않아도 1초 남짓이면
+         넘어간다(2026-12-07 — 보내자마자 넘어가면 같은 기록이 같은 분에 두 번 찍혔다)
      ④ 제공자 화면에서 취소(?error=access_denied) → '로그인이 취소되었습니다.' · 남의 요청이면 아무것도 안 함
      ⑤ 휴대폰(390×667)에서 실패 안내가 화면 안에 보인다
      ⑥ 약관 동의 — 체크 칸이 이름 있는 체크박스이고 스페이스 · 엔터로 체크된다(전체 동의 포함)
@@ -98,8 +100,18 @@ async function context(viewport = { width: 390, height: 844 }) {
   await ctx.addInitScript(() => {
     let real = null;
     const rec = (n, p) => { try { const l = JSON.parse(sessionStorage.getItem("__ev") || "[]"); l.push([n, p || {}]); sessionStorage.setItem("__ev", JSON.stringify(l)); } catch (e) {} };
+    /* 구글 애널리틱스 흉내 — 기록에 '보냈다는 알림'(event_callback)이 실려 있으면 __cb 밀리초 뒤에 부르고, 부른 기록 이름을
+       __sent 에 남긴다. __cb 가 'none' 이면 부르지 않는다(통계가 막혀 알림이 오지 않는 경우). 페이지가 그 전에 넘어가면
+       타이머가 사라져 __sent 가 남지 않는다 — 알림을 기다리지 않고 넘어가는 판을 그것으로 가린다(2026-12-07). */
+    const answer = (n, p) => { try {
+      if (!p || typeof p.event_callback !== "function") return;
+      const w = sessionStorage.getItem("__cb") || "0";
+      if (w === "none") return;
+      setTimeout(() => { try { sessionStorage.setItem("__sent", n); } catch (e) {} p.event_callback(); }, Number(w) || 0);
+    } catch (e) {} };
+    if (typeof window.gtag !== "function") window.gtag = function () {};
     Object.defineProperty(window, "KOSA", { configurable: true,
-      get() { return { on: () => true, track: (n, p) => { rec(n, p); try { real && real.track(n, p); } catch (e) {} } }; },
+      get() { return { on: () => true, track: (n, p) => { rec(n, p); answer(n, p); try { real && real.track(n, p); } catch (e) {} } }; },
       set(v) { real = v; } });
   });
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => {
@@ -193,6 +205,25 @@ for (const [site, base] of [["실사이트", ""], ["스테이징", "staging/"]])
         `③-2 ${label} — 가입 기록 ${su.length}건(기대 ${want}) ${JSON.stringify(su)} · ${p.url().replace(HOST, "/")}`);
       await ctx.close();
     }
+    /* ③-3 가입 기록을 보낸 뒤에 넘어간다(2026-12-07) — 보내자마자 넘어가면 같은 기록이 같은 분에 두 번 찍혔다.
+       알림이 0.4초 뒤에 와도 그 뒤에 넘어가고(__sent 가 남는다), 알림이 오지 않아도 1초 남짓이면 넘어간다. */
+    for (const [label, cb] of [["알림 0.4초 뒤", "400"], ["알림이 오지 않음", "none"]]) {
+      const ctx = await context(); const p = await ctx.newPage();
+      await prime(p, base, page, { replies: [{ token: "tok", needConsent: false, signedUp: true }] });
+      await p.evaluate((c) => sessionStorage.setItem("__cb", c), cb);
+      const t0 = Date.now();
+      await p.goto(`${HOST}${base}${page}?code=c1&state=n1`);
+      const done = await p.waitForURL(/Watchlist\.html$/, { timeout: 15000 }).then(() => true).catch(() => false);
+      const ms = Date.now() - t0;
+      let sent = null;
+      for (let i = 0; i < 20; i++) {
+        try { sent = await p.evaluate(() => sessionStorage.getItem("__sent")); break; }
+        catch (e) { await p.waitForLoadState("load").catch(() => {}); await p.waitForTimeout(150); }
+      }
+      const ok = cb === "none" ? done && sent === null && ms < 6000 : done && sent === "sign_up";
+      t(ok, `③-3 ${label} — 넘어감 ${done} · 보냈다는 알림 ${sent || "없음"} · ${ms}ms`);
+      await ctx.close();
+    }
     /* ④ 제공자 화면에서 취소 */
     {
       const ctx = await context(); const p = await ctx.newPage();
@@ -253,6 +284,36 @@ for (const [site, base] of [["실사이트", ""], ["스테이징", "staging/"]])
     await p.keyboard.press("Space");
     const all = await p.evaluate(() => [...document.querySelectorAll("#consentMount .check .box")].map((b) => b.getAttribute("aria-checked")));
     t(all.every((v) => v === "true"), `⑥ 전체 동의를 키보드로 — ${JSON.stringify(all)}`);
+    await ctx.close();
+  }
+  /* ⑥-2 구글 가입의 마지막 단계 — 가입 기록을 보낸 뒤에 넘어간다(2026-12-07). 보내자마자 넘어가면 같은 기록이
+     같은 분에 두 번 찍히는 일이 있었다. 알림이 오지 않아도 넘어간다. */
+  for (const [label, cb] of [["알림 0.4초 뒤", "400"], ["알림이 오지 않음", "none"]]) {
+    const ctx = await context({ width: 1280, height: 900 }); const p = await ctx.newPage();
+    await p.goto(HOST + "__blank");
+    await p.evaluate((c) => {
+      sessionStorage.setItem("__user", JSON.stringify({ uid: "g1", email: "you@example.com", emailVerified: true, providerData: [{ providerId: "google.com" }] }));
+      sessionStorage.setItem("__replies", JSON.stringify([{ first: true, reconsent: false }]));
+      sessionStorage.setItem("__cb", c);
+    }, cb);
+    await p.goto(`${HOST}${base}Consent.html?next=Watchlist.html`);
+    await p.waitForLoadState("networkidle").catch(() => {});
+    await p.waitForTimeout(300);
+    await p.getByRole("checkbox", { name: "전체 동의", exact: true }).click({ timeout: 5000 }).catch(() => {});
+    const t0 = Date.now();
+    await p.click("#agreeBtn", { timeout: 5000 }).catch(() => {});
+    /* 앞의 '/' 를 빼면 동의 화면 주소(Consent.html?next=Watchlist.html)에도 맞아 곧바로 끝난다 */
+    const done = await p.waitForURL(/\/Watchlist\.html$/, { timeout: 15000 }).then(() => true).catch(() => false);
+    const ms = Date.now() - t0;
+    let ev = [], sent = null;
+    for (let i = 0; i < 20; i++) {
+      try { [ev, sent] = await p.evaluate(() => [JSON.parse(sessionStorage.getItem("__ev") || "[]"), sessionStorage.getItem("__sent")]); break; }
+      catch (e) { await p.waitForLoadState("load").catch(() => {}); await p.waitForTimeout(150); }
+    }
+    const su = ev.filter((e) => e[0] === "sign_up");
+    const ok = done && su.length === 1 && su[0][1].method === "google" &&
+      (cb === "none" ? sent === null && ms < 6000 : sent === "sign_up");
+    t(ok, `⑥-2 ${label} — 넘어감 ${done} · 가입 기록 ${su.length}건 · 보냈다는 알림 ${sent || "없음"} · ${ms}ms`);
     await ctx.close();
   }
 
