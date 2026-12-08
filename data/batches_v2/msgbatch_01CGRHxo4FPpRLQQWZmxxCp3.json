@@ -1,0 +1,29 @@
+{
+ "batch_id": "msgbatch_01CGRHxo4FPpRLQQWZmxxCp3",
+ "created": "2026-12-08 20:48",
+ "model": "claude-haiku-5-5",
+ "models": {
+  "223310": "claude-haiku-5-5"
+ },
+ "tickers": [
+  "223310"
+ ],
+ "dataDate": "20261208",
+ "count": 1,
+ "usage": {
+  "claude-haiku-5-5": {
+   "n": 1,
+   "in": 12007,
+   "cache_w": 37959,
+   "cache_r": 40590,
+   "out": 34077,
+   "search": 2,
+   "usd": 0.032
+  }
+ },
+ "result": {
+  "ok": 1,
+  "fail": 0
+ },
+ "collected": "2026-12-08 20:48"
+}
