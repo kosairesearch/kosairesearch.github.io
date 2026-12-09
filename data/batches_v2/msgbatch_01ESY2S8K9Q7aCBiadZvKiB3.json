@@ -10,102 +10,6 @@
  ],
  "dataDate": "20261209",
  "count": 1,
- "quant": {
-  "395400": {
-   "asOf": "2026-12-09",
-   "fs_basis": "연결(CFS) · DART 공시 확정치 · 지배주주 기준 순이익",
-   "annual": [
-    {
-     "year": 2026,
-     "rev": 65399459375,
-     "op": 58088554679,
-     "np": 23501374116,
-     "np_owner": 22308606993,
-     "equity": 2044471315383,
-     "equity_owner": 1963278548260,
-     "equity_nci": 81192767123,
-     "liab": 3474161486973,
-     "cfo": 23212636172,
-     "eps_basic": null,
-     "opm": 88.8,
-     "roe": 1.1,
-     "debt_ratio": 169.9
-    },
-    {
-     "year": 2025,
-     "rev": 70358094799,
-     "op": 64534748213,
-     "np": 33550467838,
-     "np_owner": 32360769209,
-     "equity": 2020783201585,
-     "equity_owner": 1939593502956,
-     "equity_nci": 81189698629,
-     "liab": 3413129922270,
-     "cfo": 4931950608,
-     "eps_basic": null,
-     "opm": 91.7,
-     "roe": 1.7,
-     "debt_ratio": 168.9
-    },
-    {
-     "year": 2024,
-     "rev": 52409629619,
-     "op": 35412431276,
-     "np": 2335602882,
-     "np_owner": 1149154796,
-     "equity": 1264816356167,
-     "equity_owner": 1183629908081,
-     "equity_nci": 81186448086,
-     "liab": 3168725849827,
-     "cfo": 15277073528,
-     "eps_basic": null,
-     "opm": 67.6,
-     "roe": 0.1,
-     "debt_ratio": 250.5
-    },
-    {
-     "year": 2023,
-     "rev": 52636897301,
-     "op": 35808941724,
-     "np": 4776022048,
-     "np_owner": 3586323419,
-     "equity": 1321400311577,
-     "equity_owner": 1240107160893,
-     "equity_nci": 81293150684,
-     "liab": 2974226642664,
-     "cfo": 122505005287,
-     "eps_basic": null,
-     "opm": 68.0,
-     "roe": 0.3,
-     "debt_ratio": 225.1
-    }
-   ],
-   "quarterly": [],
-   "valuation": {
-    "price": 4990,
-    "mcap": 1.5141,
-    "shares": 301017620,
-    "total_shares": 299957920,
-    "wavg_shares": null,
-    "per": 67.432,
-    "eps": 74,
-    "pbr": 0.7624,
-    "bps": 6545,
-    "roe_ttm": 1.1,
-    "ttm_window": "2025Q4~2026Q3",
-    "ttm_np_owner": 22308606993,
-    "ccy": "KRW",
-    "bps_src": "자체",
-    "eps_src": "순이익÷주식수",
-    "pbr_krx": null,
-    "bps_krx": null,
-    "basis": "PER·EPS·PBR·BPS 모두 자체 산출(네이버·토스와 동일 방식) · 배당은 DART 공시 주당현금배당금(보완:KRX) ÷ 현재가",
-    "dps": 208.0,
-    "div": 4.17
-   },
-   "fy_end_month": 9
-  }
- },
  "usage": {
   "claude-haiku-5-5": {
    "n": 1,
@@ -117,39 +21,24 @@
    "usd": 0.031
   }
  },
- "deferred": [
-  "395400"
- ],
  "result": {
-  "ok": 0,
+  "ok": 1,
   "fail": 0
- },
- "repair_answers": {
-  "395400-43f19c8fe93e0420758a03f7": {
-   "text": "===JSON_START===\n{\"0\": \"Revenue edged down from KRW 52.6 billion in the fiscal year ended September 2023 to KRW 52.4 billion in the fiscal year ended September 2024 (down 0.4% year on year). It rose to KRW 70.4 billion in the fiscal year ended September 2025 (up 34.2% year on year), making it the largest of the four years, and revenue for the fiscal year ending September 2026 is KRW 65.4 billion (down 7.0% year on year). Operating profit is KRW 35.8 billion for the fiscal year ended September 2023, KRW 35.4 billion for the fiscal year ended September 2024 (down 1.1% year on year), KRW 64.5 billion for the fiscal year ended September 2025 (up 82.2% year on year), and KRW 58.1 billion for the fiscal year ending September 2026 (down 10.0% year on year). Because operating profit grew by more than revenue in the fiscal year ended September 2025, the operating margin rose to 91.7%, and it fell to 88.8% in the fiscal year ending September 2026. The company pointed to gains and losses on the valuation of investment property as the reason for this gap. It explained that KRW 10.8 billion in investment property valuation gains and losses was recognized in the fourth quarter of the prior fiscal year, which moved that quarter's revenue and net income. Net income attributable to controlling shareholders is KRW 3.59 billion for the fiscal year ended September 2023, KRW 1.15 billion for the fiscal year ended September 2024 (down 68.0% year on year), KRW 32.4 billion for the fiscal year ended September 2025 (up 2,716.0% year on year), and KRW 22.3 billion for the fiscal year ending September 2026 (down 31.1% year on year). Net income for the fiscal year ending September 2026 is KRW 23.5 billion, higher than net income attributable to controlling shareholders, and the difference is the share attributable to non-controlling interests. Cash flow from operating activities fell from KRW 122.5 billion in the fiscal year ended September 2023 to KRW 15.3 billion in the fiscal year ended September 2024 and KRW 4.93 billion in the fiscal year ended September 2025, then recovered to KRW 23.2 billion in the fiscal year ending September 2026. The debt-to-equity ratio is 225.1% for the fiscal year ended September 2023, 250.5% for the fiscal year ended September 2024, 168.9% for the fiscal year ended September 2025, and 169.9% for the fiscal year ending September 2026. Preliminary results for the first quarter of 2026 on a consolidated basis came to revenue of KRW 63,369.23 million, operating profit of KRW 53,853.74 million, and net income of KRW 20,539.22 million.\", \"1\": \"Korean REITs are a sector in which dividend capacity varies with interest rates and rent levels. For 2026, the assessment is that REIT earnings are stagnant despite rate cuts and that the gap between assets is widening. On the financing side, there is an outlook that the effect of falling interest rates will gradually be reflected. In its November 2025 report, Shinhan Investment Corp. expected the effect of lower financing rates to expand in 2026. In the office market, concerns about increasing supply remain. Shinhan Investment Corp. judged that, despite these concerns, the risk is limited given the prime locations and affiliate tenants. Compared with listed peer REITs, SK REIT is characterized by affiliate tenants and the inclusion of large office buildings. Lotte REIT and Shinhan Alpha REIT hold different portfolios centered on commercial facilities or offices, so vacancy rates and lease terms cannot be viewed by the same yardstick. Therefore, looking at rent trends by asset and renewal results is more practical than a simple comparison with the sector average. Downstream demand moves with office leasing demand and whether affiliates expand their businesses. SK REIT's position in the current cycle can be summarized as a phase in which falling financing costs and changes in asset valuations act on earnings at the same time.\", \"2\": \"The company's medium-term direction is focused on asset acquisitions and reducing financing costs. In its November 2025 report, Shinhan Investment Corp. suggested that the possibility of a dividend increase in the second half of 2026 is worth noting. The same report anticipated a rent increase effect from the renewal of the lease for Seorin Building. According to a Dealsite report, the company is pursuing an increase in the quarterly dividend compared with the same period a year earlier. Preliminary first-quarter 2026 results on a separate basis, with revenue of KRW 42,221 million and operating profit of KRW 39,209 million, were disclosed on May 6, 2026. Shinhan Investment Corp. noted that, with a KRW 1.2 trillion refinancing coming up in 2027, financing rates will affect subsequent earnings. There is no confirmed date yet for the acquisition of SK-P Tower. Because both the increase in rental income and the borrowing burden will change depending on when it is acquired, the disclosures need to be checked. Investment property is also scheduled to be valued in December 2026, so the result will be reflected in fourth-quarter 2026 earnings. Given the precedent of valuation gains being recognized in the fourth quarter of 2025, the direction of the valuation is a major variable for quarterly profit and loss. The sustainability of dividends depends on the results of rent renewals and the trend in financing costs.\", \"3\": \"The price-to-book ratio has generally hovered around 1x at past quarter-ends, and recently it has been below 1x. In other words, a factual comparison is possible that the share price is at a discount to net assets. On the other hand, earnings-based multiples are on the high side, a difference that arose because valuation gains in the fiscal year ended September 2025 lifted earnings sharply and that effect dropped out in the fiscal year ending September 2026. Because net income attributable to controlling shareholders swings widely from year to year, earnings-based multiples differ greatly depending on the period. In terms of dividends, a notable feature is that cash dividends continue to be supported by rental income. The dividend level varies with share price movements, so it should be checked at each point in time. The decline in the debt-to-equity ratio from 250.5% for the fiscal year ended September 2024 to 169.9% for the fiscal year ending September 2026 is a change in terms of financial stability. How valuation is interpreted depends on the sustainability of the earnings recovery and on how one filters out changes in valuation gains and losses.\"}\n===JSON_END===",
-   "model": "claude-sonnet-5-5",
-   "stop_reason": "end_turn"
-  }
  },
  "usage_repair": {
   "claude-sonnet-5-5": {
-   "n": 1,
-   "in": 2643,
+   "n": 2,
+   "in": 7147,
    "cache_w": 0,
    "cache_r": 0,
-   "out": 3102,
+   "out": 4569,
    "search": 0,
-   "usd": 0.018153
+   "usd": 0.029992
   }
  },
  "repairs": [
-  "msgbatch_01LZyX5A2dN76hX7iJcShZ68"
+  "msgbatch_01LZyX5A2dN76hX7iJcShZ68",
+  "msgbatch_01AGQqzU5vviANUXiNXneaNV"
  ],
- "repair": {
-  "batch_id": "msgbatch_01AGQqzU5vviANUXiNXneaNV",
-  "created": "2026-12-09 21:33",
-  "keys": [
-   "395400-cdb1f77f10ec10e64cf40736"
-  ]
- }
+ "collected": "2026-12-09 21:35"
 }
