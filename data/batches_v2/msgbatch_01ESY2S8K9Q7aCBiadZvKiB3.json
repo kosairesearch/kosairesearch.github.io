@@ -1,0 +1,134 @@
+{
+ "batch_id": "msgbatch_01ESY2S8K9Q7aCBiadZvKiB3",
+ "created": "2026-12-09 21:25",
+ "model": "claude-haiku-5-5",
+ "models": {
+  "395400": "claude-haiku-5-5"
+ },
+ "tickers": [
+  "395400"
+ ],
+ "dataDate": "20261209",
+ "count": 1,
+ "quant": {
+  "395400": {
+   "asOf": "2026-12-09",
+   "fs_basis": "연결(CFS) · DART 공시 확정치 · 지배주주 기준 순이익",
+   "annual": [
+    {
+     "year": 2026,
+     "rev": 65399459375,
+     "op": 58088554679,
+     "np": 23501374116,
+     "np_owner": 22308606993,
+     "equity": 2044471315383,
+     "equity_owner": 1963278548260,
+     "equity_nci": 81192767123,
+     "liab": 3474161486973,
+     "cfo": 23212636172,
+     "eps_basic": null,
+     "opm": 88.8,
+     "roe": 1.1,
+     "debt_ratio": 169.9
+    },
+    {
+     "year": 2025,
+     "rev": 70358094799,
+     "op": 64534748213,
+     "np": 33550467838,
+     "np_owner": 32360769209,
+     "equity": 2020783201585,
+     "equity_owner": 1939593502956,
+     "equity_nci": 81189698629,
+     "liab": 3413129922270,
+     "cfo": 4931950608,
+     "eps_basic": null,
+     "opm": 91.7,
+     "roe": 1.7,
+     "debt_ratio": 168.9
+    },
+    {
+     "year": 2024,
+     "rev": 52409629619,
+     "op": 35412431276,
+     "np": 2335602882,
+     "np_owner": 1149154796,
+     "equity": 1264816356167,
+     "equity_owner": 1183629908081,
+     "equity_nci": 81186448086,
+     "liab": 3168725849827,
+     "cfo": 15277073528,
+     "eps_basic": null,
+     "opm": 67.6,
+     "roe": 0.1,
+     "debt_ratio": 250.5
+    },
+    {
+     "year": 2023,
+     "rev": 52636897301,
+     "op": 35808941724,
+     "np": 4776022048,
+     "np_owner": 3586323419,
+     "equity": 1321400311577,
+     "equity_owner": 1240107160893,
+     "equity_nci": 81293150684,
+     "liab": 2974226642664,
+     "cfo": 122505005287,
+     "eps_basic": null,
+     "opm": 68.0,
+     "roe": 0.3,
+     "debt_ratio": 225.1
+    }
+   ],
+   "quarterly": [],
+   "valuation": {
+    "price": 4990,
+    "mcap": 1.5141,
+    "shares": 301017620,
+    "total_shares": 299957920,
+    "wavg_shares": null,
+    "per": 67.432,
+    "eps": 74,
+    "pbr": 0.7624,
+    "bps": 6545,
+    "roe_ttm": 1.1,
+    "ttm_window": "2025Q4~2026Q3",
+    "ttm_np_owner": 22308606993,
+    "ccy": "KRW",
+    "bps_src": "자체",
+    "eps_src": "순이익÷주식수",
+    "pbr_krx": null,
+    "bps_krx": null,
+    "basis": "PER·EPS·PBR·BPS 모두 자체 산출(네이버·토스와 동일 방식) · 배당은 DART 공시 주당현금배당금(보완:KRX) ÷ 현재가",
+    "dps": 208.0,
+    "div": 4.17
+   },
+   "fy_end_month": 9
+  }
+ },
+ "usage": {
+  "claude-haiku-5-5": {
+   "n": 1,
+   "in": 11186,
+   "cache_w": 41578,
+   "cache_r": 2924,
+   "out": 29749,
+   "search": 2,
+   "usd": 0.031
+  }
+ },
+ "deferred": [
+  "395400"
+ ],
+ "repair": {
+  "batch_id": "msgbatch_01LZyX5A2dN76hX7iJcShZ68",
+  "created": "2026-12-09 21:25",
+  "keys": [
+   "395400-43f19c8fe93e0420758a03f7"
+  ]
+ },
+ "result": {
+  "ok": 0,
+  "fail": 0
+ }
+}
