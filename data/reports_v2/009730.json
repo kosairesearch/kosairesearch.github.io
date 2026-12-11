@@ -168,28 +168,35 @@
    }
   ],
   "valuation": {
-   "price": 2215,
-   "mcap": 0.0177,
-   "shares": 7975503,
+   "price": 1150,
+   "mcap": 0.0145,
+   "shares": 12570039,
    "total_shares": 8065537,
    "wavg_shares": 7817430,
    "per": null,
-   "eps": -2348,
-   "pbr": 0.4917,
-   "bps": 4505,
+   "eps": null,
+   "pbr": null,
+   "bps": null,
    "roe_ttm": -42.7,
    "ttm_window": "2025Q4~2026Q3",
    "ttm_np_owner": -18254885308,
    "ccy": "KRW",
    "bps_src": "자체",
    "eps_src": "공시",
-   "pbr_krx": 0.52,
-   "bps_krx": 4679.0,
+   "pbr_krx": null,
+   "bps_krx": null,
    "basis": "PER·EPS·PBR·BPS 모두 자체 산출(네이버·토스와 동일 방식) · 배당은 DART 공시 주당현금배당금(보완:KRX) ÷ 현재가",
    "dps": 0.0,
    "div": 0.0,
    "hidden": {
     "per": "loss"
+   },
+   "shares_patched": {
+    "on": "2026-12-11",
+    "was": 7975503,
+    "now": 12570039,
+    "factor": null,
+    "why": "주식수가 배수로 안 떨어진다(증자 등) — 자본을 다시 받아야 해서 값을 숨긴다"
    }
   }
  },
