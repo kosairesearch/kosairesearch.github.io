@@ -1,6 +1,6 @@
 // KOS ai — 자동 생성 데이터 파일. 직접 수정하지 마세요.
 window.KOS_LIVE_DATA = {
-  "lastUpdated": "2026-12-12 16:23",
+  "lastUpdated": "2026-12-12 16:43",
   "dataDate": "20261211",
   "stocks": [
     {
@@ -7327,7 +7327,7 @@ window.KOS_LIVE_DATA = {
       "name": "엔키화이트햇",
       "name_en": "ENKI WhiteHat Co., Ltd.",
       "market": "코스닥",
-      "sector": "기타",
+      "sector": "IT·소프트웨어",
       "price": 56000,
       "change": 239.39,
       "volume": 26571371,
@@ -7335,7 +7335,7 @@ window.KOS_LIVE_DATA = {
       "mcap": 0.5935,
       "shares": 10598414,
       "categories": [
-        "기타"
+        "IT·소프트웨어"
       ],
       "rank": 407
     },
