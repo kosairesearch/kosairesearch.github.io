@@ -847,6 +847,34 @@ mb_kr = M.metrics_block({"scope": "KR", "weeks": [dict(w, scope="KR") for w in H
 ok("숫자판에 대상(국내 접속)을 적는다", "대상  국내(대한민국) 접속 방문자" in mb_kr, mb_kr[:200])
 mb_all = M.metrics_block({"weeks": H, "health": {"ok": True, "problems": []}}, today=today)
 ok("옛 기록(모든 나라)이면 그렇다고 적는다", "대상  모든 나라" in mb_all, mb_all[:200])
+print("\n▣ 가입은 사람 수로 — 같은 사람의 기록이 두 번 찍혀도 부풀리지 않는다")
+# 숫자는 시험용으로 지은 값이다.
+# 위에서 wk 이름을 다른 값으로 다시 써서 주 자료를 직접 만든다.
+SU0 = dict(week="2026-11-30", to="2026-12-06", users=500, newUsers=450, returningUsers=70,
+           sessions=600, engagedSessions=500, pageViews=1300, avgSessionSec=250, pages=PAGES_B,
+           events=[{"eventName": "sign_up", "eventCount": 7, "totalUsers": 7}])
+SU1 = dict(SU0, week="2026-12-07", to="2026-12-13",
+           events=[{"eventName": "sign_up", "eventCount": 9, "totalUsers": 6}])
+SU2 = dict(SU1, events=[{"eventName": "sign_up", "eventCount": 6, "totalUsers": 6}])
+SU_OLD = dict(SU0, events=[{"eventName": "sign_up", "eventCount": 7}])
+
+
+def su_line(weeks):
+    mb = M.metrics_block({"weeks": weeks, "health": {"ok": True, "problems": []}})
+    return next((l for l in mb.splitlines() if l.strip().startswith("회원가입")), "")
+
+
+l1 = su_line([SU0, SU1])
+ok("사람 수를 적고 앞주도 사람 수로", "6명" in l1 and "(앞주 7명)" in l1, l1)
+ok("기록 건수가 다르면 함께 밝힌다", "기록 9건" in l1, l1)
+ok("전환율도 사람 수로", "방문자의 1.2%" in l1, l1)
+l2 = su_line([SU0, SU2])
+ok("같으면 기록 건수를 덧붙이지 않는다", "6명" in l2 and "기록" not in l2, l2)
+l3 = su_line([SU_OLD, SU1])
+ok("앞주가 건수뿐이면 사람 수와 견주지 않는다", "6명" in l3 and "앞주" not in l3, l3)
+l4 = su_line([SU0, dict(SU1, events=[{"eventName": "sign_up", "eventCount": 9}])])
+ok("사람 수가 없는 옛 기록은 건수 그대로", "9건" in l4 and "명" not in l4.split("·")[0], l4)
+
 print("\n" + "=" * 52)
 print(f"PASS {P}  FAIL {F}")
 sys.exit(1 if F else 0)
