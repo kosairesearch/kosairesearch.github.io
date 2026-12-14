@@ -1,6 +1,6 @@
 // KOS ai — 자동 생성 데이터 파일. 직접 수정하지 마세요.
 window.KOS_LIVE_DATA = {
-  "lastUpdated": "2026-12-15 00:24",
+  "lastUpdated": "2026-12-15 03:04",
   "dataDate": "20261214",
   "stocks": [
     {
@@ -32931,7 +32931,7 @@ window.KOS_LIVE_DATA = {
     {
       "ticker": "0159C0",
       "name": "해드림에너지",
-      "name_en": "",
+      "name_en": "Haedream Energy Co.,Ltd",
       "market": "코넥스",
       "sector": "기타",
       "price": 8400,
@@ -33815,7 +33815,7 @@ window.KOS_LIVE_DATA = {
     {
       "ticker": "258890",
       "name": "미라셀",
-      "name_en": "",
+      "name_en": "Miracell Co., Ltd.",
       "market": "코넥스",
       "sector": "기타",
       "price": 7680,
