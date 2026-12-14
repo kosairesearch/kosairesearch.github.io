@@ -564,9 +564,21 @@ def metrics_block(doc, today=None):
         L.append("■ 무엇을 했나")
         su = evs.get("sign_up")
         if su is not None:
-            cv = _rate(su, cur.get("users"))
-            L.append(_line("회원가입", su, pevs.get("sign_up"), "건")
-                     + (f"  · 방문자의 {cv:.1f}%" if cv is not None else ""))
+            # 가입은 사람 수로 센다. 구글 · 카카오 가입에서 같은 사람의 가입 기록이
+            # 같은 분에 두 번 찍히는 일이 있어(마케팅 SKILL 규칙 ⑰ 12/7 줄) 건수는
+            # 부풀 수 있다. 사람 수가 없는 옛 기록만 건수로 적는다.
+            sp = event_users(cur, "sign_up")
+            if sp and sp[1] == "명":
+                pp = event_users(prev, "sign_up") if prev else None
+                before = pp[0] if (pp and pp[1] == "명") else None
+                cv = _rate(sp[0], cur.get("users"))
+                L.append(_line("회원가입", sp[0], before, "명")
+                         + (f"  · 방문자의 {cv:.1f}%" if cv is not None else "")
+                         + (f"  · 기록 {_n(su)}건" if su != sp[0] else ""))
+            else:
+                cv = _rate(su, cur.get("users"))
+                L.append(_line("회원가입", su, pevs.get("sign_up"), "건")
+                         + (f"  · 방문자의 {cv:.1f}%" if cv is not None else ""))
         wl = evs.get("watchlist_add")
         if wl is not None:
             L.append(_line("관심종목 담기", wl, pevs.get("watchlist_add"), "건"))
