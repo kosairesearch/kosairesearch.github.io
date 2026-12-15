@@ -1,6 +1,6 @@
 // KOS ai — 자동 생성 데이터 파일. 직접 수정하지 마세요.
 window.KOS_LIVE_DATA = {
-  "lastUpdated": "2026-12-15 21:11",
+  "lastUpdated": "2026-12-15 23:29",
   "dataDate": "20261215",
   "stocks": [
     {
@@ -11524,24 +11524,6 @@ window.KOS_LIVE_DATA = {
       "rank": 639
     },
     {
-      "ticker": "286940",
-      "name": "롯데이노베이트",
-      "name_en": "LOTTE INNOVATE Co.,Ltd",
-      "market": "코스피",
-      "sector": "IT·소프트웨어",
-      "price": 20100,
-      "change": 2.03,
-      "volume": 27651,
-      "trading_value": 548073650,
-      "mcap": 0.3041,
-      "shares": 15129367,
-      "induty_code": "62021",
-      "categories": [
-        "IT·소프트웨어"
-      ],
-      "rank": 640
-    },
-    {
       "ticker": "078350",
       "name": "한양디지텍",
       "name_en": "HANYANG DIGITECH CO.,LTD.",
@@ -11556,6 +11538,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "2611",
       "categories": [
         "반도체"
+      ],
+      "rank": 640
+    },
+    {
+      "ticker": "286940",
+      "name": "롯데이노베이트",
+      "name_en": "LOTTE INNOVATE Co.,Ltd",
+      "market": "코스피",
+      "sector": "IT·소프트웨어",
+      "price": 20100,
+      "change": 2.03,
+      "volume": 27651,
+      "trading_value": 548073650,
+      "mcap": 0.3041,
+      "shares": 15129367,
+      "induty_code": "62021",
+      "categories": [
+        "IT·소프트웨어"
       ],
       "rank": 641
     },
@@ -11832,24 +11832,6 @@ window.KOS_LIVE_DATA = {
       "rank": 656
     },
     {
-      "ticker": "001750",
-      "name": "한양증권",
-      "name_en": "HANYANG SECURITIES CO.,LTD",
-      "market": "코스피",
-      "sector": "금융",
-      "price": 19070,
-      "change": -1.19,
-      "volume": 11072,
-      "trading_value": 210387295,
-      "mcap": 0.2881,
-      "shares": 15109486,
-      "induty_code": "66121",
-      "categories": [
-        "금융"
-      ],
-      "rank": 657
-    },
-    {
       "ticker": "365340",
       "name": "성일하이텍",
       "name_en": "SungEel HiTech Co., Ltd.",
@@ -11864,6 +11846,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "201",
       "categories": [
         "2차전지"
+      ],
+      "rank": 657
+    },
+    {
+      "ticker": "001750",
+      "name": "한양증권",
+      "name_en": "HANYANG SECURITIES CO.,LTD",
+      "market": "코스피",
+      "sector": "금융",
+      "price": 19070,
+      "change": -1.19,
+      "volume": 11072,
+      "trading_value": 210387295,
+      "mcap": 0.2881,
+      "shares": 15109486,
+      "induty_code": "66121",
+      "categories": [
+        "금융"
       ],
       "rank": 658
     },
@@ -12138,24 +12138,6 @@ window.KOS_LIVE_DATA = {
       "rank": 673
     },
     {
-      "ticker": "007690",
-      "name": "국도화학",
-      "name_en": "KUKDO CHEMICAL CO.,LTD",
-      "market": "코스피",
-      "sector": "화학",
-      "price": 30050,
-      "change": 0.5,
-      "volume": 3693,
-      "trading_value": 110477100,
-      "mcap": 0.2783,
-      "shares": 9260832,
-      "induty_code": "20111",
-      "categories": [
-        "화학"
-      ],
-      "rank": 674
-    },
-    {
       "ticker": "190510",
       "name": "나무가",
       "name_en": "Namuga Co.,Ltd",
@@ -12170,6 +12152,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "262",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 674
+    },
+    {
+      "ticker": "007690",
+      "name": "국도화학",
+      "name_en": "KUKDO CHEMICAL CO.,LTD",
+      "market": "코스피",
+      "sector": "화학",
+      "price": 30050,
+      "change": 0.5,
+      "volume": 3693,
+      "trading_value": 110477100,
+      "mcap": 0.2783,
+      "shares": 9260832,
+      "induty_code": "20111",
+      "categories": [
+        "화학"
       ],
       "rank": 675
     },
@@ -13092,6 +13092,24 @@ window.KOS_LIVE_DATA = {
       "rank": 726
     },
     {
+      "ticker": "441270",
+      "name": "파인엠텍",
+      "name_en": "Fine M-Tec Co.,Ltd.",
+      "market": "코스닥",
+      "sector": "전자·부품",
+      "price": 5680,
+      "change": -1.9,
+      "volume": 320059,
+      "trading_value": 1794805630,
+      "mcap": 0.252,
+      "shares": 44364093,
+      "induty_code": "26299",
+      "categories": [
+        "전자·부품"
+      ],
+      "rank": 727
+    },
+    {
       "ticker": "034830",
       "name": "한국토지신탁",
       "name_en": "Korea Real Estate Investment & Trust Co., Ltd",
@@ -13107,7 +13125,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "금융"
       ],
-      "rank": 727
+      "rank": 728
     },
     {
       "ticker": "002020",
@@ -13124,24 +13142,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "64992",
       "categories": [
         "지주"
-      ],
-      "rank": 728
-    },
-    {
-      "ticker": "441270",
-      "name": "파인엠텍",
-      "name_en": "Fine M-Tec Co.,Ltd.",
-      "market": "코스닥",
-      "sector": "전자·부품",
-      "price": 5680,
-      "change": -1.9,
-      "volume": 320059,
-      "trading_value": 1794805630,
-      "mcap": 0.252,
-      "shares": 44364093,
-      "induty_code": "26299",
-      "categories": [
-        "전자·부품"
       ],
       "rank": 729
     },
@@ -14047,24 +14047,6 @@ window.KOS_LIVE_DATA = {
       "rank": 779
     },
     {
-      "ticker": "008730",
-      "name": "율촌화학",
-      "name_en": "YOULCHON CHEMICAL CO.,LTD",
-      "market": "코스피",
-      "sector": "화학",
-      "price": 9210,
-      "change": 0.0,
-      "volume": 54790,
-      "trading_value": 495476030,
-      "mcap": 0.2284,
-      "shares": 24800000,
-      "induty_code": "22231",
-      "categories": [
-        "화학"
-      ],
-      "rank": 780
-    },
-    {
       "ticker": "338840",
       "name": "와이바이오로직스",
       "name_en": "Y-Biologics, Inc",
@@ -14079,6 +14061,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "70113",
       "categories": [
         "바이오·제약"
+      ],
+      "rank": 780
+    },
+    {
+      "ticker": "008730",
+      "name": "율촌화학",
+      "name_en": "YOULCHON CHEMICAL CO.,LTD",
+      "market": "코스피",
+      "sector": "화학",
+      "price": 9210,
+      "change": 0.0,
+      "volume": 54790,
+      "trading_value": 495476030,
+      "mcap": 0.2284,
+      "shares": 24800000,
+      "induty_code": "22231",
+      "categories": [
+        "화학"
       ],
       "rank": 781
     },
@@ -16229,24 +16229,6 @@ window.KOS_LIVE_DATA = {
       "rank": 900
     },
     {
-      "ticker": "033530",
-      "name": "SJG세종",
-      "name_en": "SJG SEJONG CO.,LTD",
-      "market": "코스피",
-      "sector": "항공·방산",
-      "price": 6630,
-      "change": 0.0,
-      "volume": 38394,
-      "trading_value": 252496750,
-      "mcap": 0.1794,
-      "shares": 27052299,
-      "induty_code": "303",
-      "categories": [
-        "항공·방산"
-      ],
-      "rank": 901
-    },
-    {
       "ticker": "082800",
       "name": "비보존 제약",
       "name_en": "VIVOZON PHARMACEUTICAL CO., LTD.",
@@ -16261,6 +16243,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "212",
       "categories": [
         "바이오·제약"
+      ],
+      "rank": 901
+    },
+    {
+      "ticker": "033530",
+      "name": "SJG세종",
+      "name_en": "SJG SEJONG CO.,LTD",
+      "market": "코스피",
+      "sector": "항공·방산",
+      "price": 6630,
+      "change": 0.0,
+      "volume": 38394,
+      "trading_value": 252496750,
+      "mcap": 0.1794,
+      "shares": 27052299,
+      "induty_code": "303",
+      "categories": [
+        "항공·방산"
       ],
       "rank": 902
     },
@@ -16409,24 +16409,6 @@ window.KOS_LIVE_DATA = {
       "rank": 910
     },
     {
-      "ticker": "003220",
-      "name": "대원제약",
-      "name_en": "DAEWON PHARMACEUTICAL CO.,LTD",
-      "market": "코스피",
-      "sector": "바이오·제약",
-      "price": 7820,
-      "change": -0.38,
-      "volume": 13084,
-      "trading_value": 101670620,
-      "mcap": 0.1754,
-      "shares": 22427583,
-      "induty_code": "212",
-      "categories": [
-        "바이오·제약"
-      ],
-      "rank": 911
-    },
-    {
       "ticker": "039860",
       "name": "나노엔텍",
       "name_en": "NanoenTek,Inc.",
@@ -16439,6 +16421,24 @@ window.KOS_LIVE_DATA = {
       "mcap": 0.1754,
       "shares": 38093053,
       "induty_code": "27199",
+      "categories": [
+        "바이오·제약"
+      ],
+      "rank": 911
+    },
+    {
+      "ticker": "003220",
+      "name": "대원제약",
+      "name_en": "DAEWON PHARMACEUTICAL CO.,LTD",
+      "market": "코스피",
+      "sector": "바이오·제약",
+      "price": 7820,
+      "change": -0.38,
+      "volume": 13084,
+      "trading_value": 101670620,
+      "mcap": 0.1754,
+      "shares": 22427583,
+      "induty_code": "212",
       "categories": [
         "바이오·제약"
       ],
@@ -16517,24 +16517,6 @@ window.KOS_LIVE_DATA = {
       "rank": 916
     },
     {
-      "ticker": "003650",
-      "name": "미창석유",
-      "name_en": "MICHANG OIL IND CO.,LTD",
-      "market": "코스피",
-      "sector": "정유",
-      "price": 100600,
-      "change": -2.8,
-      "volume": 2214,
-      "trading_value": 225609700,
-      "mcap": 0.175,
-      "shares": 1739672,
-      "induty_code": "19221",
-      "categories": [
-        "정유"
-      ],
-      "rank": 917
-    },
-    {
       "ticker": "443670",
       "name": "에스피소프트",
       "name_en": "SPSoft Inc.",
@@ -16550,6 +16532,24 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "IT·소프트웨어",
         "인공지능(AI)"
+      ],
+      "rank": 917
+    },
+    {
+      "ticker": "003650",
+      "name": "미창석유",
+      "name_en": "MICHANG OIL IND CO.,LTD",
+      "market": "코스피",
+      "sector": "정유",
+      "price": 100600,
+      "change": -2.8,
+      "volume": 2214,
+      "trading_value": 225609700,
+      "mcap": 0.175,
+      "shares": 1739672,
+      "induty_code": "19221",
+      "categories": [
+        "정유"
       ],
       "rank": 918
     },
@@ -16969,24 +16969,6 @@ window.KOS_LIVE_DATA = {
       "rank": 941
     },
     {
-      "ticker": "002100",
-      "name": "경농",
-      "name_en": "KYUNGNONG CORPORATION",
-      "market": "코스피",
-      "sector": "화학",
-      "price": 8740,
-      "change": -0.68,
-      "volume": 52667,
-      "trading_value": 456144540,
-      "mcap": 0.1706,
-      "shares": 19522575,
-      "induty_code": "2032",
-      "categories": [
-        "화학"
-      ],
-      "rank": 942
-    },
-    {
       "ticker": "144510",
       "name": "지씨셀",
       "name_en": "GC CELL CORPORATION",
@@ -17001,6 +16983,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "73909",
       "categories": [
         "바이오·제약"
+      ],
+      "rank": 942
+    },
+    {
+      "ticker": "002100",
+      "name": "경농",
+      "name_en": "KYUNGNONG CORPORATION",
+      "market": "코스피",
+      "sector": "화학",
+      "price": 8740,
+      "change": -0.68,
+      "volume": 52667,
+      "trading_value": 456144540,
+      "mcap": 0.1706,
+      "shares": 19522575,
+      "induty_code": "2032",
+      "categories": [
+        "화학"
       ],
       "rank": 943
     },
@@ -17998,24 +17998,6 @@ window.KOS_LIVE_DATA = {
       "rank": 998
     },
     {
-      "ticker": "000520",
-      "name": "삼일제약",
-      "name_en": "SAMIL PHARMACEUTICAL CO.,LTD",
-      "market": "코스피",
-      "sector": "바이오·제약",
-      "price": 7260,
-      "change": -0.41,
-      "volume": 37447,
-      "trading_value": 269456880,
-      "mcap": 0.1575,
-      "shares": 21691811,
-      "induty_code": "212",
-      "categories": [
-        "바이오·제약"
-      ],
-      "rank": 999
-    },
-    {
       "ticker": "119830",
       "name": "아이텍",
       "name_en": "ITEK, Inc.",
@@ -18030,6 +18012,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "739",
       "categories": [
         "기타"
+      ],
+      "rank": 999
+    },
+    {
+      "ticker": "000520",
+      "name": "삼일제약",
+      "name_en": "SAMIL PHARMACEUTICAL CO.,LTD",
+      "market": "코스피",
+      "sector": "바이오·제약",
+      "price": 7260,
+      "change": -0.41,
+      "volume": 37447,
+      "trading_value": 269456880,
+      "mcap": 0.1575,
+      "shares": 21691811,
+      "induty_code": "212",
+      "categories": [
+        "바이오·제약"
       ],
       "rank": 1000
     },
@@ -18682,24 +18682,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1036
     },
     {
-      "ticker": "000970",
-      "name": "한국주철관",
-      "name_en": "KOREA CASTIRON PIPE IND CO.,LTD",
-      "market": "코스피",
-      "sector": "철강·금속",
-      "price": 6440,
-      "change": -0.16,
-      "volume": 2183,
-      "trading_value": 13964845,
-      "mcap": 0.1468,
-      "shares": 22800500,
-      "induty_code": "24131",
-      "categories": [
-        "철강·금속"
-      ],
-      "rank": 1037
-    },
-    {
       "ticker": "446540",
       "name": "메가터치",
       "name_en": "Megatouch Co., Ltd",
@@ -18714,6 +18696,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "28201",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 1037
+    },
+    {
+      "ticker": "000970",
+      "name": "한국주철관",
+      "name_en": "KOREA CASTIRON PIPE IND CO.,LTD",
+      "market": "코스피",
+      "sector": "철강·금속",
+      "price": 6440,
+      "change": -0.16,
+      "volume": 2183,
+      "trading_value": 13964845,
+      "mcap": 0.1468,
+      "shares": 22800500,
+      "induty_code": "24131",
+      "categories": [
+        "철강·금속"
       ],
       "rank": 1038
     },
@@ -19135,24 +19135,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1061
     },
     {
-      "ticker": "003830",
-      "name": "대한화섬",
-      "name_en": "DAEHAN SYNTHETIC FIBRER CO.,LTD",
-      "market": "코스피",
-      "sector": "화학",
-      "price": 107200,
-      "change": -0.83,
-      "volume": 105,
-      "trading_value": 11235150,
-      "mcap": 0.1424,
-      "shares": 1328000,
-      "induty_code": "20501",
-      "categories": [
-        "화학"
-      ],
-      "rank": 1062
-    },
-    {
       "ticker": "036170",
       "name": "에이치엠넥스",
       "name_en": "HMNEX Co.,Ltd.",
@@ -19167,6 +19149,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "2612",
       "categories": [
         "반도체"
+      ],
+      "rank": 1062
+    },
+    {
+      "ticker": "003830",
+      "name": "대한화섬",
+      "name_en": "DAEHAN SYNTHETIC FIBRER CO.,LTD",
+      "market": "코스피",
+      "sector": "화학",
+      "price": 107200,
+      "change": -0.83,
+      "volume": 105,
+      "trading_value": 11235150,
+      "mcap": 0.1424,
+      "shares": 1328000,
+      "induty_code": "20501",
+      "categories": [
+        "화학"
       ],
       "rank": 1063
     },
@@ -19822,24 +19822,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1099
     },
     {
-      "ticker": "271980",
-      "name": "제일약품",
-      "name_en": "JEIL PHARMACEUTICAL CO.,LTD",
-      "market": "코스피",
-      "sector": "바이오·제약",
-      "price": 9030,
-      "change": 0.22,
-      "volume": 5651,
-      "trading_value": 50755100,
-      "mcap": 0.1328,
-      "shares": 14704872,
-      "induty_code": "212",
-      "categories": [
-        "바이오·제약"
-      ],
-      "rank": 1100
-    },
-    {
       "ticker": "179880",
       "name": "멜콘",
       "name_en": "MELCON Co., Ltd.",
@@ -19854,6 +19836,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "292",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 1100
+    },
+    {
+      "ticker": "271980",
+      "name": "제일약품",
+      "name_en": "JEIL PHARMACEUTICAL CO.,LTD",
+      "market": "코스피",
+      "sector": "바이오·제약",
+      "price": 9030,
+      "change": 0.22,
+      "volume": 5651,
+      "trading_value": 50755100,
+      "mcap": 0.1328,
+      "shares": 14704872,
+      "induty_code": "212",
+      "categories": [
+        "바이오·제약"
       ],
       "rank": 1101
     },
@@ -19948,24 +19948,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1106
     },
     {
-      "ticker": "002420",
-      "name": "우양피앤엘",
-      "name_en": "THE CENTURY CO.,LTD",
-      "market": "코스피",
-      "sector": "유통·소비재",
-      "price": 4220,
-      "change": -3.87,
-      "volume": 11948,
-      "trading_value": 51721690,
-      "mcap": 0.1315,
-      "shares": 31167884,
-      "induty_code": "477",
-      "categories": [
-        "유통·소비재"
-      ],
-      "rank": 1107
-    },
-    {
       "ticker": "274090",
       "name": "켄코아에어로스페이스",
       "name_en": "Kencoa Aerospace Corporation",
@@ -19981,25 +19963,25 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "항공·방산"
       ],
-      "rank": 1108
+      "rank": 1107
     },
     {
-      "ticker": "094280",
-      "name": "효성ITX",
-      "name_en": "HYOSUNG ITX.CO.,LTD",
+      "ticker": "002420",
+      "name": "우양피앤엘",
+      "name_en": "THE CENTURY CO.,LTD",
       "market": "코스피",
-      "sector": "IT·소프트웨어",
-      "price": 11350,
-      "change": -0.7,
-      "volume": 4561,
-      "trading_value": 51645830,
-      "mcap": 0.1312,
-      "shares": 11558200,
-      "induty_code": "759",
+      "sector": "유통·소비재",
+      "price": 4220,
+      "change": -3.87,
+      "volume": 11948,
+      "trading_value": 51721690,
+      "mcap": 0.1315,
+      "shares": 31167884,
+      "induty_code": "477",
       "categories": [
-        "IT·소프트웨어"
+        "유통·소비재"
       ],
-      "rank": 1109
+      "rank": 1108
     },
     {
       "ticker": "432720",
@@ -20016,6 +19998,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "26112",
       "categories": [
         "반도체"
+      ],
+      "rank": 1109
+    },
+    {
+      "ticker": "094280",
+      "name": "효성ITX",
+      "name_en": "HYOSUNG ITX.CO.,LTD",
+      "market": "코스피",
+      "sector": "IT·소프트웨어",
+      "price": 11350,
+      "change": -0.7,
+      "volume": 4561,
+      "trading_value": 51645830,
+      "mcap": 0.1312,
+      "shares": 11558200,
+      "induty_code": "759",
+      "categories": [
+        "IT·소프트웨어"
       ],
       "rank": 1110
     },
@@ -20218,24 +20218,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1121
     },
     {
-      "ticker": "004080",
-      "name": "신흥",
-      "name_en": "SHINHUNG CO.,LTD",
-      "market": "코스피",
-      "sector": "유통·소비재",
-      "price": 13890,
-      "change": 0.07,
-      "volume": 3998,
-      "trading_value": 55405130,
-      "mcap": 0.1278,
-      "shares": 9200000,
-      "induty_code": "4659",
-      "categories": [
-        "유통·소비재"
-      ],
-      "rank": 1122
-    },
-    {
       "ticker": "049720",
       "name": "고려신용정보",
       "name_en": "Korea Credit Information CO., LTD.",
@@ -20250,6 +20232,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "75993",
       "categories": [
         "금융"
+      ],
+      "rank": 1122
+    },
+    {
+      "ticker": "004080",
+      "name": "신흥",
+      "name_en": "SHINHUNG CO.,LTD",
+      "market": "코스피",
+      "sector": "유통·소비재",
+      "price": 13890,
+      "change": 0.07,
+      "volume": 3998,
+      "trading_value": 55405130,
+      "mcap": 0.1278,
+      "shares": 9200000,
+      "induty_code": "4659",
+      "categories": [
+        "유통·소비재"
       ],
       "rank": 1123
     },
@@ -20380,24 +20380,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1130
     },
     {
-      "ticker": "001780",
-      "name": "알루코",
-      "name_en": "ALUKO CO.,LTD.",
-      "market": "코스피",
-      "sector": "철강·금속",
-      "price": 1309,
-      "change": -0.91,
-      "volume": 147653,
-      "trading_value": 191260604,
-      "mcap": 0.1268,
-      "shares": 96830132,
-      "induty_code": "24222",
-      "categories": [
-        "철강·금속"
-      ],
-      "rank": 1131
-    },
-    {
       "ticker": "115310",
       "name": "인포바인",
       "name_en": "INFOvine co., Ltd.",
@@ -20413,7 +20395,42 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "IT·소프트웨어"
       ],
+      "rank": 1131
+    },
+    {
+      "ticker": "001780",
+      "name": "알루코",
+      "name_en": "ALUKO CO.,LTD.",
+      "market": "코스피",
+      "sector": "철강·금속",
+      "price": 1309,
+      "change": -0.91,
+      "volume": 147653,
+      "trading_value": 191260604,
+      "mcap": 0.1268,
+      "shares": 96830132,
+      "induty_code": "24222",
+      "categories": [
+        "철강·금속"
+      ],
       "rank": 1132
+    },
+    {
+      "ticker": "271160",
+      "name": "하나에어로",
+      "name_en": "Hana Aero Dynamics Co.,Ltd",
+      "market": "코스닥",
+      "sector": "항공·방산",
+      "price": 7130,
+      "change": 8.19,
+      "volume": 10952822,
+      "trading_value": 80286419765,
+      "mcap": 0.1264,
+      "shares": 17729964,
+      "categories": [
+        "항공·방산"
+      ],
+      "rank": 1133
     },
     {
       "ticker": "078000",
@@ -20430,23 +20447,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "631",
       "categories": [
         "IT·소프트웨어"
-      ],
-      "rank": 1133
-    },
-    {
-      "ticker": "271160",
-      "name": "하나에어로",
-      "name_en": "Hana Aero Dynamics Co.,Ltd",
-      "market": "코스닥",
-      "sector": "항공·방산",
-      "price": 7130,
-      "change": 8.19,
-      "volume": 10952822,
-      "trading_value": 80286419765,
-      "mcap": 0.1264,
-      "shares": 17729964,
-      "categories": [
-        "항공·방산"
       ],
       "rank": 1134
     },
@@ -20812,24 +20812,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1154
     },
     {
-      "ticker": "071840",
-      "name": "롯데하이마트",
-      "name_en": "LOTTE Himart Co.,Ltd",
-      "market": "코스피",
-      "sector": "유통·소비재",
-      "price": 5200,
-      "change": -2.07,
-      "volume": 13659,
-      "trading_value": 71228530,
-      "mcap": 0.1228,
-      "shares": 23607712,
-      "induty_code": "47320",
-      "categories": [
-        "유통·소비재"
-      ],
-      "rank": 1155
-    },
-    {
       "ticker": "452190",
       "name": "한빛레이저",
       "name_en": "HBL Corporation",
@@ -20844,6 +20826,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "29221",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 1155
+    },
+    {
+      "ticker": "071840",
+      "name": "롯데하이마트",
+      "name_en": "LOTTE Himart Co.,Ltd",
+      "market": "코스피",
+      "sector": "유통·소비재",
+      "price": 5200,
+      "change": -2.07,
+      "volume": 13659,
+      "trading_value": 71228530,
+      "mcap": 0.1228,
+      "shares": 23607712,
+      "induty_code": "47320",
+      "categories": [
+        "유통·소비재"
       ],
       "rank": 1156
     },
@@ -21118,24 +21118,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1171
     },
     {
-      "ticker": "227840",
-      "name": "현대코퍼레이션홀딩스",
-      "name_en": "HYUNDAI CORPORATION HOLDINGS Co.,Ltd.",
-      "market": "코스피",
-      "sector": "지주",
-      "price": 13200,
-      "change": -0.75,
-      "volume": 5886,
-      "trading_value": 76945750,
-      "mcap": 0.1201,
-      "shares": 9100836,
-      "induty_code": "463",
-      "categories": [
-        "지주"
-      ],
-      "rank": 1172
-    },
-    {
       "ticker": "040300",
       "name": "YTN",
       "name_en": "YTN",
@@ -21150,6 +21132,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "591",
       "categories": [
         "미디어·엔터"
+      ],
+      "rank": 1172
+    },
+    {
+      "ticker": "227840",
+      "name": "현대코퍼레이션홀딩스",
+      "name_en": "HYUNDAI CORPORATION HOLDINGS Co.,Ltd.",
+      "market": "코스피",
+      "sector": "지주",
+      "price": 13200,
+      "change": -0.75,
+      "volume": 5886,
+      "trading_value": 76945750,
+      "mcap": 0.1201,
+      "shares": 9100836,
+      "induty_code": "463",
+      "categories": [
+        "지주"
       ],
       "rank": 1173
     },
@@ -21208,24 +21208,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1176
     },
     {
-      "ticker": "214390",
-      "name": "경보제약",
-      "name_en": "KYONGBO PHARMACEUTICAL CO., LTD.",
-      "market": "코스피",
-      "sector": "바이오·제약",
-      "price": 5000,
-      "change": -0.79,
-      "volume": 5335,
-      "trading_value": 26526650,
-      "mcap": 0.1195,
-      "shares": 23906860,
-      "induty_code": "211",
-      "categories": [
-        "바이오·제약"
-      ],
-      "rank": 1177
-    },
-    {
       "ticker": "092070",
       "name": "디엔에프",
       "name_en": "DNFCo.,Ltd.",
@@ -21240,6 +21222,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "2049",
       "categories": [
         "반도체"
+      ],
+      "rank": 1177
+    },
+    {
+      "ticker": "214390",
+      "name": "경보제약",
+      "name_en": "KYONGBO PHARMACEUTICAL CO., LTD.",
+      "market": "코스피",
+      "sector": "바이오·제약",
+      "price": 5000,
+      "change": -0.79,
+      "volume": 5335,
+      "trading_value": 26526650,
+      "mcap": 0.1195,
+      "shares": 23906860,
+      "induty_code": "211",
+      "categories": [
+        "바이오·제약"
       ],
       "rank": 1178
     },
@@ -21460,24 +21460,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1190
     },
     {
-      "ticker": "008970",
-      "name": "KBI동양철관",
-      "name_en": "KBI DONG YANG STEEL PIPE CO.,LTD",
-      "market": "코스피",
-      "sector": "철강·금속",
-      "price": 1124,
-      "change": 0.54,
-      "volume": 726472,
-      "trading_value": 808628625,
-      "mcap": 0.1166,
-      "shares": 103749030,
-      "induty_code": "2413",
-      "categories": [
-        "철강·금속"
-      ],
-      "rank": 1191
-    },
-    {
       "ticker": "021320",
       "name": "KCC건설",
       "name_en": "KCC ENGINEERING & CONSTRUCTION CO., LTD.",
@@ -21492,6 +21474,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "41112",
       "categories": [
         "건설·건자재"
+      ],
+      "rank": 1191
+    },
+    {
+      "ticker": "008970",
+      "name": "KBI동양철관",
+      "name_en": "KBI DONG YANG STEEL PIPE CO.,LTD",
+      "market": "코스피",
+      "sector": "철강·금속",
+      "price": 1124,
+      "change": 0.54,
+      "volume": 726472,
+      "trading_value": 808628625,
+      "mcap": 0.1166,
+      "shares": 103749030,
+      "induty_code": "2413",
+      "categories": [
+        "철강·금속"
       ],
       "rank": 1192
     },
@@ -21713,24 +21713,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1204
     },
     {
-      "ticker": "002620",
-      "name": "제일파마홀딩스",
-      "name_en": "JEIL PHARMA HOLDINGS INC.",
-      "market": "코스피",
-      "sector": "지주",
-      "price": 7180,
-      "change": -0.69,
-      "volume": 939,
-      "trading_value": 6715270,
-      "mcap": 0.1147,
-      "shares": 15973355,
-      "induty_code": "715",
-      "categories": [
-        "지주"
-      ],
-      "rank": 1205
-    },
-    {
       "ticker": "010280",
       "name": "아이티센엔텍",
       "name_en": "ITCENENTEC CO.,LTD.",
@@ -21745,6 +21727,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "62021",
       "categories": [
         "IT·소프트웨어"
+      ],
+      "rank": 1205
+    },
+    {
+      "ticker": "002620",
+      "name": "제일파마홀딩스",
+      "name_en": "JEIL PHARMA HOLDINGS INC.",
+      "market": "코스피",
+      "sector": "지주",
+      "price": 7180,
+      "change": -0.69,
+      "volume": 939,
+      "trading_value": 6715270,
+      "mcap": 0.1147,
+      "shares": 15973355,
+      "induty_code": "715",
+      "categories": [
+        "지주"
       ],
       "rank": 1206
     },
@@ -22380,6 +22380,24 @@ window.KOS_LIVE_DATA = {
       "rank": 1241
     },
     {
+      "ticker": "056090",
+      "name": "시지메드텍",
+      "name_en": "CG MedTech Co.,Ltd.",
+      "market": "코스닥",
+      "sector": "바이오·제약",
+      "price": 5250,
+      "change": -0.38,
+      "volume": 17071,
+      "trading_value": 87383300,
+      "mcap": 0.1084,
+      "shares": 20651807,
+      "induty_code": "27192",
+      "categories": [
+        "바이오·제약"
+      ],
+      "rank": 1242
+    },
+    {
       "ticker": "001520",
       "name": "동양",
       "name_en": "TONGYANG Inc",
@@ -22395,7 +22413,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "건설·건자재"
       ],
-      "rank": 1242
+      "rank": 1243
     },
     {
       "ticker": "002460",
@@ -22412,24 +22430,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "41112",
       "categories": [
         "건설·건자재"
-      ],
-      "rank": 1243
-    },
-    {
-      "ticker": "056090",
-      "name": "시지메드텍",
-      "name_en": "CG MedTech Co.,Ltd.",
-      "market": "코스닥",
-      "sector": "바이오·제약",
-      "price": 5250,
-      "change": -0.38,
-      "volume": 17071,
-      "trading_value": 87383300,
-      "mcap": 0.1084,
-      "shares": 20651807,
-      "induty_code": "27192",
-      "categories": [
-        "바이오·제약"
       ],
       "rank": 1244
     },
@@ -22757,24 +22757,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1262
     },
     {
-      "ticker": "248170",
-      "name": "샘표식품",
-      "name_en": "SEMPIO FOODS COMPANY",
-      "market": "코스피",
-      "sector": "식음료",
-      "price": 23050,
-      "change": 0.22,
-      "volume": 8592,
-      "trading_value": 196309500,
-      "mcap": 0.1053,
-      "shares": 4566596,
-      "induty_code": "108",
-      "categories": [
-        "식음료"
-      ],
-      "rank": 1263
-    },
-    {
       "ticker": "122450",
       "name": "KX",
       "name_en": "KX Innovation Co., Ltd.",
@@ -22790,7 +22772,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "운송·물류"
       ],
-      "rank": 1264
+      "rank": 1263
     },
     {
       "ticker": "054050",
@@ -22808,7 +22790,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "바이오·제약"
       ],
-      "rank": 1265
+      "rank": 1264
     },
     {
       "ticker": "048870",
@@ -22825,6 +22807,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "271",
       "categories": [
         "전기장비"
+      ],
+      "rank": 1265
+    },
+    {
+      "ticker": "248170",
+      "name": "샘표식품",
+      "name_en": "SEMPIO FOODS COMPANY",
+      "market": "코스피",
+      "sector": "식음료",
+      "price": 23050,
+      "change": 0.22,
+      "volume": 8592,
+      "trading_value": 196309500,
+      "mcap": 0.1053,
+      "shares": 4566596,
+      "induty_code": "108",
+      "categories": [
+        "식음료"
       ],
       "rank": 1266
     },
@@ -22847,24 +22847,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1267
     },
     {
-      "ticker": "014530",
-      "name": "극동유화",
-      "name_en": "KUKDONG OIL & CHEMICALS CO.,LTD",
-      "market": "코스피",
-      "sector": "정유",
-      "price": 3010,
-      "change": -0.5,
-      "volume": 113523,
-      "trading_value": 340794401,
-      "mcap": 0.105,
-      "shares": 34869420,
-      "induty_code": "19221",
-      "categories": [
-        "정유"
-      ],
-      "rank": 1268
-    },
-    {
       "ticker": "469610",
       "name": "이노테크",
       "name_en": "INNOTECH Co.,Ltd",
@@ -22879,6 +22861,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "29299",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 1268
+    },
+    {
+      "ticker": "014530",
+      "name": "극동유화",
+      "name_en": "KUKDONG OIL & CHEMICALS CO.,LTD",
+      "market": "코스피",
+      "sector": "정유",
+      "price": 3010,
+      "change": -0.5,
+      "volume": 113523,
+      "trading_value": 340794401,
+      "mcap": 0.105,
+      "shares": 34869420,
+      "induty_code": "19221",
+      "categories": [
+        "정유"
       ],
       "rank": 1269
     },
@@ -23264,6 +23264,24 @@ window.KOS_LIVE_DATA = {
       "rank": 1290
     },
     {
+      "ticker": "079960",
+      "name": "동양이엔피",
+      "name_en": "DONGYANG E&P INC.",
+      "market": "코스닥",
+      "sector": "전자·부품",
+      "price": 13480,
+      "change": -1.25,
+      "volume": 26661,
+      "trading_value": 356419080,
+      "mcap": 0.1018,
+      "shares": 7551658,
+      "induty_code": "2811",
+      "categories": [
+        "전자·부품"
+      ],
+      "rank": 1291
+    },
+    {
       "ticker": "017550",
       "name": "수산세보틱스",
       "name_en": "SOOSAN CEBOTICS CO., LTD",
@@ -23279,24 +23297,6 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "기계·장비",
         "로봇"
-      ],
-      "rank": 1291
-    },
-    {
-      "ticker": "079960",
-      "name": "동양이엔피",
-      "name_en": "DONGYANG E&P INC.",
-      "market": "코스닥",
-      "sector": "전자·부품",
-      "price": 13480,
-      "change": -1.25,
-      "volume": 26661,
-      "trading_value": 356419080,
-      "mcap": 0.1018,
-      "shares": 7551658,
-      "induty_code": "2811",
-      "categories": [
-        "전자·부품"
       ],
       "rank": 1292
     },
@@ -23591,24 +23591,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1308
     },
     {
-      "ticker": "012320",
-      "name": "경동인베스트",
-      "name_en": "KYUNGDONG INVEST CO., LTD.",
-      "market": "코스피",
-      "sector": "금융",
-      "price": 41800,
-      "change": -1.42,
-      "volume": 2277,
-      "trading_value": 94359850,
-      "mcap": 0.0989,
-      "shares": 2365023,
-      "induty_code": "649",
-      "categories": [
-        "금융"
-      ],
-      "rank": 1309
-    },
-    {
       "ticker": "388870",
       "name": "파로스아이바이오",
       "name_en": "Pharos iBio Co., Ltd.",
@@ -23623,6 +23605,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "70113",
       "categories": [
         "바이오·제약"
+      ],
+      "rank": 1309
+    },
+    {
+      "ticker": "012320",
+      "name": "경동인베스트",
+      "name_en": "KYUNGDONG INVEST CO., LTD.",
+      "market": "코스피",
+      "sector": "금융",
+      "price": 41800,
+      "change": -1.42,
+      "volume": 2277,
+      "trading_value": 94359850,
+      "mcap": 0.0989,
+      "shares": 2365023,
+      "induty_code": "649",
+      "categories": [
+        "금융"
       ],
       "rank": 1310
     },
@@ -24059,24 +24059,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1334
     },
     {
-      "ticker": "092220",
-      "name": "KEC",
-      "name_en": "KEC CORPORATION",
-      "market": "코스피",
-      "sector": "반도체",
-      "price": 2340,
-      "change": -1.27,
-      "volume": 79239,
-      "trading_value": 183999184,
-      "mcap": 0.094,
-      "shares": 40152628,
-      "induty_code": "2612",
-      "categories": [
-        "반도체"
-      ],
-      "rank": 1335
-    },
-    {
       "ticker": "255440",
       "name": "야스",
       "name_en": "YAS Co., Ltd",
@@ -24091,6 +24073,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "29272",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 1335
+    },
+    {
+      "ticker": "092220",
+      "name": "KEC",
+      "name_en": "KEC CORPORATION",
+      "market": "코스피",
+      "sector": "반도체",
+      "price": 2340,
+      "change": -1.27,
+      "volume": 79239,
+      "trading_value": 183999184,
+      "mcap": 0.094,
+      "shares": 40152628,
+      "induty_code": "2612",
+      "categories": [
+        "반도체"
       ],
       "rank": 1336
     },
@@ -24239,24 +24239,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1344
     },
     {
-      "ticker": "008260",
-      "name": "NI스틸",
-      "name_en": "NI STEEL CO.,LTD",
-      "market": "코스피",
-      "sector": "철강·금속",
-      "price": 3240,
-      "change": -0.15,
-      "volume": 29831,
-      "trading_value": 96241310,
-      "mcap": 0.0927,
-      "shares": 28600117,
-      "induty_code": "2419",
-      "categories": [
-        "철강·금속"
-      ],
-      "rank": 1345
-    },
-    {
       "ticker": "322310",
       "name": "오로스테크놀로지",
       "name_en": "AUROS TECHNOLOGY, INC.",
@@ -24272,7 +24254,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "반도체"
       ],
-      "rank": 1346
+      "rank": 1345
     },
     {
       "ticker": "017510",
@@ -24290,7 +24272,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "전기장비"
       ],
-      "rank": 1347
+      "rank": 1346
     },
     {
       "ticker": "123040",
@@ -24307,6 +24289,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "303",
       "categories": [
         "자동차"
+      ],
+      "rank": 1347
+    },
+    {
+      "ticker": "008260",
+      "name": "NI스틸",
+      "name_en": "NI STEEL CO.,LTD",
+      "market": "코스피",
+      "sector": "철강·금속",
+      "price": 3240,
+      "change": -0.15,
+      "volume": 29831,
+      "trading_value": 96241310,
+      "mcap": 0.0927,
+      "shares": 28600117,
+      "induty_code": "2419",
+      "categories": [
+        "철강·금속"
       ],
       "rank": 1348
     },
@@ -24437,24 +24437,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1355
     },
     {
-      "ticker": "067830",
-      "name": "세이브존I&C",
-      "name_en": "SAVEZONE I&C Corp.",
-      "market": "코스피",
-      "sector": "유통·소비재",
-      "price": 2235,
-      "change": -0.89,
-      "volume": 30439,
-      "trading_value": 67853470,
-      "mcap": 0.0917,
-      "shares": 41040895,
-      "induty_code": "47111",
-      "categories": [
-        "유통·소비재"
-      ],
-      "rank": 1356
-    },
-    {
       "ticker": "321370",
       "name": "센서뷰",
       "name_en": "SENSORVIEW CO., LTD.",
@@ -24469,6 +24451,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "262",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 1356
+    },
+    {
+      "ticker": "067830",
+      "name": "세이브존I&C",
+      "name_en": "SAVEZONE I&C Corp.",
+      "market": "코스피",
+      "sector": "유통·소비재",
+      "price": 2235,
+      "change": -0.89,
+      "volume": 30439,
+      "trading_value": 67853470,
+      "mcap": 0.0917,
+      "shares": 41040895,
+      "induty_code": "47111",
+      "categories": [
+        "유통·소비재"
       ],
       "rank": 1357
     },
@@ -24888,24 +24888,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1380
     },
     {
-      "ticker": "001290",
-      "name": "상상인증권",
-      "name_en": "SANGSANGININVESTMENT&SECURITIES CO.,LTD.",
-      "market": "코스피",
-      "sector": "금융",
-      "price": 4050,
-      "change": 2.14,
-      "volume": 32642,
-      "trading_value": 129736873,
-      "mcap": 0.0878,
-      "shares": 21667424,
-      "induty_code": "66121",
-      "categories": [
-        "금융"
-      ],
-      "rank": 1381
-    },
-    {
       "ticker": "330350",
       "name": "위더스제약",
       "name_en": "Withus Pharmaceutical. Co., LTD",
@@ -24920,6 +24902,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "212",
       "categories": [
         "바이오·제약"
+      ],
+      "rank": 1381
+    },
+    {
+      "ticker": "001290",
+      "name": "상상인증권",
+      "name_en": "SANGSANGININVESTMENT&SECURITIES CO.,LTD.",
+      "market": "코스피",
+      "sector": "금융",
+      "price": 4050,
+      "change": 2.14,
+      "volume": 32642,
+      "trading_value": 129736873,
+      "mcap": 0.0878,
+      "shares": 21667424,
+      "induty_code": "66121",
+      "categories": [
+        "금융"
       ],
       "rank": 1382
     },
@@ -25719,24 +25719,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1426
     },
     {
-      "ticker": "036580",
-      "name": "팜스코",
-      "name_en": "FARMSCO",
-      "market": "코스피",
-      "sector": "식음료",
-      "price": 2265,
-      "change": 1.8,
-      "volume": 79975,
-      "trading_value": 179498620,
-      "mcap": 0.0832,
-      "shares": 36727943,
-      "induty_code": "105",
-      "categories": [
-        "식음료"
-      ],
-      "rank": 1427
-    },
-    {
       "ticker": "308080",
       "name": "바이젠셀",
       "name_en": "ViGenCell Inc.",
@@ -25751,6 +25733,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "701",
       "categories": [
         "바이오·제약"
+      ],
+      "rank": 1427
+    },
+    {
+      "ticker": "036580",
+      "name": "팜스코",
+      "name_en": "FARMSCO",
+      "market": "코스피",
+      "sector": "식음료",
+      "price": 2265,
+      "change": 1.8,
+      "volume": 79975,
+      "trading_value": 179498620,
+      "mcap": 0.0832,
+      "shares": 36727943,
+      "induty_code": "105",
+      "categories": [
+        "식음료"
       ],
       "rank": 1428
     },
@@ -25881,24 +25881,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1435
     },
     {
-      "ticker": "000180",
-      "name": "성창기업지주",
-      "name_en": "Sungchang Enterprise Holdings Limited.",
-      "market": "코스피",
-      "sector": "지주",
-      "price": 5880,
-      "change": -0.68,
-      "volume": 15791,
-      "trading_value": 91881710,
-      "mcap": 0.082,
-      "shares": 13950320,
-      "induty_code": "71531",
-      "categories": [
-        "지주"
-      ],
-      "rank": 1436
-    },
-    {
       "ticker": "175250",
       "name": "아이큐어",
       "name_en": "Icure Pharmaceutical Incorporation",
@@ -25913,6 +25895,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "204",
       "categories": [
         "바이오·제약"
+      ],
+      "rank": 1436
+    },
+    {
+      "ticker": "000180",
+      "name": "성창기업지주",
+      "name_en": "Sungchang Enterprise Holdings Limited.",
+      "market": "코스피",
+      "sector": "지주",
+      "price": 5880,
+      "change": -0.68,
+      "volume": 15791,
+      "trading_value": 91881710,
+      "mcap": 0.082,
+      "shares": 13950320,
+      "induty_code": "71531",
+      "categories": [
+        "지주"
       ],
       "rank": 1437
     },
@@ -26064,24 +26064,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1445
     },
     {
-      "ticker": "023000",
-      "name": "삼원강재",
-      "name_en": "SAMWONSTEEL Co.,Ltd.",
-      "market": "코스피",
-      "sector": "철강·금속",
-      "price": 2035,
-      "change": -0.97,
-      "volume": 9624,
-      "trading_value": 19579414,
-      "mcap": 0.0809,
-      "shares": 39739956,
-      "induty_code": "303",
-      "categories": [
-        "철강·금속"
-      ],
-      "rank": 1446
-    },
-    {
       "ticker": "348350",
       "name": "위드텍",
       "name_en": "WITHTECH, Inc.",
@@ -26096,6 +26078,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "465",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 1446
+    },
+    {
+      "ticker": "023000",
+      "name": "삼원강재",
+      "name_en": "SAMWONSTEEL Co.,Ltd.",
+      "market": "코스피",
+      "sector": "철강·금속",
+      "price": 2035,
+      "change": -0.97,
+      "volume": 9624,
+      "trading_value": 19579414,
+      "mcap": 0.0809,
+      "shares": 39739956,
+      "induty_code": "303",
+      "categories": [
+        "철강·금속"
       ],
       "rank": 1447
     },
@@ -26639,24 +26639,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1477
     },
     {
-      "ticker": "004840",
-      "name": "DRB동일",
-      "name_en": "DRB Holding Co.,Ltd",
-      "market": "코스피",
-      "sector": "화학",
-      "price": 4000,
-      "change": 0.13,
-      "volume": 13752,
-      "trading_value": 54816475,
-      "mcap": 0.0771,
-      "shares": 19272364,
-      "induty_code": "221",
-      "categories": [
-        "화학"
-      ],
-      "rank": 1478
-    },
-    {
       "ticker": "066310",
       "name": "큐에스아이",
       "name_en": "Q.S.ICo.,Ltd.",
@@ -26672,7 +26654,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "반도체"
       ],
-      "rank": 1479
+      "rank": 1478
     },
     {
       "ticker": "036010",
@@ -26689,6 +26671,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "26293",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 1479
+    },
+    {
+      "ticker": "004840",
+      "name": "DRB동일",
+      "name_en": "DRB Holding Co.,Ltd",
+      "market": "코스피",
+      "sector": "화학",
+      "price": 4000,
+      "change": 0.13,
+      "volume": 13752,
+      "trading_value": 54816475,
+      "mcap": 0.0771,
+      "shares": 19272364,
+      "induty_code": "221",
+      "categories": [
+        "화학"
       ],
       "rank": 1480
     },
@@ -26730,24 +26730,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1482
     },
     {
-      "ticker": "011280",
-      "name": "태림포장",
-      "name_en": "Tailim Packaging Co., Ltd",
-      "market": "코스피",
-      "sector": "화학",
-      "price": 1084,
-      "change": -1.28,
-      "volume": 28559,
-      "trading_value": 31646783,
-      "mcap": 0.0768,
-      "shares": 70805940,
-      "induty_code": "1721",
-      "categories": [
-        "화학"
-      ],
-      "rank": 1483
-    },
-    {
       "ticker": "198440",
       "name": "강동씨앤엘",
       "name_en": "KANGDONG C&L co., Ltd",
@@ -26763,25 +26745,25 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "화학"
       ],
-      "rank": 1484
+      "rank": 1483
     },
     {
-      "ticker": "016090",
-      "name": "대현",
-      "name_en": "DAEHYUN CO.,LTD",
+      "ticker": "011280",
+      "name": "태림포장",
+      "name_en": "Tailim Packaging Co., Ltd",
       "market": "코스피",
-      "sector": "섬유·패션·생활",
-      "price": 1731,
-      "change": 0.0,
-      "volume": 348887,
-      "trading_value": 606752184,
-      "mcap": 0.0767,
-      "shares": 44282310,
-      "induty_code": "14112",
+      "sector": "화학",
+      "price": 1084,
+      "change": -1.28,
+      "volume": 28559,
+      "trading_value": 31646783,
+      "mcap": 0.0768,
+      "shares": 70805940,
+      "induty_code": "1721",
       "categories": [
-        "섬유·패션·생활"
+        "화학"
       ],
-      "rank": 1485
+      "rank": 1484
     },
     {
       "ticker": "052420",
@@ -26798,6 +26780,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "222",
       "categories": [
         "2차전지"
+      ],
+      "rank": 1485
+    },
+    {
+      "ticker": "016090",
+      "name": "대현",
+      "name_en": "DAEHYUN CO.,LTD",
+      "market": "코스피",
+      "sector": "섬유·패션·생활",
+      "price": 1731,
+      "change": 0.0,
+      "volume": 348887,
+      "trading_value": 606752184,
+      "mcap": 0.0767,
+      "shares": 44282310,
+      "induty_code": "14112",
+      "categories": [
+        "섬유·패션·생활"
       ],
       "rank": 1486
     },
@@ -27002,24 +27002,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1497
     },
     {
-      "ticker": "007590",
-      "name": "동방아그로",
-      "name_en": "DONGBANG AGRO CORP",
-      "market": "코스피",
-      "sector": "화학",
-      "price": 5530,
-      "change": -0.36,
-      "volume": 4835,
-      "trading_value": 26517980,
-      "mcap": 0.0753,
-      "shares": 13617577,
-      "induty_code": "2032",
-      "categories": [
-        "화학"
-      ],
-      "rank": 1498
-    },
-    {
       "ticker": "162300",
       "name": "신스틸",
       "name_en": "SHIN STEEL CO.,LTD.",
@@ -27034,6 +27016,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "241",
       "categories": [
         "철강·금속"
+      ],
+      "rank": 1498
+    },
+    {
+      "ticker": "007590",
+      "name": "동방아그로",
+      "name_en": "DONGBANG AGRO CORP",
+      "market": "코스피",
+      "sector": "화학",
+      "price": 5530,
+      "change": -0.36,
+      "volume": 4835,
+      "trading_value": 26517980,
+      "mcap": 0.0753,
+      "shares": 13617577,
+      "induty_code": "2032",
+      "categories": [
+        "화학"
       ],
       "rank": 1499
     },
@@ -27056,24 +27056,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1500
     },
     {
-      "ticker": "019180",
-      "name": "티에이치엔",
-      "name_en": "THN CORPORATION",
-      "market": "코스피",
-      "sector": "자동차",
-      "price": 4165,
-      "change": -2.57,
-      "volume": 50424,
-      "trading_value": 211748787,
-      "mcap": 0.075,
-      "shares": 18000000,
-      "induty_code": "289",
-      "categories": [
-        "자동차"
-      ],
-      "rank": 1501
-    },
-    {
       "ticker": "004590",
       "name": "한국가구",
       "name_en": "KoreaFurniture",
@@ -27089,7 +27071,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "유통·소비재"
       ],
-      "rank": 1502
+      "rank": 1501
     },
     {
       "ticker": "475230",
@@ -27106,6 +27088,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "259",
       "categories": [
         "화학"
+      ],
+      "rank": 1502
+    },
+    {
+      "ticker": "019180",
+      "name": "티에이치엔",
+      "name_en": "THN CORPORATION",
+      "market": "코스피",
+      "sector": "자동차",
+      "price": 4165,
+      "change": -2.57,
+      "volume": 50424,
+      "trading_value": 211748787,
+      "mcap": 0.075,
+      "shares": 18000000,
+      "induty_code": "289",
+      "categories": [
+        "자동차"
       ],
       "rank": 1503
     },
@@ -27705,24 +27705,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1536
     },
     {
-      "ticker": "163560",
-      "name": "동일고무벨트",
-      "name_en": "DRB Industrial Co.,Ltd",
-      "market": "코스피",
-      "sector": "화학",
-      "price": 5100,
-      "change": -0.39,
-      "volume": 37757,
-      "trading_value": 192350680,
-      "mcap": 0.0709,
-      "shares": 13900000,
-      "induty_code": "2219",
-      "categories": [
-        "화학"
-      ],
-      "rank": 1537
-    },
-    {
       "ticker": "024880",
       "name": "케이피에프",
       "name_en": "KPF",
@@ -27737,6 +27719,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "259",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 1537
+    },
+    {
+      "ticker": "163560",
+      "name": "동일고무벨트",
+      "name_en": "DRB Industrial Co.,Ltd",
+      "market": "코스피",
+      "sector": "화학",
+      "price": 5100,
+      "change": -0.39,
+      "volume": 37757,
+      "trading_value": 192350680,
+      "mcap": 0.0709,
+      "shares": 13900000,
+      "induty_code": "2219",
+      "categories": [
+        "화학"
       ],
       "rank": 1538
     },
@@ -27759,24 +27759,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1539
     },
     {
-      "ticker": "013870",
-      "name": "지엠비코리아",
-      "name_en": "GMB Korea Corp.",
-      "market": "코스피",
-      "sector": "자동차",
-      "price": 3695,
-      "change": 0.14,
-      "volume": 22956,
-      "trading_value": 84510965,
-      "mcap": 0.0705,
-      "shares": 19072280,
-      "induty_code": "303",
-      "categories": [
-        "자동차"
-      ],
-      "rank": 1540
-    },
-    {
       "ticker": "307870",
       "name": "비투엔",
       "name_en": "B2En Co., Ltd.",
@@ -27791,6 +27773,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "582",
       "categories": [
         "IT·소프트웨어"
+      ],
+      "rank": 1540
+    },
+    {
+      "ticker": "013870",
+      "name": "지엠비코리아",
+      "name_en": "GMB Korea Corp.",
+      "market": "코스피",
+      "sector": "자동차",
+      "price": 3695,
+      "change": 0.14,
+      "volume": 22956,
+      "trading_value": 84510965,
+      "mcap": 0.0705,
+      "shares": 19072280,
+      "induty_code": "303",
+      "categories": [
+        "자동차"
       ],
       "rank": 1541
     },
@@ -28210,24 +28210,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1564
     },
     {
-      "ticker": "100220",
-      "name": "비상교육",
-      "name_en": "VISANG EDUCATION INC",
-      "market": "코스피",
-      "sector": "IT·소프트웨어",
-      "price": 5240,
-      "change": 0.0,
-      "volume": 66907,
-      "trading_value": 351490850,
-      "mcap": 0.0681,
-      "shares": 12996741,
-      "induty_code": "5811",
-      "categories": [
-        "IT·소프트웨어"
-      ],
-      "rank": 1565
-    },
-    {
       "ticker": "079810",
       "name": "APS이노베이션",
       "name_en": "APS Innovation Co., Ltd.",
@@ -28242,6 +28224,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "289",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 1565
+    },
+    {
+      "ticker": "100220",
+      "name": "비상교육",
+      "name_en": "VISANG EDUCATION INC",
+      "market": "코스피",
+      "sector": "IT·소프트웨어",
+      "price": 5240,
+      "change": 0.0,
+      "volume": 66907,
+      "trading_value": 351490850,
+      "mcap": 0.0681,
+      "shares": 12996741,
+      "induty_code": "5811",
+      "categories": [
+        "IT·소프트웨어"
       ],
       "rank": 1566
     },
@@ -28986,24 +28986,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1607
     },
     {
-      "ticker": "002720",
-      "name": "국제약품",
-      "name_en": "Kukje Pharma Co., Ltd.",
-      "market": "코스피",
-      "sector": "바이오·제약",
-      "price": 3090,
-      "change": -1.28,
-      "volume": 51150,
-      "trading_value": 157157485,
-      "mcap": 0.0654,
-      "shares": 21159832,
-      "induty_code": "212",
-      "categories": [
-        "바이오·제약"
-      ],
-      "rank": 1608
-    },
-    {
       "ticker": "263800",
       "name": "데이타솔루션",
       "name_en": "Datasolution, Inc.",
@@ -29018,6 +29000,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "465",
       "categories": [
         "IT·소프트웨어"
+      ],
+      "rank": 1608
+    },
+    {
+      "ticker": "002720",
+      "name": "국제약품",
+      "name_en": "Kukje Pharma Co., Ltd.",
+      "market": "코스피",
+      "sector": "바이오·제약",
+      "price": 3090,
+      "change": -1.28,
+      "volume": 51150,
+      "trading_value": 157157485,
+      "mcap": 0.0654,
+      "shares": 21159832,
+      "induty_code": "212",
+      "categories": [
+        "바이오·제약"
       ],
       "rank": 1609
     },
@@ -29401,24 +29401,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1630
     },
     {
-      "ticker": "011150",
-      "name": "CJ씨푸드",
-      "name_en": "CJ SEAFOOD CORPORATION",
-      "market": "코스피",
-      "sector": "식음료",
-      "price": 1780,
-      "change": -0.45,
-      "volume": 36037,
-      "trading_value": 63375637,
-      "mcap": 0.064,
-      "shares": 35930773,
-      "induty_code": "108",
-      "categories": [
-        "식음료"
-      ],
-      "rank": 1631
-    },
-    {
       "ticker": "417970",
       "name": "모델솔루션",
       "name_en": "Model Solution Co., Ltd.",
@@ -29434,7 +29416,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "기계·장비"
       ],
-      "rank": 1632
+      "rank": 1631
     },
     {
       "ticker": "487580",
@@ -29451,6 +29433,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "28519",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 1632
+    },
+    {
+      "ticker": "011150",
+      "name": "CJ씨푸드",
+      "name_en": "CJ SEAFOOD CORPORATION",
+      "market": "코스피",
+      "sector": "식음료",
+      "price": 1780,
+      "change": -0.45,
+      "volume": 36037,
+      "trading_value": 63375637,
+      "mcap": 0.064,
+      "shares": 35930773,
+      "induty_code": "108",
+      "categories": [
+        "식음료"
       ],
       "rank": 1633
     },
@@ -29977,24 +29977,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1662
     },
     {
-      "ticker": "063160",
-      "name": "종근당바이오",
-      "name_en": "CKD Bio Corp.",
-      "market": "코스피",
-      "sector": "바이오·제약",
-      "price": 11220,
-      "change": -0.36,
-      "volume": 5598,
-      "trading_value": 62630295,
-      "mcap": 0.0616,
-      "shares": 5485962,
-      "induty_code": "212",
-      "categories": [
-        "바이오·제약"
-      ],
-      "rank": 1663
-    },
-    {
       "ticker": "039610",
       "name": "화성밸브",
       "name_en": "HS VALVE CO., LTD",
@@ -30009,6 +29991,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "29133",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 1663
+    },
+    {
+      "ticker": "063160",
+      "name": "종근당바이오",
+      "name_en": "CKD Bio Corp.",
+      "market": "코스피",
+      "sector": "바이오·제약",
+      "price": 11220,
+      "change": -0.36,
+      "volume": 5598,
+      "trading_value": 62630295,
+      "mcap": 0.0616,
+      "shares": 5485962,
+      "induty_code": "212",
+      "categories": [
+        "바이오·제약"
       ],
       "rank": 1664
     },
@@ -30426,24 +30426,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1687
     },
     {
-      "ticker": "006880",
-      "name": "신송홀딩스",
-      "name_en": "SINGSONGHOLDINGS",
-      "market": "코스피",
-      "sector": "지주",
-      "price": 5080,
-      "change": 3.36,
-      "volume": 43447,
-      "trading_value": 217338440,
-      "mcap": 0.0601,
-      "shares": 11828858,
-      "induty_code": "46201",
-      "categories": [
-        "지주"
-      ],
-      "rank": 1688
-    },
-    {
       "ticker": "291650",
       "name": "츌립앤사이언스",
       "name_en": "Aptamer Sciences Inc",
@@ -30458,6 +30440,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "701",
       "categories": [
         "바이오·제약"
+      ],
+      "rank": 1688
+    },
+    {
+      "ticker": "006880",
+      "name": "신송홀딩스",
+      "name_en": "SINGSONGHOLDINGS",
+      "market": "코스피",
+      "sector": "지주",
+      "price": 5080,
+      "change": 3.36,
+      "volume": 43447,
+      "trading_value": 217338440,
+      "mcap": 0.0601,
+      "shares": 11828858,
+      "induty_code": "46201",
+      "categories": [
+        "지주"
       ],
       "rank": 1689
     },
@@ -30498,24 +30498,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1691
     },
     {
-      "ticker": "003580",
-      "name": "HLB글로벌",
-      "name_en": "HLB GLOBAL Co., Ltd.",
-      "market": "코스피",
-      "sector": "유통·소비재",
-      "price": 1179,
-      "change": -0.92,
-      "volume": 62585,
-      "trading_value": 73142471,
-      "mcap": 0.0597,
-      "shares": 50663505,
-      "induty_code": "471",
-      "categories": [
-        "유통·소비재"
-      ],
-      "rank": 1692
-    },
-    {
       "ticker": "360070",
       "name": "탑머티리얼",
       "name_en": "TOP MATERIAL Co., Ltd",
@@ -30530,6 +30512,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "28202",
       "categories": [
         "2차전지"
+      ],
+      "rank": 1692
+    },
+    {
+      "ticker": "003580",
+      "name": "HLB글로벌",
+      "name_en": "HLB GLOBAL Co., Ltd.",
+      "market": "코스피",
+      "sector": "유통·소비재",
+      "price": 1179,
+      "change": -0.92,
+      "volume": 62585,
+      "trading_value": 73142471,
+      "mcap": 0.0597,
+      "shares": 50663505,
+      "induty_code": "471",
+      "categories": [
+        "유통·소비재"
       ],
       "rank": 1693
     },
@@ -30696,24 +30696,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1702
     },
     {
-      "ticker": "071090",
-      "name": "하이스틸",
-      "name_en": "HISTEEL CO., LTD",
-      "market": "코스피",
-      "sector": "철강·금속",
-      "price": 2920,
-      "change": -1.85,
-      "volume": 395104,
-      "trading_value": 1148143027,
-      "mcap": 0.059,
-      "shares": 20191471,
-      "induty_code": "2413",
-      "categories": [
-        "철강·금속"
-      ],
-      "rank": 1703
-    },
-    {
       "ticker": "067170",
       "name": "오텍",
       "name_en": "Autech Corporation",
@@ -30728,6 +30710,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "304",
       "categories": [
         "자동차"
+      ],
+      "rank": 1703
+    },
+    {
+      "ticker": "071090",
+      "name": "하이스틸",
+      "name_en": "HISTEEL CO., LTD",
+      "market": "코스피",
+      "sector": "철강·금속",
+      "price": 2920,
+      "change": -1.85,
+      "volume": 395104,
+      "trading_value": 1148143027,
+      "mcap": 0.059,
+      "shares": 20191471,
+      "induty_code": "2413",
+      "categories": [
+        "철강·금속"
       ],
       "rank": 1704
     },
@@ -30787,24 +30787,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1707
     },
     {
-      "ticker": "002760",
-      "name": "보락",
-      "name_en": "BOLAK CO.,LTD",
-      "market": "코스피",
-      "sector": "화학",
-      "price": 979,
-      "change": -1.11,
-      "volume": 31715,
-      "trading_value": 31025555,
-      "mcap": 0.0586,
-      "shares": 59900000,
-      "induty_code": "2049",
-      "categories": [
-        "화학"
-      ],
-      "rank": 1708
-    },
-    {
       "ticker": "355690",
       "name": "에이텀",
       "name_en": "ATUM CO., LTD.",
@@ -30819,6 +30801,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "262",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 1708
+    },
+    {
+      "ticker": "002760",
+      "name": "보락",
+      "name_en": "BOLAK CO.,LTD",
+      "market": "코스피",
+      "sector": "화학",
+      "price": 979,
+      "change": -1.11,
+      "volume": 31715,
+      "trading_value": 31025555,
+      "mcap": 0.0586,
+      "shares": 59900000,
+      "induty_code": "2049",
+      "categories": [
+        "화학"
       ],
       "rank": 1709
     },
@@ -30913,24 +30913,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1714
     },
     {
-      "ticker": "058730",
-      "name": "다스코",
-      "name_en": "Development  Advance Solution Co., Ltd.",
-      "market": "코스피",
-      "sector": "건설·건자재",
-      "price": 2870,
-      "change": 0.17,
-      "volume": 572236,
-      "trading_value": 1630674313,
-      "mcap": 0.0581,
-      "shares": 20251251,
-      "induty_code": "25112",
-      "categories": [
-        "건설·건자재"
-      ],
-      "rank": 1715
-    },
-    {
       "ticker": "053620",
       "name": "태양",
       "name_en": "TAEYANG Corporation",
@@ -30945,6 +30927,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "25991",
       "categories": [
         "철강·금속"
+      ],
+      "rank": 1715
+    },
+    {
+      "ticker": "058730",
+      "name": "다스코",
+      "name_en": "Development  Advance Solution Co., Ltd.",
+      "market": "코스피",
+      "sector": "건설·건자재",
+      "price": 2870,
+      "change": 0.17,
+      "volume": 572236,
+      "trading_value": 1630674313,
+      "mcap": 0.0581,
+      "shares": 20251251,
+      "induty_code": "25112",
+      "categories": [
+        "건설·건자재"
       ],
       "rank": 1716
     },
@@ -31002,24 +31002,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1719
     },
     {
-      "ticker": "111110",
-      "name": "호전실업",
-      "name_en": "Hojeon Limited",
-      "market": "코스피",
-      "sector": "섬유·패션·생활",
-      "price": 6350,
-      "change": -0.47,
-      "volume": 17872,
-      "trading_value": 111926150,
-      "mcap": 0.0576,
-      "shares": 9066000,
-      "induty_code": "14199",
-      "categories": [
-        "섬유·패션·생활"
-      ],
-      "rank": 1720
-    },
-    {
       "ticker": "251630",
       "name": "브이원텍",
       "name_en": "V-ONE TECH CO., LTD.",
@@ -31034,6 +31016,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "29272",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 1720
+    },
+    {
+      "ticker": "111110",
+      "name": "호전실업",
+      "name_en": "Hojeon Limited",
+      "market": "코스피",
+      "sector": "섬유·패션·생활",
+      "price": 6350,
+      "change": -0.47,
+      "volume": 17872,
+      "trading_value": 111926150,
+      "mcap": 0.0576,
+      "shares": 9066000,
+      "induty_code": "14199",
+      "categories": [
+        "섬유·패션·생활"
       ],
       "rank": 1721
     },
@@ -31183,6 +31183,24 @@ window.KOS_LIVE_DATA = {
       "rank": 1729
     },
     {
+      "ticker": "229500",
+      "name": "노브메타파마",
+      "name_en": "NovMetaPharma Co., Ltd.",
+      "market": "코넥스",
+      "sector": "바이오·제약",
+      "price": 4300,
+      "change": 0.23,
+      "volume": 485,
+      "trading_value": 2055320,
+      "mcap": 0.0569,
+      "shares": 13237274,
+      "induty_code": "70113",
+      "categories": [
+        "바이오·제약"
+      ],
+      "rank": 1730
+    },
+    {
       "ticker": "109670",
       "name": "씨싸이트",
       "name_en": "C-SITE Co., Ltd.",
@@ -31198,7 +31216,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "섬유·패션·생활"
       ],
-      "rank": 1730
+      "rank": 1731
     },
     {
       "ticker": "010240",
@@ -31215,24 +31233,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "29241",
       "categories": [
         "자동차"
-      ],
-      "rank": 1731
-    },
-    {
-      "ticker": "229500",
-      "name": "노브메타파마",
-      "name_en": "NovMetaPharma Co., Ltd.",
-      "market": "코넥스",
-      "sector": "바이오·제약",
-      "price": 4300,
-      "change": 0.23,
-      "volume": 485,
-      "trading_value": 2055320,
-      "mcap": 0.0569,
-      "shares": 13237274,
-      "induty_code": "70113",
-      "categories": [
-        "바이오·제약"
       ],
       "rank": 1732
     },
@@ -31435,24 +31435,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1743
     },
     {
-      "ticker": "004450",
-      "name": "삼화왕관",
-      "name_en": "SAMHWA CROWN & CLOSURE CO.,LTD",
-      "market": "코스피",
-      "sector": "철강·금속",
-      "price": 26000,
-      "change": -0.19,
-      "volume": 310,
-      "trading_value": 8062150,
-      "mcap": 0.056,
-      "shares": 2154379,
-      "induty_code": "25991",
-      "categories": [
-        "철강·금속"
-      ],
-      "rank": 1744
-    },
-    {
       "ticker": "214260",
       "name": "라파스",
       "name_en": "Raphas Co., Ltd.",
@@ -31468,7 +31450,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "바이오·제약"
       ],
-      "rank": 1745
+      "rank": 1744
     },
     {
       "ticker": "191420",
@@ -31485,6 +31467,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "26299",
       "categories": [
         "바이오·제약"
+      ],
+      "rank": 1745
+    },
+    {
+      "ticker": "004450",
+      "name": "삼화왕관",
+      "name_en": "SAMHWA CROWN & CLOSURE CO.,LTD",
+      "market": "코스피",
+      "sector": "철강·금속",
+      "price": 26000,
+      "change": -0.19,
+      "volume": 310,
+      "trading_value": 8062150,
+      "mcap": 0.056,
+      "shares": 2154379,
+      "induty_code": "25991",
+      "categories": [
+        "철강·금속"
       ],
       "rank": 1746
     },
@@ -31525,24 +31525,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1748
     },
     {
-      "ticker": "005870",
-      "name": "휴니드",
-      "name_en": "HUNEED TECHNOLOGIES",
-      "market": "코스피",
-      "sector": "항공·방산",
-      "price": 3945,
-      "change": -1.13,
-      "volume": 118556,
-      "trading_value": 462947860,
-      "mcap": 0.0557,
-      "shares": 14116015,
-      "induty_code": "2642",
-      "categories": [
-        "항공·방산"
-      ],
-      "rank": 1749
-    },
-    {
       "ticker": "037440",
       "name": "희림",
       "name_en": "Heerim Architects & Planners",
@@ -31557,6 +31539,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "72111",
       "categories": [
         "건설·건자재"
+      ],
+      "rank": 1749
+    },
+    {
+      "ticker": "005870",
+      "name": "휴니드",
+      "name_en": "HUNEED TECHNOLOGIES",
+      "market": "코스피",
+      "sector": "항공·방산",
+      "price": 3945,
+      "change": -1.13,
+      "volume": 118556,
+      "trading_value": 462947860,
+      "mcap": 0.0557,
+      "shares": 14116015,
+      "induty_code": "2642",
+      "categories": [
+        "항공·방산"
       ],
       "rank": 1750
     },
@@ -31597,24 +31597,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1752
     },
     {
-      "ticker": "020760",
-      "name": "일진디스플",
-      "name_en": "ILJIN DISPLAY CO.,LTD.",
-      "market": "코스피",
-      "sector": "전자·부품",
-      "price": 902,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0555,
-      "shares": 61533781,
-      "induty_code": "261",
-      "categories": [
-        "전자·부품"
-      ],
-      "rank": 1753
-    },
-    {
       "ticker": "340930",
       "name": "성원에너텍",
       "name_en": "YOUIL ENERGY TECH  CO.,LTD.",
@@ -31629,6 +31611,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "29299",
       "categories": [
         "2차전지"
+      ],
+      "rank": 1753
+    },
+    {
+      "ticker": "020760",
+      "name": "일진디스플",
+      "name_en": "ILJIN DISPLAY CO.,LTD.",
+      "market": "코스피",
+      "sector": "전자·부품",
+      "price": 902,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.0555,
+      "shares": 61533781,
+      "induty_code": "261",
+      "categories": [
+        "전자·부품"
       ],
       "rank": 1754
     },
@@ -32101,24 +32101,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1780
     },
     {
-      "ticker": "002410",
-      "name": "범양건영",
-      "name_en": "BUMYANG CONSTRUCTION CO.,LTD",
-      "market": "코스피",
-      "sector": "건설·건자재",
-      "price": 1935,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0532,
-      "shares": 27479820,
-      "induty_code": "411",
-      "categories": [
-        "건설·건자재"
-      ],
-      "rank": 1781
-    },
-    {
       "ticker": "033320",
       "name": "제이씨현시스템",
       "name_en": "JCH Systems, Inc.",
@@ -32134,7 +32116,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "유통·소비재"
       ],
-      "rank": 1782
+      "rank": 1781
     },
     {
       "ticker": "459100",
@@ -32152,7 +32134,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "전자·부품"
       ],
-      "rank": 1783
+      "rank": 1782
     },
     {
       "ticker": "303810",
@@ -32169,6 +32151,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "212",
       "categories": [
         "바이오·제약"
+      ],
+      "rank": 1783
+    },
+    {
+      "ticker": "002410",
+      "name": "범양건영",
+      "name_en": "BUMYANG CONSTRUCTION CO.,LTD",
+      "market": "코스피",
+      "sector": "건설·건자재",
+      "price": 1935,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.0532,
+      "shares": 27479820,
+      "induty_code": "411",
+      "categories": [
+        "건설·건자재"
       ],
       "rank": 1784
     },
@@ -32370,24 +32370,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1795
     },
     {
-      "ticker": "025530",
-      "name": "SJM홀딩스",
-      "name_en": "SJM HOLDINGS CO.,LTD",
-      "market": "코스피",
-      "sector": "지주",
-      "price": 3500,
-      "change": -1.69,
-      "volume": 11214,
-      "trading_value": 39313955,
-      "mcap": 0.0523,
-      "shares": 14934008,
-      "induty_code": "452",
-      "categories": [
-        "지주"
-      ],
-      "rank": 1796
-    },
-    {
       "ticker": "288180",
       "name": "케이피항공산업",
       "name_en": "KP Aero Industries Co., Ltd.",
@@ -32402,6 +32384,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "31322",
       "categories": [
         "항공·방산"
+      ],
+      "rank": 1796
+    },
+    {
+      "ticker": "025530",
+      "name": "SJM홀딩스",
+      "name_en": "SJM HOLDINGS CO.,LTD",
+      "market": "코스피",
+      "sector": "지주",
+      "price": 3500,
+      "change": -1.69,
+      "volume": 11214,
+      "trading_value": 39313955,
+      "mcap": 0.0523,
+      "shares": 14934008,
+      "induty_code": "452",
+      "categories": [
+        "지주"
       ],
       "rank": 1797
     },
@@ -32460,24 +32460,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1800
     },
     {
-      "ticker": "023810",
-      "name": "인팩",
-      "name_en": "INFAC CORPORATION",
-      "market": "코스피",
-      "sector": "자동차",
-      "price": 5170,
-      "change": -0.58,
-      "volume": 12000,
-      "trading_value": 61196050,
-      "mcap": 0.0517,
-      "shares": 10000000,
-      "induty_code": "303",
-      "categories": [
-        "자동차"
-      ],
-      "rank": 1801
-    },
-    {
       "ticker": "007370",
       "name": "진양제약",
       "name_en": "JIN YANG PHARMACEUTICAL. CO., LTD",
@@ -32492,6 +32474,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "212",
       "categories": [
         "바이오·제약"
+      ],
+      "rank": 1801
+    },
+    {
+      "ticker": "023810",
+      "name": "인팩",
+      "name_en": "INFAC CORPORATION",
+      "market": "코스피",
+      "sector": "자동차",
+      "price": 5170,
+      "change": -0.58,
+      "volume": 12000,
+      "trading_value": 61196050,
+      "mcap": 0.0517,
+      "shares": 10000000,
+      "induty_code": "303",
+      "categories": [
+        "자동차"
       ],
       "rank": 1802
     },
@@ -32532,24 +32532,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1804
     },
     {
-      "ticker": "079980",
-      "name": "휴비스",
-      "name_en": "HUVIS CORPORATION",
-      "market": "코스피",
-      "sector": "화학",
-      "price": 1489,
-      "change": -3.62,
-      "volume": 44783,
-      "trading_value": 67336566,
-      "mcap": 0.0514,
-      "shares": 34500000,
-      "induty_code": "20501",
-      "categories": [
-        "화학"
-      ],
-      "rank": 1805
-    },
-    {
       "ticker": "007680",
       "name": "대원",
       "name_en": "DAEWON CO., LTD.",
@@ -32565,25 +32547,25 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "정유"
       ],
-      "rank": 1806
+      "rank": 1805
     },
     {
-      "ticker": "000950",
-      "name": "전방",
-      "name_en": "CHONBANG CO.,LTD",
+      "ticker": "079980",
+      "name": "휴비스",
+      "name_en": "HUVIS CORPORATION",
       "market": "코스피",
-      "sector": "섬유·패션·생활",
-      "price": 30450,
-      "change": 1.33,
-      "volume": 1003,
-      "trading_value": 30880150,
-      "mcap": 0.0512,
-      "shares": 1680000,
-      "induty_code": "13101",
+      "sector": "화학",
+      "price": 1489,
+      "change": -3.62,
+      "volume": 44783,
+      "trading_value": 67336566,
+      "mcap": 0.0514,
+      "shares": 34500000,
+      "induty_code": "20501",
       "categories": [
-        "섬유·패션·생활"
+        "화학"
       ],
-      "rank": 1807
+      "rank": 1806
     },
     {
       "ticker": "294140",
@@ -32600,6 +32582,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "20501",
       "categories": [
         "화학"
+      ],
+      "rank": 1807
+    },
+    {
+      "ticker": "000950",
+      "name": "전방",
+      "name_en": "CHONBANG CO.,LTD",
+      "market": "코스피",
+      "sector": "섬유·패션·생활",
+      "price": 30450,
+      "change": 1.33,
+      "volume": 1003,
+      "trading_value": 30880150,
+      "mcap": 0.0512,
+      "shares": 1680000,
+      "induty_code": "13101",
+      "categories": [
+        "섬유·패션·생활"
       ],
       "rank": 1808
     },
@@ -32640,20 +32640,19 @@ window.KOS_LIVE_DATA = {
       "rank": 1810
     },
     {
-      "ticker": "007280",
-      "name": "한국특강",
-      "name_en": "KOREA STEEL CO.,LTD",
-      "market": "코스피",
-      "sector": "철강·금속",
-      "price": 1780,
-      "change": -0.73,
-      "volume": 6156,
-      "trading_value": 10972092,
+      "ticker": "0159C0",
+      "name": "해드림에너지",
+      "name_en": "Haedream Energy Co.,Ltd",
+      "market": "코넥스",
+      "sector": "기타",
+      "price": 8500,
+      "change": 1.19,
+      "volume": 140,
+      "trading_value": 1188110,
       "mcap": 0.051,
-      "shares": 28646540,
-      "induty_code": "24121",
+      "shares": 6000000,
       "categories": [
-        "철강·금속"
+        "기타"
       ],
       "rank": 1811
     },
@@ -32676,19 +32675,20 @@ window.KOS_LIVE_DATA = {
       "rank": 1812
     },
     {
-      "ticker": "0159C0",
-      "name": "해드림에너지",
-      "name_en": "Haedream Energy Co.,Ltd",
-      "market": "코넥스",
-      "sector": "기타",
-      "price": 8500,
-      "change": 1.19,
-      "volume": 140,
-      "trading_value": 1188110,
+      "ticker": "007280",
+      "name": "한국특강",
+      "name_en": "KOREA STEEL CO.,LTD",
+      "market": "코스피",
+      "sector": "철강·금속",
+      "price": 1780,
+      "change": -0.73,
+      "volume": 6156,
+      "trading_value": 10972092,
       "mcap": 0.051,
-      "shares": 6000000,
+      "shares": 28646540,
+      "induty_code": "24121",
       "categories": [
-        "기타"
+        "철강·금속"
       ],
       "rank": 1813
     },
@@ -33271,24 +33271,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1845
     },
     {
-      "ticker": "009320",
-      "name": "아진전자부품",
-      "name_en": "AJIN ELECTRONIC COMPONENTS CO.,LTD",
-      "market": "코스피",
-      "sector": "자동차",
-      "price": 988,
-      "change": -3.52,
-      "volume": 26096,
-      "trading_value": 26036280,
-      "mcap": 0.0487,
-      "shares": 49299770,
-      "induty_code": "303",
-      "categories": [
-        "자동차"
-      ],
-      "rank": 1846
-    },
-    {
       "ticker": "290270",
       "name": "휴네시온",
       "name_en": "Hunesion co.,ltd",
@@ -33303,6 +33285,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "582",
       "categories": [
         "IT·소프트웨어"
+      ],
+      "rank": 1846
+    },
+    {
+      "ticker": "009320",
+      "name": "아진전자부품",
+      "name_en": "AJIN ELECTRONIC COMPONENTS CO.,LTD",
+      "market": "코스피",
+      "sector": "자동차",
+      "price": 988,
+      "change": -3.52,
+      "volume": 26096,
+      "trading_value": 26036280,
+      "mcap": 0.0487,
+      "shares": 49299770,
+      "induty_code": "303",
+      "categories": [
+        "자동차"
       ],
       "rank": 1847
     },
@@ -33361,24 +33361,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1850
     },
     {
-      "ticker": "011000",
-      "name": "진원생명과학",
-      "name_en": "GeneOne Life Science, Inc.",
-      "market": "코스피",
-      "sector": "바이오·제약",
-      "price": 2670,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0485,
-      "shares": 18176581,
-      "induty_code": "212",
-      "categories": [
-        "바이오·제약"
-      ],
-      "rank": 1851
-    },
-    {
       "ticker": "053050",
       "name": "지에스이",
       "name_en": "GSE Co., Ltd.",
@@ -33393,6 +33375,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "35200",
       "categories": [
         "에너지·전력"
+      ],
+      "rank": 1851
+    },
+    {
+      "ticker": "011000",
+      "name": "진원생명과학",
+      "name_en": "GeneOne Life Science, Inc.",
+      "market": "코스피",
+      "sector": "바이오·제약",
+      "price": 2670,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.0485,
+      "shares": 18176581,
+      "induty_code": "212",
+      "categories": [
+        "바이오·제약"
       ],
       "rank": 1852
     },
@@ -33524,24 +33524,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1859
     },
     {
-      "ticker": "012690",
-      "name": "모나리자",
-      "name_en": "MONALISA CO.,LTD",
-      "market": "코스피",
-      "sector": "섬유·패션·생활",
-      "price": 1310,
-      "change": -0.46,
-      "volume": 113695,
-      "trading_value": 149837182,
-      "mcap": 0.0479,
-      "shares": 36571255,
-      "induty_code": "17902",
-      "categories": [
-        "섬유·패션·생활"
-      ],
-      "rank": 1860
-    },
-    {
       "ticker": "215360",
       "name": "우리산업",
       "name_en": "WOORY INDUSTRIAL CO.,LTD.",
@@ -33557,7 +33539,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "자동차"
       ],
-      "rank": 1861
+      "rank": 1860
     },
     {
       "ticker": "191410",
@@ -33575,7 +33557,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "전자·부품"
       ],
-      "rank": 1862
+      "rank": 1861
     },
     {
       "ticker": "483350",
@@ -33592,6 +33574,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "47911",
       "categories": [
         "식음료"
+      ],
+      "rank": 1862
+    },
+    {
+      "ticker": "012690",
+      "name": "모나리자",
+      "name_en": "MONALISA CO.,LTD",
+      "market": "코스피",
+      "sector": "섬유·패션·생활",
+      "price": 1310,
+      "change": -0.46,
+      "volume": 113695,
+      "trading_value": 149837182,
+      "mcap": 0.0479,
+      "shares": 36571255,
+      "induty_code": "17902",
+      "categories": [
+        "섬유·패션·생활"
       ],
       "rank": 1863
     },
@@ -33758,24 +33758,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1872
     },
     {
-      "ticker": "010770",
-      "name": "평화홀딩스",
-      "name_en": "Pyung Hwa Holdings Co.,Ltd.",
-      "market": "코스피",
-      "sector": "지주",
-      "price": 3225,
-      "change": -0.15,
-      "volume": 2469,
-      "trading_value": 7895816,
-      "mcap": 0.0472,
-      "shares": 14625466,
-      "induty_code": "303",
-      "categories": [
-        "지주"
-      ],
-      "rank": 1873
-    },
-    {
       "ticker": "109080",
       "name": "옵티시스",
       "name_en": "OPTICIS CO., LTD.",
@@ -33790,6 +33772,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "26410",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 1873
+    },
+    {
+      "ticker": "010770",
+      "name": "평화홀딩스",
+      "name_en": "Pyung Hwa Holdings Co.,Ltd.",
+      "market": "코스피",
+      "sector": "지주",
+      "price": 3225,
+      "change": -0.15,
+      "volume": 2469,
+      "trading_value": 7895816,
+      "mcap": 0.0472,
+      "shares": 14625466,
+      "induty_code": "303",
+      "categories": [
+        "지주"
       ],
       "rank": 1874
     },
@@ -34208,24 +34208,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1897
     },
     {
-      "ticker": "084870",
-      "name": "TBH글로벌",
-      "name_en": "TBH GLOBAL CO.,LTD",
-      "market": "코스피",
-      "sector": "섬유·패션·생활",
-      "price": 2215,
-      "change": -0.45,
-      "volume": 2606,
-      "trading_value": 5734215,
-      "mcap": 0.0453,
-      "shares": 20458256,
-      "induty_code": "141",
-      "categories": [
-        "섬유·패션·생활"
-      ],
-      "rank": 1898
-    },
-    {
       "ticker": "036090",
       "name": "위지트",
       "name_en": "WIZIT Co., Ltd.",
@@ -34240,6 +34222,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "29272",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 1898
+    },
+    {
+      "ticker": "084870",
+      "name": "TBH글로벌",
+      "name_en": "TBH GLOBAL CO.,LTD",
+      "market": "코스피",
+      "sector": "섬유·패션·생활",
+      "price": 2215,
+      "change": -0.45,
+      "volume": 2606,
+      "trading_value": 5734215,
+      "mcap": 0.0453,
+      "shares": 20458256,
+      "induty_code": "141",
+      "categories": [
+        "섬유·패션·생활"
       ],
       "rank": 1899
     },
@@ -34586,24 +34586,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1918
     },
     {
-      "ticker": "002140",
-      "name": "고려산업",
-      "name_en": "KOREA INDUSTRIAL CO.,LTD",
-      "market": "코스피",
-      "sector": "식음료",
-      "price": 1751,
-      "change": 0.23,
-      "volume": 18375,
-      "trading_value": 31939562,
-      "mcap": 0.0437,
-      "shares": 24939425,
-      "induty_code": "10520",
-      "categories": [
-        "식음료"
-      ],
-      "rank": 1919
-    },
-    {
       "ticker": "060560",
       "name": "HC홈센타",
       "name_en": "HC HomeCenter Co.,Ltd",
@@ -34618,6 +34600,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "467",
       "categories": [
         "유통·소비재"
+      ],
+      "rank": 1919
+    },
+    {
+      "ticker": "002140",
+      "name": "고려산업",
+      "name_en": "KOREA INDUSTRIAL CO.,LTD",
+      "market": "코스피",
+      "sector": "식음료",
+      "price": 1751,
+      "change": 0.23,
+      "volume": 18375,
+      "trading_value": 31939562,
+      "mcap": 0.0437,
+      "shares": 24939425,
+      "induty_code": "10520",
+      "categories": [
+        "식음료"
       ],
       "rank": 1920
     },
@@ -34912,24 +34912,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1936
     },
     {
-      "ticker": "378850",
-      "name": "화승알앤에이",
-      "name_en": "HWASEUNG R&A CO., LTD.",
-      "market": "코스피",
-      "sector": "자동차",
-      "price": 2255,
-      "change": 0.22,
-      "volume": 16531,
-      "trading_value": 37361587,
-      "mcap": 0.0428,
-      "shares": 18993623,
-      "induty_code": "30399",
-      "categories": [
-        "자동차"
-      ],
-      "rank": 1937
-    },
-    {
       "ticker": "487400",
       "name": "케이앤에스아이앤씨",
       "name_en": "KNS Space and Defence Inc.",
@@ -34944,6 +34926,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "26429",
       "categories": [
         "반도체"
+      ],
+      "rank": 1937
+    },
+    {
+      "ticker": "378850",
+      "name": "화승알앤에이",
+      "name_en": "HWASEUNG R&A CO., LTD.",
+      "market": "코스피",
+      "sector": "자동차",
+      "price": 2255,
+      "change": 0.22,
+      "volume": 16531,
+      "trading_value": 37361587,
+      "mcap": 0.0428,
+      "shares": 18993623,
+      "induty_code": "30399",
+      "categories": [
+        "자동차"
       ],
       "rank": 1938
     },
@@ -35327,24 +35327,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1959
     },
     {
-      "ticker": "372910",
-      "name": "한컴라이프케어",
-      "name_en": "Hancom Lifecare Inc.",
-      "market": "코스피",
-      "sector": "전기장비",
-      "price": 1488,
-      "change": -4.37,
-      "volume": 95475,
-      "trading_value": 143323515,
-      "mcap": 0.0412,
-      "shares": 27674406,
-      "induty_code": "27199",
-      "categories": [
-        "전기장비"
-      ],
-      "rank": 1960
-    },
-    {
       "ticker": "219550",
       "name": "디와이디",
       "name_en": "DYD Co.,LTD.",
@@ -35360,7 +35342,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "유통·소비재"
       ],
-      "rank": 1961
+      "rank": 1960
     },
     {
       "ticker": "073110",
@@ -35377,6 +35359,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "262",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 1961
+    },
+    {
+      "ticker": "372910",
+      "name": "한컴라이프케어",
+      "name_en": "Hancom Lifecare Inc.",
+      "market": "코스피",
+      "sector": "전기장비",
+      "price": 1488,
+      "change": -4.37,
+      "volume": 95475,
+      "trading_value": 143323515,
+      "mcap": 0.0412,
+      "shares": 27674406,
+      "induty_code": "27199",
+      "categories": [
+        "전기장비"
       ],
       "rank": 1962
     },
@@ -35471,24 +35471,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1967
     },
     {
-      "ticker": "002920",
-      "name": "유성기업",
-      "name_en": "YOOSUNG ENTERPRISE CO.,LTD",
-      "market": "코스피",
-      "sector": "자동차",
-      "price": 1560,
-      "change": -1.58,
-      "volume": 21749,
-      "trading_value": 34077842,
-      "mcap": 0.0405,
-      "shares": 25947500,
-      "induty_code": "303",
-      "categories": [
-        "자동차"
-      ],
-      "rank": 1968
-    },
-    {
       "ticker": "250000",
       "name": "보라티알",
       "name_en": "BORATR CO., Ltd.",
@@ -35503,6 +35485,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "4632",
       "categories": [
         "식음료"
+      ],
+      "rank": 1968
+    },
+    {
+      "ticker": "002920",
+      "name": "유성기업",
+      "name_en": "YOOSUNG ENTERPRISE CO.,LTD",
+      "market": "코스피",
+      "sector": "자동차",
+      "price": 1560,
+      "change": -1.58,
+      "volume": 21749,
+      "trading_value": 34077842,
+      "mcap": 0.0405,
+      "shares": 25947500,
+      "induty_code": "303",
+      "categories": [
+        "자동차"
       ],
       "rank": 1969
     },
@@ -35597,6 +35597,23 @@ window.KOS_LIVE_DATA = {
       "rank": 1974
     },
     {
+      "ticker": "258890",
+      "name": "미라셀",
+      "name_en": "Miracell Co., Ltd.",
+      "market": "코넥스",
+      "sector": "기타",
+      "price": 6530,
+      "change": -14.97,
+      "volume": 123,
+      "trading_value": 803190,
+      "mcap": 0.0399,
+      "shares": 6115500,
+      "categories": [
+        "기타"
+      ],
+      "rank": 1975
+    },
+    {
       "ticker": "140520",
       "name": "대창스틸",
       "name_en": "DaeChang Steel CO., LTD.",
@@ -35611,23 +35628,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "24122",
       "categories": [
         "철강·금속"
-      ],
-      "rank": 1975
-    },
-    {
-      "ticker": "258890",
-      "name": "미라셀",
-      "name_en": "Miracell Co., Ltd.",
-      "market": "코넥스",
-      "sector": "기타",
-      "price": 6530,
-      "change": -14.97,
-      "volume": 123,
-      "trading_value": 803190,
-      "mcap": 0.0399,
-      "shares": 6115500,
-      "categories": [
-        "기타"
       ],
       "rank": 1976
     },
@@ -35650,24 +35650,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1977
     },
     {
-      "ticker": "134790",
-      "name": "시디즈",
-      "name_en": "Sidiz, Inc.",
-      "market": "코스피",
-      "sector": "섬유·패션·생활",
-      "price": 19850,
-      "change": 2.32,
-      "volume": 2919,
-      "trading_value": 57044110,
-      "mcap": 0.0397,
-      "shares": 2000000,
-      "induty_code": "32029",
-      "categories": [
-        "섬유·패션·생활"
-      ],
-      "rank": 1978
-    },
-    {
       "ticker": "217500",
       "name": "러셀",
       "name_en": "RUSSELL CO., LTD.",
@@ -35682,6 +35664,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "292",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 1978
+    },
+    {
+      "ticker": "134790",
+      "name": "시디즈",
+      "name_en": "Sidiz, Inc.",
+      "market": "코스피",
+      "sector": "섬유·패션·생활",
+      "price": 19850,
+      "change": 2.32,
+      "volume": 2919,
+      "trading_value": 57044110,
+      "mcap": 0.0397,
+      "shares": 2000000,
+      "induty_code": "32029",
+      "categories": [
+        "섬유·패션·생활"
       ],
       "rank": 1979
     },
@@ -35759,24 +35759,6 @@ window.KOS_LIVE_DATA = {
       "rank": 1983
     },
     {
-      "ticker": "092780",
-      "name": "DYP",
-      "name_en": "DYP CO.,LTD",
-      "market": "코스피",
-      "sector": "조선",
-      "price": 3000,
-      "change": -1.48,
-      "volume": 16295,
-      "trading_value": 49222110,
-      "mcap": 0.0395,
-      "shares": 13168460,
-      "induty_code": "301",
-      "categories": [
-        "조선"
-      ],
-      "rank": 1984
-    },
-    {
       "ticker": "376290",
       "name": "씨유테크",
       "name_en": "CU TECH CORPORATION",
@@ -35791,6 +35773,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "26224",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 1984
+    },
+    {
+      "ticker": "092780",
+      "name": "DYP",
+      "name_en": "DYP CO.,LTD",
+      "market": "코스피",
+      "sector": "조선",
+      "price": 3000,
+      "change": -1.48,
+      "volume": 16295,
+      "trading_value": 49222110,
+      "mcap": 0.0395,
+      "shares": 13168460,
+      "induty_code": "301",
+      "categories": [
+        "조선"
       ],
       "rank": 1985
     },
@@ -35885,6 +35885,24 @@ window.KOS_LIVE_DATA = {
       "rank": 1990
     },
     {
+      "ticker": "180060",
+      "name": "탑선",
+      "name_en": "Topsun co.,Ltd",
+      "market": "코넥스",
+      "sector": "기계·장비",
+      "price": 4165,
+      "change": -0.24,
+      "volume": 53,
+      "trading_value": 212565,
+      "mcap": 0.0389,
+      "shares": 9347666,
+      "induty_code": "289",
+      "categories": [
+        "기계·장비"
+      ],
+      "rank": 1991
+    },
+    {
       "ticker": "070590",
       "name": "인티큐브",
       "name_en": "Inticube Co., Ltd.",
@@ -35900,7 +35918,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "IT·소프트웨어"
       ],
-      "rank": 1991
+      "rank": 1992
     },
     {
       "ticker": "361570",
@@ -35917,24 +35935,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "59201",
       "categories": [
         "미디어·엔터"
-      ],
-      "rank": 1992
-    },
-    {
-      "ticker": "180060",
-      "name": "탑선",
-      "name_en": "Topsun co.,Ltd",
-      "market": "코넥스",
-      "sector": "기계·장비",
-      "price": 4165,
-      "change": -0.24,
-      "volume": 53,
-      "trading_value": 212565,
-      "mcap": 0.0389,
-      "shares": 9347666,
-      "induty_code": "289",
-      "categories": [
-        "기계·장비"
       ],
       "rank": 1993
     },
@@ -36119,24 +36119,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2003
     },
     {
-      "ticker": "008870",
-      "name": "금비",
-      "name_en": "KUMBI CO.,LTD",
-      "market": "코스피",
-      "sector": "화학",
-      "price": 38400,
-      "change": 0.39,
-      "volume": 48,
-      "trading_value": 1829400,
-      "mcap": 0.0384,
-      "shares": 1000000,
-      "induty_code": "23192",
-      "categories": [
-        "화학"
-      ],
-      "rank": 2004
-    },
-    {
       "ticker": "246690",
       "name": "TS인베스트먼트",
       "name_en": "T.S.Investment Corporation",
@@ -36151,6 +36133,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "64209",
       "categories": [
         "금융"
+      ],
+      "rank": 2004
+    },
+    {
+      "ticker": "008870",
+      "name": "금비",
+      "name_en": "KUMBI CO.,LTD",
+      "market": "코스피",
+      "sector": "화학",
+      "price": 38400,
+      "change": 0.39,
+      "volume": 48,
+      "trading_value": 1829400,
+      "mcap": 0.0384,
+      "shares": 1000000,
+      "induty_code": "23192",
+      "categories": [
+        "화학"
       ],
       "rank": 2005
     },
@@ -36353,24 +36353,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2016
     },
     {
-      "ticker": "000910",
-      "name": "유니온",
-      "name_en": "UNION CORPORATION",
-      "market": "코스피",
-      "sector": "철강·금속",
-      "price": 2415,
-      "change": -1.02,
-      "volume": 34900,
-      "trading_value": 84609140,
-      "mcap": 0.0377,
-      "shares": 15611619,
-      "induty_code": "23311",
-      "categories": [
-        "철강·금속"
-      ],
-      "rank": 2017
-    },
-    {
       "ticker": "189860",
       "name": "서전기전",
       "name_en": "SEOJEON ELECTRIC MACHINERY Co.,Ltd.",
@@ -36385,6 +36367,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "28123",
       "categories": [
         "전기장비"
+      ],
+      "rank": 2017
+    },
+    {
+      "ticker": "000910",
+      "name": "유니온",
+      "name_en": "UNION CORPORATION",
+      "market": "코스피",
+      "sector": "철강·금속",
+      "price": 2415,
+      "change": -1.02,
+      "volume": 34900,
+      "trading_value": 84609140,
+      "mcap": 0.0377,
+      "shares": 15611619,
+      "induty_code": "23311",
+      "categories": [
+        "철강·금속"
       ],
       "rank": 2018
     },
@@ -36461,24 +36461,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2022
     },
     {
-      "ticker": "041650",
-      "name": "상신브레이크",
-      "name_en": "SANGSIN BRAKE",
-      "market": "코스피",
-      "sector": "자동차",
-      "price": 1732,
-      "change": 0.93,
-      "volume": 33498,
-      "trading_value": 57162068,
-      "mcap": 0.0372,
-      "shares": 21471450,
-      "induty_code": "303",
-      "categories": [
-        "자동차"
-      ],
-      "rank": 2023
-    },
-    {
       "ticker": "100660",
       "name": "서암기계공업",
       "name_en": "SEOAM MACHINERY INDUSTRY CO., LTD",
@@ -36494,7 +36476,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "기계·장비"
       ],
-      "rank": 2024
+      "rank": 2023
     },
     {
       "ticker": "419120",
@@ -36511,6 +36493,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "58222",
       "categories": [
         "IT·소프트웨어"
+      ],
+      "rank": 2024
+    },
+    {
+      "ticker": "041650",
+      "name": "상신브레이크",
+      "name_en": "SANGSIN BRAKE",
+      "market": "코스피",
+      "sector": "자동차",
+      "price": 1732,
+      "change": 0.93,
+      "volume": 33498,
+      "trading_value": 57162068,
+      "mcap": 0.0372,
+      "shares": 21471450,
+      "induty_code": "303",
+      "categories": [
+        "자동차"
       ],
       "rank": 2025
     },
@@ -36606,6 +36606,42 @@ window.KOS_LIVE_DATA = {
       "rank": 2030
     },
     {
+      "ticker": "019770",
+      "name": "서연탑메탈",
+      "name_en": "SEOYON TOPMETAL CO., LTD.",
+      "market": "코스닥",
+      "sector": "자동차",
+      "price": 3145,
+      "change": -1.56,
+      "volume": 8586,
+      "trading_value": 26771995,
+      "mcap": 0.0366,
+      "shares": 11650000,
+      "induty_code": "292",
+      "categories": [
+        "자동차"
+      ],
+      "rank": 2031
+    },
+    {
+      "ticker": "040350",
+      "name": "크레오에스지",
+      "name_en": "CreoSG Co.,Ltd.",
+      "market": "코스닥",
+      "sector": "IT·소프트웨어",
+      "price": 1845,
+      "change": -0.11,
+      "volume": 35922,
+      "trading_value": 64921532,
+      "mcap": 0.0366,
+      "shares": 19856196,
+      "induty_code": "620",
+      "categories": [
+        "IT·소프트웨어"
+      ],
+      "rank": 2032
+    },
+    {
       "ticker": "090080",
       "name": "평화산업",
       "name_en": "PYUNG HWA INDUSTRIAL CO., LTD",
@@ -36621,7 +36657,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "자동차"
       ],
-      "rank": 2031
+      "rank": 2033
     },
     {
       "ticker": "004060",
@@ -36639,7 +36675,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "유통·소비재"
       ],
-      "rank": 2032
+      "rank": 2034
     },
     {
       "ticker": "446070",
@@ -36656,42 +36692,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "16102",
       "categories": [
         "건설·건자재"
-      ],
-      "rank": 2033
-    },
-    {
-      "ticker": "019770",
-      "name": "서연탑메탈",
-      "name_en": "SEOYON TOPMETAL CO., LTD.",
-      "market": "코스닥",
-      "sector": "자동차",
-      "price": 3145,
-      "change": -1.56,
-      "volume": 8586,
-      "trading_value": 26771995,
-      "mcap": 0.0366,
-      "shares": 11650000,
-      "induty_code": "292",
-      "categories": [
-        "자동차"
-      ],
-      "rank": 2034
-    },
-    {
-      "ticker": "040350",
-      "name": "크레오에스지",
-      "name_en": "CreoSG Co.,Ltd.",
-      "market": "코스닥",
-      "sector": "IT·소프트웨어",
-      "price": 1845,
-      "change": -0.11,
-      "volume": 35922,
-      "trading_value": 64921532,
-      "mcap": 0.0366,
-      "shares": 19856196,
-      "induty_code": "620",
-      "categories": [
-        "IT·소프트웨어"
       ],
       "rank": 2035
     },
@@ -36714,24 +36714,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2036
     },
     {
-      "ticker": "357250",
-      "name": "미래에셋맵스리츠",
-      "name_en": "Miraeasset Maps REIT 1 Co., Ltd.",
-      "market": "코스피",
-      "sector": "부동산·리츠",
-      "price": 1459,
-      "change": 0.76,
-      "volume": 22082,
-      "trading_value": 32072046,
-      "mcap": 0.0365,
-      "shares": 24995105,
-      "induty_code": "681",
-      "categories": [
-        "부동산·리츠"
-      ],
-      "rank": 2037
-    },
-    {
       "ticker": "263770",
       "name": "유에스티",
       "name_en": "UST CO., LTD.",
@@ -36746,6 +36728,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "241",
       "categories": [
         "철강·금속"
+      ],
+      "rank": 2037
+    },
+    {
+      "ticker": "357250",
+      "name": "미래에셋맵스리츠",
+      "name_en": "Miraeasset Maps REIT 1 Co., Ltd.",
+      "market": "코스피",
+      "sector": "부동산·리츠",
+      "price": 1459,
+      "change": 0.76,
+      "volume": 22082,
+      "trading_value": 32072046,
+      "mcap": 0.0365,
+      "shares": 24995105,
+      "induty_code": "681",
+      "categories": [
+        "부동산·리츠"
       ],
       "rank": 2038
     },
@@ -36822,24 +36822,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2042
     },
     {
-      "ticker": "038070",
-      "name": "서린바이오",
-      "name_en": "SeouLinBioscience CO., LTD.",
-      "market": "코스닥",
-      "sector": "바이오·제약",
-      "price": 3880,
-      "change": -1.4,
-      "volume": 6907,
-      "trading_value": 26685245,
-      "mcap": 0.0361,
-      "shares": 9300676,
-      "induty_code": "467",
-      "categories": [
-        "바이오·제약"
-      ],
-      "rank": 2043
-    },
-    {
       "ticker": "191600",
       "name": "블루탑",
       "name_en": "BLUETOP CO.,LTD.",
@@ -36854,6 +36836,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "2622",
       "categories": [
         "반도체"
+      ],
+      "rank": 2043
+    },
+    {
+      "ticker": "038070",
+      "name": "서린바이오",
+      "name_en": "SeouLinBioscience CO., LTD.",
+      "market": "코스닥",
+      "sector": "바이오·제약",
+      "price": 3880,
+      "change": -1.4,
+      "volume": 6907,
+      "trading_value": 26685245,
+      "mcap": 0.0361,
+      "shares": 9300676,
+      "induty_code": "467",
+      "categories": [
+        "바이오·제약"
       ],
       "rank": 2044
     },
@@ -36876,6 +36876,23 @@ window.KOS_LIVE_DATA = {
       "rank": 2045
     },
     {
+      "ticker": "0077H0",
+      "name": "모비콘텐츠테크",
+      "name_en": "MOBICONTENTS TECH INC.",
+      "market": "코넥스",
+      "sector": "미디어·엔터",
+      "price": 60000,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.036,
+      "shares": 600000,
+      "categories": [
+        "미디어·엔터"
+      ],
+      "rank": 2046
+    },
+    {
       "ticker": "284620",
       "name": "카이노스메드",
       "name_en": "KAINOS MEDICINE, INC.",
@@ -36890,23 +36907,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "701",
       "categories": [
         "바이오·제약"
-      ],
-      "rank": 2046
-    },
-    {
-      "ticker": "0077H0",
-      "name": "모비콘텐츠테크",
-      "name_en": "MOBICONTENTS TECH INC.",
-      "market": "코넥스",
-      "sector": "미디어·엔터",
-      "price": 60000,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.036,
-      "shares": 600000,
-      "categories": [
-        "미디어·엔터"
       ],
       "rank": 2047
     },
@@ -36947,24 +36947,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2049
     },
     {
-      "ticker": "026940",
-      "name": "부국철강",
-      "name_en": "Bookook Steel",
-      "market": "코스피",
-      "sector": "철강·금속",
-      "price": 1790,
-      "change": -0.17,
-      "volume": 55027,
-      "trading_value": 97443895,
-      "mcap": 0.0358,
-      "shares": 20000000,
-      "induty_code": "2413",
-      "categories": [
-        "철강·금속"
-      ],
-      "rank": 2050
-    },
-    {
       "ticker": "198080",
       "name": "캐프",
       "name_en": "CAP Co.,Ltd.",
@@ -36980,25 +36962,25 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "반도체"
       ],
-      "rank": 2051
+      "rank": 2050
     },
     {
-      "ticker": "002070",
-      "name": "비비안",
-      "name_en": "VIVIEN CORPORATION",
+      "ticker": "026940",
+      "name": "부국철강",
+      "name_en": "Bookook Steel",
       "market": "코스피",
-      "sector": "섬유·패션·생활",
-      "price": 2835,
-      "change": -0.87,
-      "volume": 10424,
-      "trading_value": 29174450,
-      "mcap": 0.0357,
-      "shares": 12579136,
-      "induty_code": "14120",
+      "sector": "철강·금속",
+      "price": 1790,
+      "change": -0.17,
+      "volume": 55027,
+      "trading_value": 97443895,
+      "mcap": 0.0358,
+      "shares": 20000000,
+      "induty_code": "2413",
       "categories": [
-        "섬유·패션·생활"
+        "철강·금속"
       ],
-      "rank": 2052
+      "rank": 2051
     },
     {
       "ticker": "068940",
@@ -37016,7 +36998,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "전자·부품"
       ],
-      "rank": 2053
+      "rank": 2052
     },
     {
       "ticker": "042940",
@@ -37034,23 +37016,41 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "건설·건자재"
       ],
+      "rank": 2053
+    },
+    {
+      "ticker": "002070",
+      "name": "비비안",
+      "name_en": "VIVIEN CORPORATION",
+      "market": "코스피",
+      "sector": "섬유·패션·생활",
+      "price": 2835,
+      "change": -0.87,
+      "volume": 10424,
+      "trading_value": 29174450,
+      "mcap": 0.0357,
+      "shares": 12579136,
+      "induty_code": "14120",
+      "categories": [
+        "섬유·패션·생활"
+      ],
       "rank": 2054
     },
     {
-      "ticker": "011230",
-      "name": "삼화전자",
-      "name_en": "SAMWHA ELECTRONICS CO.,LTD",
-      "market": "코스피",
-      "sector": "전자·부품",
-      "price": 1855,
-      "change": -0.11,
-      "volume": 25122,
-      "trading_value": 46743231,
+      "ticker": "112190",
+      "name": "KC산업",
+      "name_en": "KC INDUSTRY CO.,LTD.",
+      "market": "코넥스",
+      "sector": "건설·건자재",
+      "price": 999,
+      "change": 0.0,
+      "volume": 2,
+      "trading_value": 1899,
       "mcap": 0.0356,
-      "shares": 19165785,
-      "induty_code": "265",
+      "shares": 35679467,
+      "induty_code": "412",
       "categories": [
-        "전자·부품"
+        "건설·건자재"
       ],
       "rank": 2055
     },
@@ -37110,40 +37110,22 @@ window.KOS_LIVE_DATA = {
       "rank": 2058
     },
     {
-      "ticker": "112190",
-      "name": "KC산업",
-      "name_en": "KC INDUSTRY CO.,LTD.",
-      "market": "코넥스",
-      "sector": "건설·건자재",
-      "price": 999,
-      "change": 0.0,
-      "volume": 2,
-      "trading_value": 1899,
+      "ticker": "011230",
+      "name": "삼화전자",
+      "name_en": "SAMWHA ELECTRONICS CO.,LTD",
+      "market": "코스피",
+      "sector": "전자·부품",
+      "price": 1855,
+      "change": -0.11,
+      "volume": 25122,
+      "trading_value": 46743231,
       "mcap": 0.0356,
-      "shares": 35679467,
-      "induty_code": "412",
+      "shares": 19165785,
+      "induty_code": "265",
       "categories": [
-        "건설·건자재"
+        "전자·부품"
       ],
       "rank": 2059
-    },
-    {
-      "ticker": "009810",
-      "name": "MDS스피어",
-      "name_en": "Playgram Co., Ltd.",
-      "market": "코스피",
-      "sector": "유통·소비재",
-      "price": 1745,
-      "change": 0.4,
-      "volume": 6524,
-      "trading_value": 11227957,
-      "mcap": 0.0355,
-      "shares": 20351656,
-      "induty_code": "467",
-      "categories": [
-        "유통·소비재"
-      ],
-      "rank": 2060
     },
     {
       "ticker": "460470",
@@ -37160,6 +37142,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "27309",
       "categories": [
         "전기장비"
+      ],
+      "rank": 2060
+    },
+    {
+      "ticker": "009810",
+      "name": "MDS스피어",
+      "name_en": "Playgram Co., Ltd.",
+      "market": "코스피",
+      "sector": "유통·소비재",
+      "price": 1745,
+      "change": 0.4,
+      "volume": 6524,
+      "trading_value": 11227957,
+      "mcap": 0.0355,
+      "shares": 20351656,
+      "induty_code": "467",
+      "categories": [
+        "유통·소비재"
       ],
       "rank": 2061
     },
@@ -37182,24 +37182,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2062
     },
     {
-      "ticker": "049800",
-      "name": "우진플라임",
-      "name_en": "WOOJIN PLAIMM CO.,LTD",
-      "market": "코스피",
-      "sector": "기계·장비",
-      "price": 1768,
-      "change": -0.73,
-      "volume": 27368,
-      "trading_value": 48531502,
-      "mcap": 0.0354,
-      "shares": 20000000,
-      "induty_code": "292",
-      "categories": [
-        "기계·장비"
-      ],
-      "rank": 2063
-    },
-    {
       "ticker": "424980",
       "name": "마이크로투나노",
       "name_en": "MICRO2NANO, INC.",
@@ -37214,6 +37196,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "26129",
       "categories": [
         "반도체"
+      ],
+      "rank": 2063
+    },
+    {
+      "ticker": "049800",
+      "name": "우진플라임",
+      "name_en": "WOOJIN PLAIMM CO.,LTD",
+      "market": "코스피",
+      "sector": "기계·장비",
+      "price": 1768,
+      "change": -0.73,
+      "volume": 27368,
+      "trading_value": 48531502,
+      "mcap": 0.0354,
+      "shares": 20000000,
+      "induty_code": "292",
+      "categories": [
+        "기계·장비"
       ],
       "rank": 2064
     },
@@ -37236,24 +37236,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2065
     },
     {
-      "ticker": "000890",
-      "name": "보해양조",
-      "name_en": "BOHAE BREWERY CO.,LTD",
-      "market": "코스피",
-      "sector": "식음료",
-      "price": 1273,
-      "change": 0.32,
-      "volume": 31384,
-      "trading_value": 39585684,
-      "mcap": 0.0352,
-      "shares": 27624025,
-      "induty_code": "11122",
-      "categories": [
-        "식음료"
-      ],
-      "rank": 2066
-    },
-    {
       "ticker": "220180",
       "name": "폴라리스AI핸디",
       "name_en": "HANDYSOFT, Inc.",
@@ -37268,6 +37250,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "58222",
       "categories": [
         "IT·소프트웨어"
+      ],
+      "rank": 2066
+    },
+    {
+      "ticker": "000890",
+      "name": "보해양조",
+      "name_en": "BOHAE BREWERY CO.,LTD",
+      "market": "코스피",
+      "sector": "식음료",
+      "price": 1273,
+      "change": 0.32,
+      "volume": 31384,
+      "trading_value": 39585684,
+      "mcap": 0.0352,
+      "shares": 27624025,
+      "induty_code": "11122",
+      "categories": [
+        "식음료"
       ],
       "rank": 2067
     },
@@ -37290,24 +37290,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2068
     },
     {
-      "ticker": "027740",
-      "name": "마니커",
-      "name_en": "MANIKER CO.,LTD.",
-      "market": "코스피",
-      "sector": "식음료",
-      "price": 1105,
-      "change": -0.54,
-      "volume": 17357,
-      "trading_value": 19215643,
-      "mcap": 0.0351,
-      "shares": 31743799,
-      "induty_code": "1012",
-      "categories": [
-        "식음료"
-      ],
-      "rank": 2069
-    },
-    {
       "ticker": "359090",
       "name": "씨엔알리서치",
       "name_en": "C&R Research Inc.",
@@ -37322,6 +37304,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "739",
       "categories": [
         "바이오·제약"
+      ],
+      "rank": 2069
+    },
+    {
+      "ticker": "027740",
+      "name": "마니커",
+      "name_en": "MANIKER CO.,LTD.",
+      "market": "코스피",
+      "sector": "식음료",
+      "price": 1105,
+      "change": -0.54,
+      "volume": 17357,
+      "trading_value": 19215643,
+      "mcap": 0.0351,
+      "shares": 31743799,
+      "induty_code": "1012",
+      "categories": [
+        "식음료"
       ],
       "rank": 2070
     },
@@ -37470,24 +37470,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2078
     },
     {
-      "ticker": "088790",
-      "name": "진도",
-      "name_en": "JINDO.CO.,LTD",
-      "market": "코스피",
-      "sector": "섬유·패션·생활",
-      "price": 2780,
-      "change": 0.0,
-      "volume": 18912,
-      "trading_value": 52061745,
-      "mcap": 0.0346,
-      "shares": 12447744,
-      "induty_code": "467",
-      "categories": [
-        "섬유·패션·생활"
-      ],
-      "rank": 2079
-    },
-    {
       "ticker": "148930",
       "name": "에이치와이티씨",
       "name_en": "HYTC CO., LTD",
@@ -37502,6 +37484,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "25924",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 2079
+    },
+    {
+      "ticker": "088790",
+      "name": "진도",
+      "name_en": "JINDO.CO.,LTD",
+      "market": "코스피",
+      "sector": "섬유·패션·생활",
+      "price": 2780,
+      "change": 0.0,
+      "volume": 18912,
+      "trading_value": 52061745,
+      "mcap": 0.0346,
+      "shares": 12447744,
+      "induty_code": "467",
+      "categories": [
+        "섬유·패션·생활"
       ],
       "rank": 2080
     },
@@ -37578,20 +37578,20 @@ window.KOS_LIVE_DATA = {
       "rank": 2084
     },
     {
-      "ticker": "013000",
-      "name": "세우글로벌",
-      "name_en": "SEWOO GLOBAL CO,. LTD",
-      "market": "코스피",
-      "sector": "유통·소비재",
-      "price": 1190,
-      "change": -0.25,
-      "volume": 2005,
-      "trading_value": 2386966,
+      "ticker": "311060",
+      "name": "엘에이티",
+      "name_en": "LAT CO., LTD.",
+      "market": "코넥스",
+      "sector": "자동차",
+      "price": 4245,
+      "change": -0.59,
+      "volume": 7706,
+      "trading_value": 31720245,
       "mcap": 0.0342,
-      "shares": 28705031,
-      "induty_code": "467",
+      "shares": 8064043,
+      "induty_code": "29271",
       "categories": [
-        "유통·소비재"
+        "자동차"
       ],
       "rank": 2085
     },
@@ -37650,40 +37650,22 @@ window.KOS_LIVE_DATA = {
       "rank": 2088
     },
     {
-      "ticker": "311060",
-      "name": "엘에이티",
-      "name_en": "LAT CO., LTD.",
-      "market": "코넥스",
-      "sector": "자동차",
-      "price": 4245,
-      "change": -0.59,
-      "volume": 7706,
-      "trading_value": 31720245,
+      "ticker": "013000",
+      "name": "세우글로벌",
+      "name_en": "SEWOO GLOBAL CO,. LTD",
+      "market": "코스피",
+      "sector": "유통·소비재",
+      "price": 1190,
+      "change": -0.25,
+      "volume": 2005,
+      "trading_value": 2386966,
       "mcap": 0.0342,
-      "shares": 8064043,
-      "induty_code": "29271",
+      "shares": 28705031,
+      "induty_code": "467",
       "categories": [
-        "자동차"
+        "유통·소비재"
       ],
       "rank": 2089
-    },
-    {
-      "ticker": "007460",
-      "name": "에이프로젠",
-      "name_en": "Aprogen, Inc",
-      "market": "코스피",
-      "sector": "바이오·제약",
-      "price": 1328,
-      "change": -1.41,
-      "volume": 46698,
-      "trading_value": 61773294,
-      "mcap": 0.0341,
-      "shares": 25650015,
-      "induty_code": "212",
-      "categories": [
-        "바이오·제약"
-      ],
-      "rank": 2090
     },
     {
       "ticker": "066130",
@@ -37700,6 +37682,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "28519",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 2090
+    },
+    {
+      "ticker": "007460",
+      "name": "에이프로젠",
+      "name_en": "Aprogen, Inc",
+      "market": "코스피",
+      "sector": "바이오·제약",
+      "price": 1328,
+      "change": -1.41,
+      "volume": 46698,
+      "trading_value": 61773294,
+      "mcap": 0.0341,
+      "shares": 25650015,
+      "induty_code": "212",
+      "categories": [
+        "바이오·제약"
       ],
       "rank": 2091
     },
@@ -37884,42 +37884,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2101
     },
     {
-      "ticker": "011420",
-      "name": "갤럭시아에스엠",
-      "name_en": "Galaxia SM, INC.",
-      "market": "코스피",
-      "sector": "미디어·엔터",
-      "price": 1220,
-      "change": 3.65,
-      "volume": 463367,
-      "trading_value": 570348965,
-      "mcap": 0.0336,
-      "shares": 27549644,
-      "induty_code": "911",
-      "categories": [
-        "미디어·엔터"
-      ],
-      "rank": 2102
-    },
-    {
-      "ticker": "143210",
-      "name": "핸즈코퍼레이션",
-      "name_en": "HANDS CORPORATION LTD.",
-      "market": "코스피",
-      "sector": "자동차",
-      "price": 1199,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0336,
-      "shares": 27999783,
-      "induty_code": "303",
-      "categories": [
-        "자동차"
-      ],
-      "rank": 2103
-    },
-    {
       "ticker": "012620",
       "name": "원일특강",
       "name_en": "WonilSpecialSteel",
@@ -37935,7 +37899,25 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "철강·금속"
       ],
-      "rank": 2104
+      "rank": 2102
+    },
+    {
+      "ticker": "011420",
+      "name": "갤럭시아에스엠",
+      "name_en": "Galaxia SM, INC.",
+      "market": "코스피",
+      "sector": "미디어·엔터",
+      "price": 1220,
+      "change": 3.65,
+      "volume": 463367,
+      "trading_value": 570348965,
+      "mcap": 0.0336,
+      "shares": 27549644,
+      "induty_code": "911",
+      "categories": [
+        "미디어·엔터"
+      ],
+      "rank": 2103
     },
     {
       "ticker": "237820",
@@ -37952,6 +37934,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "71310",
       "categories": [
         "미디어·엔터"
+      ],
+      "rank": 2104
+    },
+    {
+      "ticker": "143210",
+      "name": "핸즈코퍼레이션",
+      "name_en": "HANDS CORPORATION LTD.",
+      "market": "코스피",
+      "sector": "자동차",
+      "price": 1199,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.0336,
+      "shares": 27999783,
+      "induty_code": "303",
+      "categories": [
+        "자동차"
       ],
       "rank": 2105
     },
@@ -38244,6 +38244,24 @@ window.KOS_LIVE_DATA = {
       "rank": 2121
     },
     {
+      "ticker": "495810",
+      "name": "유비씨",
+      "name_en": "UVC Co., Ltd.",
+      "market": "코넥스",
+      "sector": "IT·소프트웨어",
+      "price": 13130,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.0328,
+      "shares": 2500000,
+      "induty_code": "58221",
+      "categories": [
+        "IT·소프트웨어"
+      ],
+      "rank": 2122
+    },
+    {
       "ticker": "236810",
       "name": "엔비티",
       "name_en": "NBT INC.",
@@ -38259,7 +38277,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "IT·소프트웨어"
       ],
-      "rank": 2122
+      "rank": 2123
     },
     {
       "ticker": "057540",
@@ -38276,24 +38294,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "272",
       "categories": [
         "전기장비"
-      ],
-      "rank": 2123
-    },
-    {
-      "ticker": "495810",
-      "name": "유비씨",
-      "name_en": "UVC Co., Ltd.",
-      "market": "코넥스",
-      "sector": "IT·소프트웨어",
-      "price": 13130,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0328,
-      "shares": 2500000,
-      "induty_code": "58221",
-      "categories": [
-        "IT·소프트웨어"
       ],
       "rank": 2124
     },
@@ -38316,24 +38316,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2125
     },
     {
-      "ticker": "481850",
-      "name": "신한글로벌액티브리츠",
-      "name_en": "Shinhan Global Active REIT Co., Ltd.",
-      "market": "코스피",
-      "sector": "부동산·리츠",
-      "price": 752,
-      "change": -0.4,
-      "volume": 18448,
-      "trading_value": 13863821,
-      "mcap": 0.0327,
-      "shares": 43477664,
-      "induty_code": "64201",
-      "categories": [
-        "부동산·리츠"
-      ],
-      "rank": 2126
-    },
-    {
       "ticker": "073570",
       "name": "리튬포어스",
       "name_en": "Lithium-for-earth Inc",
@@ -38348,6 +38330,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "339",
       "categories": [
         "2차전지"
+      ],
+      "rank": 2126
+    },
+    {
+      "ticker": "481850",
+      "name": "신한글로벌액티브리츠",
+      "name_en": "Shinhan Global Active REIT Co., Ltd.",
+      "market": "코스피",
+      "sector": "부동산·리츠",
+      "price": 752,
+      "change": -0.4,
+      "volume": 18448,
+      "trading_value": 13863821,
+      "mcap": 0.0327,
+      "shares": 43477664,
+      "induty_code": "64201",
+      "categories": [
+        "부동산·리츠"
       ],
       "rank": 2127
     },
@@ -38587,24 +38587,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2140
     },
     {
-      "ticker": "012170",
-      "name": "아센디오",
-      "name_en": "Ascendio Co., Ltd.",
-      "market": "코스피",
-      "sector": "미디어·엔터",
-      "price": 3110,
-      "change": 0.32,
-      "volume": 2976,
-      "trading_value": 9129965,
-      "mcap": 0.032,
-      "shares": 10302348,
-      "induty_code": "591",
-      "categories": [
-        "미디어·엔터"
-      ],
-      "rank": 2141
-    },
-    {
       "ticker": "065440",
       "name": "이루온",
       "name_en": "ELUON Corporation",
@@ -38619,6 +38601,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "58221",
       "categories": [
         "IT·소프트웨어"
+      ],
+      "rank": 2141
+    },
+    {
+      "ticker": "012170",
+      "name": "아센디오",
+      "name_en": "Ascendio Co., Ltd.",
+      "market": "코스피",
+      "sector": "미디어·엔터",
+      "price": 3110,
+      "change": 0.32,
+      "volume": 2976,
+      "trading_value": 9129965,
+      "mcap": 0.032,
+      "shares": 10302348,
+      "induty_code": "591",
+      "categories": [
+        "미디어·엔터"
       ],
       "rank": 2142
     },
@@ -38749,24 +38749,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2149
     },
     {
-      "ticker": "033250",
-      "name": "체시스",
-      "name_en": "CHASYS Co.,Ltd",
-      "market": "코스피",
-      "sector": "자동차",
-      "price": 4935,
-      "change": 3.89,
-      "volume": 22224,
-      "trading_value": 106863580,
-      "mcap": 0.0316,
-      "shares": 6400000,
-      "induty_code": "303",
-      "categories": [
-        "자동차"
-      ],
-      "rank": 2150
-    },
-    {
       "ticker": "038950",
       "name": "파인디지털",
       "name_en": "FINEDIGITAL Inc.",
@@ -38781,6 +38763,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "2642",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 2150
+    },
+    {
+      "ticker": "033250",
+      "name": "체시스",
+      "name_en": "CHASYS Co.,Ltd",
+      "market": "코스피",
+      "sector": "자동차",
+      "price": 4935,
+      "change": 3.89,
+      "volume": 22224,
+      "trading_value": 106863580,
+      "mcap": 0.0316,
+      "shares": 6400000,
+      "induty_code": "303",
+      "categories": [
+        "자동차"
       ],
       "rank": 2151
     },
@@ -38821,24 +38821,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2153
     },
     {
-      "ticker": "005820",
-      "name": "원림",
-      "name_en": "WONLIM CORPORATION",
-      "market": "코스피",
-      "sector": "섬유·패션·생활",
-      "price": 13680,
-      "change": 0.07,
-      "volume": 1729,
-      "trading_value": 23456550,
-      "mcap": 0.0314,
-      "shares": 2297970,
-      "induty_code": "13225",
-      "categories": [
-        "섬유·패션·생활"
-      ],
-      "rank": 2154
-    },
-    {
       "ticker": "037370",
       "name": "EG",
       "name_en": "EG Co., Ltd",
@@ -38853,6 +38835,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "201",
       "categories": [
         "화학"
+      ],
+      "rank": 2154
+    },
+    {
+      "ticker": "005820",
+      "name": "원림",
+      "name_en": "WONLIM CORPORATION",
+      "market": "코스피",
+      "sector": "섬유·패션·생활",
+      "price": 13680,
+      "change": 0.07,
+      "volume": 1729,
+      "trading_value": 23456550,
+      "mcap": 0.0314,
+      "shares": 2297970,
+      "induty_code": "13225",
+      "categories": [
+        "섬유·패션·생활"
       ],
       "rank": 2155
     },
@@ -39128,24 +39128,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2170
     },
     {
-      "ticker": "007110",
-      "name": "일신석재",
-      "name_en": "ILSHIN STONE CO.,LTD",
-      "market": "코스피",
-      "sector": "건설·건자재",
-      "price": 1985,
-      "change": -0.2,
-      "volume": 53091,
-      "trading_value": 102855217,
-      "mcap": 0.0308,
-      "shares": 15491322,
-      "induty_code": "466",
-      "categories": [
-        "건설·건자재"
-      ],
-      "rank": 2171
-    },
-    {
       "ticker": "064520",
       "name": "테크엘",
       "name_en": "TechL Co., LTD.",
@@ -39160,6 +39142,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "2612",
       "categories": [
         "반도체"
+      ],
+      "rank": 2171
+    },
+    {
+      "ticker": "007110",
+      "name": "일신석재",
+      "name_en": "ILSHIN STONE CO.,LTD",
+      "market": "코스피",
+      "sector": "건설·건자재",
+      "price": 1985,
+      "change": -0.2,
+      "volume": 53091,
+      "trading_value": 102855217,
+      "mcap": 0.0308,
+      "shares": 15491322,
+      "induty_code": "466",
+      "categories": [
+        "건설·건자재"
       ],
       "rank": 2172
     },
@@ -39254,24 +39254,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2177
     },
     {
-      "ticker": "003060",
-      "name": "에이프로젠바이오로직스",
-      "name_en": "Aprogen Biologics Inc.",
-      "market": "코스피",
-      "sector": "바이오·제약",
-      "price": 1009,
-      "change": -0.79,
-      "volume": 139624,
-      "trading_value": 140222795,
-      "mcap": 0.0304,
-      "shares": 30079501,
-      "induty_code": "212",
-      "categories": [
-        "바이오·제약"
-      ],
-      "rank": 2178
-    },
-    {
       "ticker": "335810",
       "name": "프리시젼바이오",
       "name_en": "Precision Biosensor Inc.",
@@ -39287,7 +39269,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "바이오·제약"
       ],
-      "rank": 2179
+      "rank": 2178
     },
     {
       "ticker": "045300",
@@ -39304,6 +39286,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "2629",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 2179
+    },
+    {
+      "ticker": "003060",
+      "name": "에이프로젠바이오로직스",
+      "name_en": "Aprogen Biologics Inc.",
+      "market": "코스피",
+      "sector": "바이오·제약",
+      "price": 1009,
+      "change": -0.79,
+      "volume": 139624,
+      "trading_value": 140222795,
+      "mcap": 0.0304,
+      "shares": 30079501,
+      "induty_code": "212",
+      "categories": [
+        "바이오·제약"
       ],
       "rank": 2180
     },
@@ -39650,24 +39650,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2199
     },
     {
-      "ticker": "014130",
-      "name": "한익스프레스",
-      "name_en": "HAN EXPRESS CO.,LTD",
-      "market": "코스피",
-      "sector": "운송·물류",
-      "price": 2495,
-      "change": -1.96,
-      "volume": 24707,
-      "trading_value": 61173850,
-      "mcap": 0.0295,
-      "shares": 11817883,
-      "induty_code": "49301",
-      "categories": [
-        "운송·물류"
-      ],
-      "rank": 2200
-    },
-    {
       "ticker": "006920",
       "name": "모헨즈",
       "name_en": "Mohenz. Co., Ltd",
@@ -39683,7 +39665,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "건설·건자재"
       ],
-      "rank": 2201
+      "rank": 2200
     },
     {
       "ticker": "075130",
@@ -39700,6 +39682,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "620",
       "categories": [
         "IT·소프트웨어"
+      ],
+      "rank": 2201
+    },
+    {
+      "ticker": "014130",
+      "name": "한익스프레스",
+      "name_en": "HAN EXPRESS CO.,LTD",
+      "market": "코스피",
+      "sector": "운송·물류",
+      "price": 2495,
+      "change": -1.96,
+      "volume": 24707,
+      "trading_value": 61173850,
+      "mcap": 0.0295,
+      "shares": 11817883,
+      "induty_code": "49301",
+      "categories": [
+        "운송·물류"
       ],
       "rank": 2202
     },
@@ -40550,24 +40550,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2249
     },
     {
-      "ticker": "009460",
-      "name": "한창제지",
-      "name_en": "HANCHANG PAPER CO.,LTD",
-      "market": "코스피",
-      "sector": "기타",
-      "price": 2250,
-      "change": 1.81,
-      "volume": 3311,
-      "trading_value": 7452640,
-      "mcap": 0.0278,
-      "shares": 12339686,
-      "induty_code": "171",
-      "categories": [
-        "기타"
-      ],
-      "rank": 2250
-    },
-    {
       "ticker": "057030",
       "name": "YBM넷",
       "name_en": "YBM NET, Inc.",
@@ -40583,7 +40565,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "IT·소프트웨어"
       ],
-      "rank": 2251
+      "rank": 2250
     },
     {
       "ticker": "367000",
@@ -40600,6 +40582,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "58222",
       "categories": [
         "IT·소프트웨어"
+      ],
+      "rank": 2251
+    },
+    {
+      "ticker": "009460",
+      "name": "한창제지",
+      "name_en": "HANCHANG PAPER CO.,LTD",
+      "market": "코스피",
+      "sector": "기타",
+      "price": 2250,
+      "change": 1.81,
+      "volume": 3311,
+      "trading_value": 7452640,
+      "mcap": 0.0278,
+      "shares": 12339686,
+      "induty_code": "171",
+      "categories": [
+        "기타"
       ],
       "rank": 2252
     },
@@ -40820,42 +40820,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2264
     },
     {
-      "ticker": "308170",
-      "name": "씨티알모빌리티",
-      "name_en": "CTR Mobility Co.,Ltd.",
-      "market": "코스피",
-      "sector": "자동차",
-      "price": 3160,
-      "change": -2.02,
-      "volume": 16236,
-      "trading_value": 51072780,
-      "mcap": 0.0272,
-      "shares": 8610000,
-      "induty_code": "303",
-      "categories": [
-        "자동차"
-      ],
-      "rank": 2265
-    },
-    {
-      "ticker": "090370",
-      "name": "메타랩스",
-      "name_en": "METALABS CO., LTD.",
-      "market": "코스피",
-      "sector": "섬유·패션·생활",
-      "price": 995,
-      "change": -0.3,
-      "volume": 26985,
-      "trading_value": 26774109,
-      "mcap": 0.0272,
-      "shares": 27304689,
-      "induty_code": "141",
-      "categories": [
-        "섬유·패션·생활"
-      ],
-      "rank": 2266
-    },
-    {
       "ticker": "122690",
       "name": "서진오토모티브",
       "name_en": "Seojin Automotive Co.,Ltd.",
@@ -40871,7 +40835,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "자동차"
       ],
-      "rank": 2267
+      "rank": 2265
     },
     {
       "ticker": "016670",
@@ -40888,6 +40852,42 @@ window.KOS_LIVE_DATA = {
       "induty_code": "467",
       "categories": [
         "유통·소비재"
+      ],
+      "rank": 2266
+    },
+    {
+      "ticker": "308170",
+      "name": "씨티알모빌리티",
+      "name_en": "CTR Mobility Co.,Ltd.",
+      "market": "코스피",
+      "sector": "자동차",
+      "price": 3160,
+      "change": -2.02,
+      "volume": 16236,
+      "trading_value": 51072780,
+      "mcap": 0.0272,
+      "shares": 8610000,
+      "induty_code": "303",
+      "categories": [
+        "자동차"
+      ],
+      "rank": 2267
+    },
+    {
+      "ticker": "090370",
+      "name": "메타랩스",
+      "name_en": "METALABS CO., LTD.",
+      "market": "코스피",
+      "sector": "섬유·패션·생활",
+      "price": 995,
+      "change": -0.3,
+      "volume": 26985,
+      "trading_value": 26774109,
+      "mcap": 0.0272,
+      "shares": 27304689,
+      "induty_code": "141",
+      "categories": [
+        "섬유·패션·생활"
       ],
       "rank": 2268
     },
@@ -41668,6 +41668,24 @@ window.KOS_LIVE_DATA = {
       "rank": 2311
     },
     {
+      "ticker": "243870",
+      "name": "아이티센코어",
+      "name_en": "ITCENCORE CO.,LTD.",
+      "market": "코넥스",
+      "sector": "IT·소프트웨어",
+      "price": 8580,
+      "change": 1.18,
+      "volume": 1744,
+      "trading_value": 14533890,
+      "mcap": 0.0248,
+      "shares": 2892631,
+      "induty_code": "62021",
+      "categories": [
+        "IT·소프트웨어"
+      ],
+      "rank": 2312
+    },
+    {
       "ticker": "044780",
       "name": "에이치케이",
       "name_en": "HK CO., LTD.",
@@ -41683,7 +41701,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "기계·장비"
       ],
-      "rank": 2312
+      "rank": 2313
     },
     {
       "ticker": "025440",
@@ -41701,7 +41719,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "전자·부품"
       ],
-      "rank": 2313
+      "rank": 2314
     },
     {
       "ticker": "271830",
@@ -41718,24 +41736,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "29271",
       "categories": [
         "기계·장비"
-      ],
-      "rank": 2314
-    },
-    {
-      "ticker": "243870",
-      "name": "아이티센코어",
-      "name_en": "ITCENCORE CO.,LTD.",
-      "market": "코넥스",
-      "sector": "IT·소프트웨어",
-      "price": 8580,
-      "change": 1.18,
-      "volume": 1744,
-      "trading_value": 14533890,
-      "mcap": 0.0248,
-      "shares": 2892631,
-      "induty_code": "62021",
-      "categories": [
-        "IT·소프트웨어"
       ],
       "rank": 2315
     },
@@ -41902,24 +41902,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2324
     },
     {
-      "ticker": "003680",
-      "name": "한성기업",
-      "name_en": "HANSUNG ENTERPRISE CO.,LTD",
-      "market": "코스피",
-      "sector": "식음료",
-      "price": 3930,
-      "change": 2.48,
-      "volume": 33418,
-      "trading_value": 131546900,
-      "mcap": 0.0244,
-      "shares": 6209515,
-      "induty_code": "10211",
-      "categories": [
-        "식음료"
-      ],
-      "rank": 2325
-    },
-    {
       "ticker": "290090",
       "name": "트윔",
       "name_en": "TWIM Corp",
@@ -41936,7 +41918,7 @@ window.KOS_LIVE_DATA = {
         "IT·소프트웨어",
         "로봇"
       ],
-      "rank": 2326
+      "rank": 2325
     },
     {
       "ticker": "058110",
@@ -41954,7 +41936,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "전기장비"
       ],
-      "rank": 2327
+      "rank": 2326
     },
     {
       "ticker": "177830",
@@ -41971,6 +41953,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "2629",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 2327
+    },
+    {
+      "ticker": "003680",
+      "name": "한성기업",
+      "name_en": "HANSUNG ENTERPRISE CO.,LTD",
+      "market": "코스피",
+      "sector": "식음료",
+      "price": 3930,
+      "change": 2.48,
+      "volume": 33418,
+      "trading_value": 131546900,
+      "mcap": 0.0244,
+      "shares": 6209515,
+      "induty_code": "10211",
+      "categories": [
+        "식음료"
       ],
       "rank": 2328
     },
@@ -42173,24 +42173,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2339
     },
     {
-      "ticker": "004870",
-      "name": "티웨이홀딩스",
-      "name_en": "Tway Holdings Incorporation",
-      "market": "코스피",
-      "sector": "지주",
-      "price": 1055,
-      "change": 0.0,
-      "volume": 27165,
-      "trading_value": 27763959,
-      "mcap": 0.0239,
-      "shares": 22632698,
-      "induty_code": "23325",
-      "categories": [
-        "지주"
-      ],
-      "rank": 2340
-    },
-    {
       "ticker": "066910",
       "name": "손오공",
       "name_en": "SONOKONG CO., LTD.",
@@ -42206,7 +42188,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "유통·소비재"
       ],
-      "rank": 2341
+      "rank": 2340
     },
     {
       "ticker": "200350",
@@ -42223,6 +42205,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "591",
       "categories": [
         "미디어·엔터"
+      ],
+      "rank": 2341
+    },
+    {
+      "ticker": "004870",
+      "name": "티웨이홀딩스",
+      "name_en": "Tway Holdings Incorporation",
+      "market": "코스피",
+      "sector": "지주",
+      "price": 1055,
+      "change": 0.0,
+      "volume": 27165,
+      "trading_value": 27763959,
+      "mcap": 0.0239,
+      "shares": 22632698,
+      "induty_code": "23325",
+      "categories": [
+        "지주"
       ],
       "rank": 2342
     },
@@ -42425,24 +42425,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2353
     },
     {
-      "ticker": "047400",
-      "name": "유니온머티리얼",
-      "name_en": "Union Materials Corp.",
-      "market": "코스피",
-      "sector": "철강·금속",
-      "price": 2780,
-      "change": 4.91,
-      "volume": 55074,
-      "trading_value": 151653176,
-      "mcap": 0.0234,
-      "shares": 8400000,
-      "induty_code": "23222",
-      "categories": [
-        "철강·금속"
-      ],
-      "rank": 2354
-    },
-    {
       "ticker": "362990",
       "name": "드림인사이트",
       "name_en": "DREAMINSIGHT Co., Ltd.",
@@ -42458,7 +42440,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "미디어·엔터"
       ],
-      "rank": 2355
+      "rank": 2354
     },
     {
       "ticker": "317120",
@@ -42476,7 +42458,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "반도체"
       ],
-      "rank": 2356
+      "rank": 2355
     },
     {
       "ticker": "206560",
@@ -42493,6 +42475,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "59120",
       "categories": [
         "미디어·엔터"
+      ],
+      "rank": 2356
+    },
+    {
+      "ticker": "047400",
+      "name": "유니온머티리얼",
+      "name_en": "Union Materials Corp.",
+      "market": "코스피",
+      "sector": "철강·금속",
+      "price": 2780,
+      "change": 4.91,
+      "volume": 55074,
+      "trading_value": 151653176,
+      "mcap": 0.0234,
+      "shares": 8400000,
+      "induty_code": "23222",
+      "categories": [
+        "철강·금속"
       ],
       "rank": 2357
     },
@@ -42678,6 +42678,23 @@ window.KOS_LIVE_DATA = {
       "rank": 2367
     },
     {
+      "ticker": "0230E0",
+      "name": "이스트엔드",
+      "name_en": "EASTEND CO.,LTD.",
+      "market": "코넥스",
+      "sector": "미디어·엔터",
+      "price": 10640,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.0229,
+      "shares": 2150800,
+      "categories": [
+        "미디어·엔터"
+      ],
+      "rank": 2368
+    },
+    {
       "ticker": "114630",
       "name": "폴라리스우노",
       "name_en": "POLARIS UNO, Inc.",
@@ -42692,23 +42709,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "20501",
       "categories": [
         "화학"
-      ],
-      "rank": 2368
-    },
-    {
-      "ticker": "0230E0",
-      "name": "이스트엔드",
-      "name_en": "EASTEND CO.,LTD.",
-      "market": "코넥스",
-      "sector": "미디어·엔터",
-      "price": 10640,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0229,
-      "shares": 2150800,
-      "categories": [
-        "미디어·엔터"
       ],
       "rank": 2369
     },
@@ -43201,6 +43201,24 @@ window.KOS_LIVE_DATA = {
       "rank": 2396
     },
     {
+      "ticker": "278990",
+      "name": "EMB",
+      "name_en": "EMB CO.,LTD.",
+      "market": "코넥스",
+      "sector": "기계·장비",
+      "price": 2695,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.0217,
+      "shares": 8064777,
+      "induty_code": "281",
+      "categories": [
+        "기계·장비"
+      ],
+      "rank": 2397
+    },
+    {
       "ticker": "373170",
       "name": "엠아이큐브솔루션",
       "name_en": "MICUBE SOLUTION, INC.",
@@ -43216,7 +43234,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "IT·소프트웨어"
       ],
-      "rank": 2397
+      "rank": 2398
     },
     {
       "ticker": "318000",
@@ -43234,7 +43252,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "화학"
       ],
-      "rank": 2398
+      "rank": 2399
     },
     {
       "ticker": "290560",
@@ -43252,7 +43270,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "IT·소프트웨어"
       ],
-      "rank": 2399
+      "rank": 2400
     },
     {
       "ticker": "067730",
@@ -43269,24 +43287,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "62090",
       "categories": [
         "IT·소프트웨어"
-      ],
-      "rank": 2400
-    },
-    {
-      "ticker": "278990",
-      "name": "EMB",
-      "name_en": "EMB CO.,LTD.",
-      "market": "코넥스",
-      "sector": "기계·장비",
-      "price": 2695,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0217,
-      "shares": 8064777,
-      "induty_code": "281",
-      "categories": [
-        "기계·장비"
       ],
       "rank": 2401
     },
@@ -43363,6 +43363,24 @@ window.KOS_LIVE_DATA = {
       "rank": 2405
     },
     {
+      "ticker": "076340",
+      "name": "지에이이노더스",
+      "name_en": "GA INNODUS CO., LTD.",
+      "market": "코넥스",
+      "sector": "건설·건자재",
+      "price": 4395,
+      "change": 2.21,
+      "volume": 1,
+      "trading_value": 4395,
+      "mcap": 0.0214,
+      "shares": 4871460,
+      "induty_code": "421",
+      "categories": [
+        "건설·건자재"
+      ],
+      "rank": 2406
+    },
+    {
       "ticker": "098660",
       "name": "에스티오",
       "name_en": "STO Co., Ltd.",
@@ -43378,7 +43396,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "섬유·패션·생활"
       ],
-      "rank": 2406
+      "rank": 2407
     },
     {
       "ticker": "303530",
@@ -43396,24 +43414,6 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "IT·소프트웨어",
         "인공지능(AI)"
-      ],
-      "rank": 2407
-    },
-    {
-      "ticker": "076340",
-      "name": "지에이이노더스",
-      "name_en": "GA INNODUS CO., LTD.",
-      "market": "코넥스",
-      "sector": "건설·건자재",
-      "price": 4395,
-      "change": 2.21,
-      "volume": 1,
-      "trading_value": 4395,
-      "mcap": 0.0214,
-      "shares": 4871460,
-      "induty_code": "421",
-      "categories": [
-        "건설·건자재"
       ],
       "rank": 2408
     },
@@ -43436,24 +43436,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2409
     },
     {
-      "ticker": "093240",
-      "name": "형지엘리트",
-      "name_en": "HYUNGJI ELITE INC.",
-      "market": "코스피",
-      "sector": "섬유·패션·생활",
-      "price": 1730,
-      "change": -2.81,
-      "volume": 183236,
-      "trading_value": 315661714,
-      "mcap": 0.0212,
-      "shares": 12278051,
-      "induty_code": "14112",
-      "categories": [
-        "섬유·패션·생활"
-      ],
-      "rank": 2410
-    },
-    {
       "ticker": "351870",
       "name": "차이커뮤니케이션",
       "name_en": "Chai Communication Co., LTD.",
@@ -43468,6 +43450,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "71310",
       "categories": [
         "미디어·엔터"
+      ],
+      "rank": 2410
+    },
+    {
+      "ticker": "093240",
+      "name": "형지엘리트",
+      "name_en": "HYUNGJI ELITE INC.",
+      "market": "코스피",
+      "sector": "섬유·패션·생활",
+      "price": 1730,
+      "change": -2.81,
+      "volume": 183236,
+      "trading_value": 315661714,
+      "mcap": 0.0212,
+      "shares": 12278051,
+      "induty_code": "14112",
+      "categories": [
+        "섬유·패션·생활"
       ],
       "rank": 2411
     },
@@ -43580,6 +43580,24 @@ window.KOS_LIVE_DATA = {
       "rank": 2417
     },
     {
+      "ticker": "179720",
+      "name": "머니무브",
+      "name_en": "MoneyMove Co., Ltd.",
+      "market": "코넥스",
+      "sector": "금융",
+      "price": 7600,
+      "change": 11.76,
+      "volume": 671,
+      "trading_value": 4561590,
+      "mcap": 0.0209,
+      "shares": 2750018,
+      "induty_code": "649",
+      "categories": [
+        "금융"
+      ],
+      "rank": 2418
+    },
+    {
       "ticker": "376930",
       "name": "노을",
       "name_en": "Noul Co., Ltd.",
@@ -43595,7 +43613,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "바이오·제약"
       ],
-      "rank": 2418
+      "rank": 2419
     },
     {
       "ticker": "033200",
@@ -43614,7 +43632,7 @@ window.KOS_LIVE_DATA = {
         "전자·부품",
         "로봇"
       ],
-      "rank": 2419
+      "rank": 2420
     },
     {
       "ticker": "322780",
@@ -43631,24 +43649,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "591",
       "categories": [
         "미디어·엔터"
-      ],
-      "rank": 2420
-    },
-    {
-      "ticker": "179720",
-      "name": "머니무브",
-      "name_en": "MoneyMove Co., Ltd.",
-      "market": "코넥스",
-      "sector": "금융",
-      "price": 7600,
-      "change": 11.76,
-      "volume": 671,
-      "trading_value": 4561590,
-      "mcap": 0.0209,
-      "shares": 2750018,
-      "induty_code": "649",
-      "categories": [
-        "금융"
       ],
       "rank": 2421
     },
@@ -43671,24 +43671,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2422
     },
     {
-      "ticker": "050090",
-      "name": "비케이홀딩스",
-      "name_en": "BK Holdings CO.,LTD.",
-      "market": "코스닥",
-      "sector": "지주",
-      "price": 2750,
-      "change": -0.72,
-      "volume": 3617,
-      "trading_value": 9673015,
-      "mcap": 0.0208,
-      "shares": 7546147,
-      "induty_code": "713",
-      "categories": [
-        "지주"
-      ],
-      "rank": 2423
-    },
-    {
       "ticker": "446440",
       "name": "에피바이오텍",
       "name_en": "Epi Biotech Co., Ltd.",
@@ -43704,43 +43686,25 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "바이오·제약"
       ],
+      "rank": 2423
+    },
+    {
+      "ticker": "050090",
+      "name": "비케이홀딩스",
+      "name_en": "BK Holdings CO.,LTD.",
+      "market": "코스닥",
+      "sector": "지주",
+      "price": 2750,
+      "change": -0.72,
+      "volume": 3617,
+      "trading_value": 9673015,
+      "mcap": 0.0208,
+      "shares": 7546147,
+      "induty_code": "713",
+      "categories": [
+        "지주"
+      ],
       "rank": 2424
-    },
-    {
-      "ticker": "002690",
-      "name": "동일제강",
-      "name_en": "DONG IL STEEL MFG CO., LTD",
-      "market": "코스피",
-      "sector": "철강·금속",
-      "price": 1020,
-      "change": 0.49,
-      "volume": 6581,
-      "trading_value": 6488934,
-      "mcap": 0.0207,
-      "shares": 20300360,
-      "induty_code": "24122",
-      "categories": [
-        "철강·금속"
-      ],
-      "rank": 2425
-    },
-    {
-      "ticker": "023150",
-      "name": "MH에탄올",
-      "name_en": "MHETHANOL CO.,LTD",
-      "market": "코스피",
-      "sector": "식음료",
-      "price": 1668,
-      "change": -10.9,
-      "volume": 86573,
-      "trading_value": 146238353,
-      "mcap": 0.0207,
-      "shares": 12402866,
-      "induty_code": "11121",
-      "categories": [
-        "식음료"
-      ],
-      "rank": 2426
     },
     {
       "ticker": "016100",
@@ -43758,7 +43722,25 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "화장품"
       ],
-      "rank": 2427
+      "rank": 2425
+    },
+    {
+      "ticker": "002690",
+      "name": "동일제강",
+      "name_en": "DONG IL STEEL MFG CO., LTD",
+      "market": "코스피",
+      "sector": "철강·금속",
+      "price": 1020,
+      "change": 0.49,
+      "volume": 6581,
+      "trading_value": 6488934,
+      "mcap": 0.0207,
+      "shares": 20300360,
+      "induty_code": "24122",
+      "categories": [
+        "철강·금속"
+      ],
+      "rank": 2426
     },
     {
       "ticker": "368970",
@@ -43776,7 +43758,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "식음료"
       ],
-      "rank": 2428
+      "rank": 2427
     },
     {
       "ticker": "039310",
@@ -43793,6 +43775,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "582",
       "categories": [
         "호텔·레저"
+      ],
+      "rank": 2428
+    },
+    {
+      "ticker": "023150",
+      "name": "MH에탄올",
+      "name_en": "MHETHANOL CO.,LTD",
+      "market": "코스피",
+      "sector": "식음료",
+      "price": 1668,
+      "change": -10.9,
+      "volume": 86573,
+      "trading_value": 146238353,
+      "mcap": 0.0207,
+      "shares": 12402866,
+      "induty_code": "11121",
+      "categories": [
+        "식음료"
       ],
       "rank": 2429
     },
@@ -44067,24 +44067,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2444
     },
     {
-      "ticker": "011090",
-      "name": "에넥스",
-      "name_en": "ENEX CO.,LTD",
-      "market": "코스피",
-      "sector": "건설·건자재",
-      "price": 1700,
-      "change": -0.18,
-      "volume": 22952,
-      "trading_value": 39016760,
-      "mcap": 0.0202,
-      "shares": 11857054,
-      "induty_code": "32021",
-      "categories": [
-        "건설·건자재"
-      ],
-      "rank": 2445
-    },
-    {
       "ticker": "018700",
       "name": "졸스",
       "name_en": "JOLSE CO.,LTD.",
@@ -44100,7 +44082,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "유통·소비재"
       ],
-      "rank": 2446
+      "rank": 2445
     },
     {
       "ticker": "101680",
@@ -44118,7 +44100,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "기계·장비"
       ],
-      "rank": 2447
+      "rank": 2446
     },
     {
       "ticker": "017250",
@@ -44135,6 +44117,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "265",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 2447
+    },
+    {
+      "ticker": "011090",
+      "name": "에넥스",
+      "name_en": "ENEX CO.,LTD",
+      "market": "코스피",
+      "sector": "건설·건자재",
+      "price": 1700,
+      "change": -0.18,
+      "volume": 22952,
+      "trading_value": 39016760,
+      "mcap": 0.0202,
+      "shares": 11857054,
+      "induty_code": "32021",
+      "categories": [
+        "건설·건자재"
       ],
       "rank": 2448
     },
@@ -44247,24 +44247,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2454
     },
     {
-      "ticker": "015020",
-      "name": "이스타코",
-      "name_en": "e-STARCO. CO.,LTD",
-      "market": "코스피",
-      "sector": "부동산·리츠",
-      "price": 928,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0199,
-      "shares": 21425800,
-      "induty_code": "68121",
-      "categories": [
-        "부동산·리츠"
-      ],
-      "rank": 2455
-    },
-    {
       "ticker": "043340",
       "name": "에쎈테크",
       "name_en": "ESSEN TECH CO.,LTD.",
@@ -44280,7 +44262,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "기계·장비"
       ],
-      "rank": 2456
+      "rank": 2455
     },
     {
       "ticker": "434190",
@@ -44297,6 +44279,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "28202",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 2456
+    },
+    {
+      "ticker": "015020",
+      "name": "이스타코",
+      "name_en": "e-STARCO. CO.,LTD",
+      "market": "코스피",
+      "sector": "부동산·리츠",
+      "price": 928,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.0199,
+      "shares": 21425800,
+      "induty_code": "68121",
+      "categories": [
+        "부동산·리츠"
       ],
       "rank": 2457
     },
@@ -44464,24 +44464,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2466
     },
     {
-      "ticker": "001380",
-      "name": "SG글로벌",
-      "name_en": "SG GLOBAL CO., LTD",
-      "market": "코스피",
-      "sector": "자동차",
-      "price": 870,
-      "change": 0.0,
-      "volume": 224314,
-      "trading_value": 201717769,
-      "mcap": 0.0196,
-      "shares": 22482071,
-      "induty_code": "303",
-      "categories": [
-        "자동차"
-      ],
-      "rank": 2467
-    },
-    {
       "ticker": "377330",
       "name": "이지트로닉스",
       "name_en": "EGTRONICS Co., Ltd.",
@@ -44496,6 +44478,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "2811",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 2467
+    },
+    {
+      "ticker": "001380",
+      "name": "SG글로벌",
+      "name_en": "SG GLOBAL CO., LTD",
+      "market": "코스피",
+      "sector": "자동차",
+      "price": 870,
+      "change": 0.0,
+      "volume": 224314,
+      "trading_value": 201717769,
+      "mcap": 0.0196,
+      "shares": 22482071,
+      "induty_code": "303",
+      "categories": [
+        "자동차"
       ],
       "rank": 2468
     },
@@ -44698,6 +44698,25 @@ window.KOS_LIVE_DATA = {
       "rank": 2479
     },
     {
+      "ticker": "403810",
+      "name": "아이엘로보틱스",
+      "name_en": "IL ROBOTICS CO., LTD.",
+      "market": "코넥스",
+      "sector": "전자·부품",
+      "price": 1936,
+      "change": 1.1,
+      "volume": 14232,
+      "trading_value": 27483393,
+      "mcap": 0.0192,
+      "shares": 9937346,
+      "induty_code": "262",
+      "categories": [
+        "전자·부품",
+        "로봇"
+      ],
+      "rank": 2480
+    },
+    {
       "ticker": "018680",
       "name": "서울제약",
       "name_en": "SEOUL PHARMA CO.,LTD",
@@ -44713,7 +44732,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "바이오·제약"
       ],
-      "rank": 2480
+      "rank": 2481
     },
     {
       "ticker": "214610",
@@ -44730,25 +44749,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "27199",
       "categories": [
         "전기장비"
-      ],
-      "rank": 2481
-    },
-    {
-      "ticker": "403810",
-      "name": "아이엘로보틱스",
-      "name_en": "IL ROBOTICS CO., LTD.",
-      "market": "코넥스",
-      "sector": "전자·부품",
-      "price": 1936,
-      "change": 1.1,
-      "volume": 14232,
-      "trading_value": 27483393,
-      "mcap": 0.0192,
-      "shares": 9937346,
-      "induty_code": "262",
-      "categories": [
-        "전자·부품",
-        "로봇"
       ],
       "rank": 2482
     },
@@ -44844,20 +44844,20 @@ window.KOS_LIVE_DATA = {
       "rank": 2487
     },
     {
-      "ticker": "005360",
-      "name": "모나미",
-      "name_en": "MONAMI CO.,LTD",
-      "market": "코스피",
-      "sector": "유통·소비재",
-      "price": 1004,
-      "change": 0.1,
-      "volume": 55572,
-      "trading_value": 55706815,
+      "ticker": "206950",
+      "name": "볼빅",
+      "name_en": "VOLVIK INC.",
+      "market": "코넥스",
+      "sector": "호텔·레저",
+      "price": 1352,
+      "change": -14.97,
+      "volume": 388,
+      "trading_value": 531720,
       "mcap": 0.019,
-      "shares": 18897307,
-      "induty_code": "46452",
+      "shares": 14077265,
+      "induty_code": "33309",
       "categories": [
-        "유통·소비재"
+        "호텔·레저"
       ],
       "rank": 2488
     },
@@ -44880,20 +44880,20 @@ window.KOS_LIVE_DATA = {
       "rank": 2489
     },
     {
-      "ticker": "206950",
-      "name": "볼빅",
-      "name_en": "VOLVIK INC.",
-      "market": "코넥스",
-      "sector": "호텔·레저",
-      "price": 1352,
-      "change": -14.97,
-      "volume": 388,
-      "trading_value": 531720,
+      "ticker": "005360",
+      "name": "모나미",
+      "name_en": "MONAMI CO.,LTD",
+      "market": "코스피",
+      "sector": "유통·소비재",
+      "price": 1004,
+      "change": 0.1,
+      "volume": 55572,
+      "trading_value": 55706815,
       "mcap": 0.019,
-      "shares": 14077265,
-      "induty_code": "33309",
+      "shares": 18897307,
+      "induty_code": "46452",
       "categories": [
-        "호텔·레저"
+        "유통·소비재"
       ],
       "rank": 2490
     },
@@ -45006,24 +45006,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2496
     },
     {
-      "ticker": "306040",
-      "name": "에스제이그룹",
-      "name_en": "SJ Group Co., Ltd.",
-      "market": "코스닥",
-      "sector": "식음료",
-      "price": 2010,
-      "change": -0.5,
-      "volume": 15730,
-      "trading_value": 31669821,
-      "mcap": 0.0187,
-      "shares": 9287044,
-      "induty_code": "15129",
-      "categories": [
-        "식음료"
-      ],
-      "rank": 2497
-    },
-    {
       "ticker": "222670",
       "name": "플럼라인생명과학",
       "name_en": "Plumbline Life Sciences, Inc.",
@@ -45038,6 +45020,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "701",
       "categories": [
         "바이오·제약"
+      ],
+      "rank": 2497
+    },
+    {
+      "ticker": "306040",
+      "name": "에스제이그룹",
+      "name_en": "SJ Group Co., Ltd.",
+      "market": "코스닥",
+      "sector": "식음료",
+      "price": 2010,
+      "change": -0.5,
+      "volume": 15730,
+      "trading_value": 31669821,
+      "mcap": 0.0187,
+      "shares": 9287044,
+      "induty_code": "15129",
+      "categories": [
+        "식음료"
       ],
       "rank": 2498
     },
@@ -45384,6 +45384,24 @@ window.KOS_LIVE_DATA = {
       "rank": 2517
     },
     {
+      "ticker": "084440",
+      "name": "유비온",
+      "name_en": "UBION CO.LTD.",
+      "market": "코스닥",
+      "sector": "IT·소프트웨어",
+      "price": 4605,
+      "change": -2.44,
+      "volume": 159,
+      "trading_value": 739660,
+      "mcap": 0.0176,
+      "shares": 3826484,
+      "induty_code": "582",
+      "categories": [
+        "IT·소프트웨어"
+      ],
+      "rank": 2518
+    },
+    {
       "ticker": "008600",
       "name": "윌비스",
       "name_en": "THE WILLBES & CO.,LTD",
@@ -45399,41 +45417,23 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "유통·소비재"
       ],
-      "rank": 2518
-    },
-    {
-      "ticker": "009440",
-      "name": "KC그린홀딩스",
-      "name_en": "KC Green Holdings Co.,Ltd.",
-      "market": "코스피",
-      "sector": "지주",
-      "price": 756,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0176,
-      "shares": 23239141,
-      "induty_code": "64992",
-      "categories": [
-        "지주"
-      ],
       "rank": 2519
     },
     {
-      "ticker": "084440",
-      "name": "유비온",
-      "name_en": "UBION CO.LTD.",
-      "market": "코스닥",
-      "sector": "IT·소프트웨어",
-      "price": 4605,
-      "change": -2.44,
-      "volume": 159,
-      "trading_value": 739660,
+      "ticker": "0070X0",
+      "name": "에스테크엠",
+      "name_en": "Stechm Co., Ltd.",
+      "market": "코넥스",
+      "sector": "전자·부품",
+      "price": 11660,
+      "change": -2.83,
+      "volume": 72,
+      "trading_value": 840210,
       "mcap": 0.0176,
-      "shares": 3826484,
-      "induty_code": "582",
+      "shares": 1510000,
+      "induty_code": "29299",
       "categories": [
-        "IT·소프트웨어"
+        "전자·부품"
       ],
       "rank": 2520
     },
@@ -45456,20 +45456,20 @@ window.KOS_LIVE_DATA = {
       "rank": 2521
     },
     {
-      "ticker": "0070X0",
-      "name": "에스테크엠",
-      "name_en": "Stechm Co., Ltd.",
-      "market": "코넥스",
-      "sector": "전자·부품",
-      "price": 11660,
-      "change": -2.83,
-      "volume": 72,
-      "trading_value": 840210,
+      "ticker": "009440",
+      "name": "KC그린홀딩스",
+      "name_en": "KC Green Holdings Co.,Ltd.",
+      "market": "코스피",
+      "sector": "지주",
+      "price": 756,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
       "mcap": 0.0176,
-      "shares": 1510000,
-      "induty_code": "29299",
+      "shares": 23239141,
+      "induty_code": "64992",
       "categories": [
-        "전자·부품"
+        "지주"
       ],
       "rank": 2522
     },
@@ -45672,24 +45672,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2533
     },
     {
-      "ticker": "004270",
-      "name": "남성",
-      "name_en": "NAMSUNG CORPORATION",
-      "market": "코스피",
-      "sector": "유통·소비재",
-      "price": 3660,
-      "change": 0.0,
-      "volume": 1891,
-      "trading_value": 6730155,
-      "mcap": 0.0167,
-      "shares": 4560128,
-      "induty_code": "46799",
-      "categories": [
-        "유통·소비재"
-      ],
-      "rank": 2534
-    },
-    {
       "ticker": "317860",
       "name": "노드메이슨",
       "name_en": "Nordmason Co.,LTD",
@@ -45705,25 +45687,25 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "화학"
       ],
-      "rank": 2535
+      "rank": 2534
     },
     {
-      "ticker": "006490",
-      "name": "프리티",
-      "name_en": "Inscobee, Inc",
+      "ticker": "004270",
+      "name": "남성",
+      "name_en": "NAMSUNG CORPORATION",
       "market": "코스피",
-      "sector": "통신",
-      "price": 2810,
-      "change": -3.77,
-      "volume": 68564,
-      "trading_value": 194643970,
-      "mcap": 0.0166,
-      "shares": 5914853,
-      "induty_code": "612",
+      "sector": "유통·소비재",
+      "price": 3660,
+      "change": 0.0,
+      "volume": 1891,
+      "trading_value": 6730155,
+      "mcap": 0.0167,
+      "shares": 4560128,
+      "induty_code": "46799",
       "categories": [
-        "통신"
+        "유통·소비재"
       ],
-      "rank": 2536
+      "rank": 2535
     },
     {
       "ticker": "019660",
@@ -45740,6 +45722,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "468",
       "categories": [
         "유통·소비재"
+      ],
+      "rank": 2536
+    },
+    {
+      "ticker": "006490",
+      "name": "프리티",
+      "name_en": "Inscobee, Inc",
+      "market": "코스피",
+      "sector": "통신",
+      "price": 2810,
+      "change": -3.77,
+      "volume": 68564,
+      "trading_value": 194643970,
+      "mcap": 0.0166,
+      "shares": 5914853,
+      "induty_code": "612",
+      "categories": [
+        "통신"
       ],
       "rank": 2537
     },
@@ -45853,6 +45853,24 @@ window.KOS_LIVE_DATA = {
       "rank": 2543
     },
     {
+      "ticker": "379390",
+      "name": "이성씨엔아이",
+      "name_en": "IHSUNGCNI CO.,LTD.",
+      "market": "코넥스",
+      "sector": "IT·소프트웨어",
+      "price": 5600,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.0159,
+      "shares": 2841460,
+      "induty_code": "72129",
+      "categories": [
+        "IT·소프트웨어"
+      ],
+      "rank": 2544
+    },
+    {
       "ticker": "377030",
       "name": "비트맥스",
       "name_en": "BITMAX CO., LTD",
@@ -45868,7 +45886,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "IT·소프트웨어"
       ],
-      "rank": 2544
+      "rank": 2545
     },
     {
       "ticker": "225590",
@@ -45885,24 +45903,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "261",
       "categories": [
         "섬유·패션·생활"
-      ],
-      "rank": 2545
-    },
-    {
-      "ticker": "379390",
-      "name": "이성씨엔아이",
-      "name_en": "IHSUNGCNI CO.,LTD.",
-      "market": "코넥스",
-      "sector": "IT·소프트웨어",
-      "price": 5600,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0159,
-      "shares": 2841460,
-      "induty_code": "72129",
-      "categories": [
-        "IT·소프트웨어"
       ],
       "rank": 2546
     },
@@ -45997,24 +45997,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2551
     },
     {
-      "ticker": "357430",
-      "name": "마스턴프리미어리츠",
-      "name_en": "MASTERN PREMIER REIT 1 Co., Ltd.",
-      "market": "코스피",
-      "sector": "부동산·리츠",
-      "price": 500,
-      "change": -1.19,
-      "volume": 125969,
-      "trading_value": 63028894,
-      "mcap": 0.0153,
-      "shares": 30505307,
-      "induty_code": "681",
-      "categories": [
-        "부동산·리츠"
-      ],
-      "rank": 2552
-    },
-    {
       "ticker": "023770",
       "name": "플레이위드",
       "name_en": "PLAYWITH KOREA Inc.",
@@ -46030,7 +46012,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "게임"
       ],
-      "rank": 2553
+      "rank": 2552
     },
     {
       "ticker": "405000",
@@ -46047,6 +46029,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "27199",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 2553
+    },
+    {
+      "ticker": "357430",
+      "name": "마스턴프리미어리츠",
+      "name_en": "MASTERN PREMIER REIT 1 Co., Ltd.",
+      "market": "코스피",
+      "sector": "부동산·리츠",
+      "price": 500,
+      "change": -1.19,
+      "volume": 125969,
+      "trading_value": 63028894,
+      "mcap": 0.0153,
+      "shares": 30505307,
+      "induty_code": "681",
+      "categories": [
+        "부동산·리츠"
       ],
       "rank": 2554
     },
@@ -46069,24 +46069,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2555
     },
     {
-      "ticker": "024940",
-      "name": "PN풍년",
-      "name_en": "PNPOONGNYUN CO.,LTD",
-      "market": "코스닥",
-      "sector": "유통·소비재",
-      "price": 1507,
-      "change": -1.37,
-      "volume": 10063,
-      "trading_value": 15214125,
-      "mcap": 0.0151,
-      "shares": 10000000,
-      "induty_code": "464",
-      "categories": [
-        "유통·소비재"
-      ],
-      "rank": 2556
-    },
-    {
       "ticker": "217320",
       "name": "썬테크",
       "name_en": "SUNTECH.CO.,LTD",
@@ -46101,6 +46083,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "28111",
       "categories": [
         "기계·장비"
+      ],
+      "rank": 2556
+    },
+    {
+      "ticker": "024940",
+      "name": "PN풍년",
+      "name_en": "PNPOONGNYUN CO.,LTD",
+      "market": "코스닥",
+      "sector": "유통·소비재",
+      "price": 1507,
+      "change": -1.37,
+      "volume": 10063,
+      "trading_value": 15214125,
+      "mcap": 0.0151,
+      "shares": 10000000,
+      "induty_code": "464",
+      "categories": [
+        "유통·소비재"
       ],
       "rank": 2557
     },
@@ -46123,24 +46123,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2558
     },
     {
-      "ticker": "215790",
-      "name": "이노인스트루먼트",
-      "name_en": "INNO INSTRUMENT INC.",
-      "market": "코스닥",
-      "sector": "전자·부품",
-      "price": 1844,
-      "change": -0.86,
-      "volume": 17618,
-      "trading_value": 31930001,
-      "mcap": 0.0149,
-      "shares": 8056629,
-      "induty_code": "264",
-      "categories": [
-        "전자·부품"
-      ],
-      "rank": 2559
-    },
-    {
       "ticker": "351020",
       "name": "미쥬",
       "name_en": "Miju Co., Ltd.",
@@ -46155,6 +46137,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "141",
       "categories": [
         "섬유·패션·생활"
+      ],
+      "rank": 2559
+    },
+    {
+      "ticker": "215790",
+      "name": "이노인스트루먼트",
+      "name_en": "INNO INSTRUMENT INC.",
+      "market": "코스닥",
+      "sector": "전자·부품",
+      "price": 1844,
+      "change": -0.86,
+      "volume": 17618,
+      "trading_value": 31930001,
+      "mcap": 0.0149,
+      "shares": 8056629,
+      "induty_code": "264",
+      "categories": [
+        "전자·부품"
       ],
       "rank": 2560
     },
@@ -46177,24 +46177,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2561
     },
     {
-      "ticker": "048830",
-      "name": "엔피케이",
-      "name_en": "NPK CO.,LTD",
-      "market": "코스닥",
-      "sector": "화학",
-      "price": 784,
-      "change": -0.51,
-      "volume": 90058,
-      "trading_value": 71376167,
-      "mcap": 0.0147,
-      "shares": 18723923,
-      "induty_code": "32091",
-      "categories": [
-        "화학"
-      ],
-      "rank": 2562
-    },
-    {
       "ticker": "102950",
       "name": "아하",
       "name_en": "AHA Co.,Ltd",
@@ -46209,6 +46191,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "262",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 2562
+    },
+    {
+      "ticker": "048830",
+      "name": "엔피케이",
+      "name_en": "NPK CO.,LTD",
+      "market": "코스닥",
+      "sector": "화학",
+      "price": 784,
+      "change": -0.51,
+      "volume": 90058,
+      "trading_value": 71376167,
+      "mcap": 0.0147,
+      "shares": 18723923,
+      "induty_code": "32091",
+      "categories": [
+        "화학"
       ],
       "rank": 2563
     },
@@ -46448,20 +46448,20 @@ window.KOS_LIVE_DATA = {
       "rank": 2576
     },
     {
-      "ticker": "006200",
-      "name": "한국전자홀딩스",
-      "name_en": "KEC HOLDINGS CO.,LTD",
-      "market": "코스피",
-      "sector": "지주",
-      "price": 1390,
-      "change": -1.84,
-      "volume": 8852,
-      "trading_value": 12391234,
+      "ticker": "456190",
+      "name": "큐라켐",
+      "name_en": "CURACHEM Co., ltd.",
+      "market": "코넥스",
+      "sector": "바이오·제약",
+      "price": 7000,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
       "mcap": 0.0128,
-      "shares": 9197710,
-      "induty_code": "64992",
+      "shares": 1834286,
+      "induty_code": "213",
       "categories": [
-        "지주"
+        "바이오·제약"
       ],
       "rank": 2577
     },
@@ -46502,20 +46502,20 @@ window.KOS_LIVE_DATA = {
       "rank": 2579
     },
     {
-      "ticker": "456190",
-      "name": "큐라켐",
-      "name_en": "CURACHEM Co., ltd.",
-      "market": "코넥스",
-      "sector": "바이오·제약",
-      "price": 7000,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
+      "ticker": "006200",
+      "name": "한국전자홀딩스",
+      "name_en": "KEC HOLDINGS CO.,LTD",
+      "market": "코스피",
+      "sector": "지주",
+      "price": 1390,
+      "change": -1.84,
+      "volume": 8852,
+      "trading_value": 12391234,
       "mcap": 0.0128,
-      "shares": 1834286,
-      "induty_code": "213",
+      "shares": 9197710,
+      "induty_code": "64992",
       "categories": [
-        "바이오·제약"
+        "지주"
       ],
       "rank": 2580
     },
@@ -46646,24 +46646,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2587
     },
     {
-      "ticker": "012340",
-      "name": "뉴인텍",
-      "name_en": "NUIN TEK CO., LTD",
-      "market": "코스닥",
-      "sector": "전자·부품",
-      "price": 544,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.012,
-      "shares": 22044793,
-      "induty_code": "303",
-      "categories": [
-        "전자·부품"
-      ],
-      "rank": 2588
-    },
-    {
       "ticker": "476710",
       "name": "타조이엔터테인먼트",
       "name_en": "TAJOY entertainment co., LTD",
@@ -46678,6 +46660,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "901",
       "categories": [
         "미디어·엔터"
+      ],
+      "rank": 2588
+    },
+    {
+      "ticker": "012340",
+      "name": "뉴인텍",
+      "name_en": "NUIN TEK CO., LTD",
+      "market": "코스닥",
+      "sector": "전자·부품",
+      "price": 544,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.012,
+      "shares": 22044793,
+      "induty_code": "303",
+      "categories": [
+        "전자·부품"
       ],
       "rank": 2589
     },
@@ -46862,24 +46862,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2599
     },
     {
-      "ticker": "418620",
-      "name": "E8",
-      "name_en": "E8 Co.,Ltd.",
-      "market": "코스닥",
-      "sector": "IT·소프트웨어",
-      "price": 1762,
-      "change": -1.62,
-      "volume": 1817539,
-      "trading_value": 3545937816,
-      "mcap": 0.0109,
-      "shares": 6159264,
-      "induty_code": "582",
-      "categories": [
-        "IT·소프트웨어"
-      ],
-      "rank": 2600
-    },
-    {
       "ticker": "233990",
       "name": "질경이",
       "name_en": "JILGYUNGYI CO.,LTD.",
@@ -46895,7 +46877,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "화학"
       ],
-      "rank": 2601
+      "rank": 2600
     },
     {
       "ticker": "114920",
@@ -46912,6 +46894,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "2413",
       "categories": [
         "화학"
+      ],
+      "rank": 2601
+    },
+    {
+      "ticker": "418620",
+      "name": "E8",
+      "name_en": "E8 Co.,Ltd.",
+      "market": "코스닥",
+      "sector": "IT·소프트웨어",
+      "price": 1762,
+      "change": -1.62,
+      "volume": 1817539,
+      "trading_value": 3545937816,
+      "mcap": 0.0109,
+      "shares": 6159264,
+      "induty_code": "582",
+      "categories": [
+        "IT·소프트웨어"
       ],
       "rank": 2602
     },
@@ -46988,20 +46988,19 @@ window.KOS_LIVE_DATA = {
       "rank": 2606
     },
     {
-      "ticker": "071950",
-      "name": "코아스",
-      "name_en": "KOAS CO., LTD",
-      "market": "코스피",
-      "sector": "전자·부품",
-      "price": 725,
-      "change": -3.07,
-      "volume": 35121,
-      "trading_value": 26211384,
+      "ticker": "0061P0",
+      "name": "에이치스틸",
+      "name_en": "H Steel Inc.",
+      "market": "코넥스",
+      "sector": "철강·금속",
+      "price": 2065,
+      "change": -14.67,
+      "volume": 3,
+      "trading_value": 7235,
       "mcap": 0.0105,
-      "shares": 14459195,
-      "induty_code": "320",
+      "shares": 5093000,
       "categories": [
-        "전자·부품"
+        "철강·금속"
       ],
       "rank": 2607
     },
@@ -47024,6 +47023,24 @@ window.KOS_LIVE_DATA = {
       "rank": 2608
     },
     {
+      "ticker": "071950",
+      "name": "코아스",
+      "name_en": "KOAS CO., LTD",
+      "market": "코스피",
+      "sector": "전자·부품",
+      "price": 725,
+      "change": -3.07,
+      "volume": 35121,
+      "trading_value": 26211384,
+      "mcap": 0.0105,
+      "shares": 14459195,
+      "induty_code": "320",
+      "categories": [
+        "전자·부품"
+      ],
+      "rank": 2609
+    },
+    {
       "ticker": "043100",
       "name": "알파AI",
       "name_en": "Alpha AI Co.,Ltd.",
@@ -47038,23 +47055,6 @@ window.KOS_LIVE_DATA = {
       "induty_code": "27192",
       "categories": [
         "전기장비"
-      ],
-      "rank": 2609
-    },
-    {
-      "ticker": "0061P0",
-      "name": "에이치스틸",
-      "name_en": "H Steel Inc.",
-      "market": "코넥스",
-      "sector": "철강·금속",
-      "price": 2065,
-      "change": -14.67,
-      "volume": 3,
-      "trading_value": 7235,
-      "mcap": 0.0105,
-      "shares": 5093000,
-      "categories": [
-        "철강·금속"
       ],
       "rank": 2610
     },
@@ -47185,24 +47185,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2617
     },
     {
-      "ticker": "145210",
-      "name": "다이나믹디자인",
-      "name_en": "Dynamic Design Co., LTD.",
-      "market": "코스피",
-      "sector": "기계·장비",
-      "price": 2240,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0095,
-      "shares": 4223666,
-      "induty_code": "292",
-      "categories": [
-        "기계·장비"
-      ],
-      "rank": 2618
-    },
-    {
       "ticker": "285800",
       "name": "진영",
       "name_en": "JINYOUNG CO., LTD",
@@ -47218,7 +47200,7 @@ window.KOS_LIVE_DATA = {
       "categories": [
         "전자·부품"
       ],
-      "rank": 2619
+      "rank": 2618
     },
     {
       "ticker": "106080",
@@ -47235,6 +47217,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "2629",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 2619
+    },
+    {
+      "ticker": "145210",
+      "name": "다이나믹디자인",
+      "name_en": "Dynamic Design Co., LTD.",
+      "market": "코스피",
+      "sector": "기계·장비",
+      "price": 2240,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.0095,
+      "shares": 4223666,
+      "induty_code": "292",
+      "categories": [
+        "기계·장비"
       ],
       "rank": 2620
     },
@@ -47707,24 +47707,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2646
     },
     {
-      "ticker": "065420",
-      "name": "에스아이리소스",
-      "name_en": "SI RESOURCES CO.,LTD.",
-      "market": "코스닥",
-      "sector": "화학",
-      "price": 940,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0073,
-      "shares": 7748281,
-      "induty_code": "204",
-      "categories": [
-        "화학"
-      ],
-      "rank": 2647
-    },
-    {
       "ticker": "224760",
       "name": "엔에스컴퍼니",
       "name_en": "NSCompany CO., LTD.",
@@ -47739,6 +47721,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "412",
       "categories": [
         "건설·건자재"
+      ],
+      "rank": 2647
+    },
+    {
+      "ticker": "065420",
+      "name": "에스아이리소스",
+      "name_en": "SI RESOURCES CO.,LTD.",
+      "market": "코스닥",
+      "sector": "화학",
+      "price": 940,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.0073,
+      "shares": 7748281,
+      "induty_code": "204",
+      "categories": [
+        "화학"
       ],
       "rank": 2648
     },
@@ -47905,24 +47905,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2657
     },
     {
-      "ticker": "044380",
-      "name": "주연테크",
-      "name_en": "JOOYONTECH CO.,LTD.",
-      "market": "코스피",
-      "sector": "전자·부품",
-      "price": 436,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0061,
-      "shares": 13896316,
-      "induty_code": "26310",
-      "categories": [
-        "전자·부품"
-      ],
-      "rank": 2658
-    },
-    {
       "ticker": "136660",
       "name": "큐엠씨",
       "name_en": "QMC Co., Ltd.",
@@ -47937,6 +47919,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "2927",
       "categories": [
         "반도체"
+      ],
+      "rank": 2658
+    },
+    {
+      "ticker": "044380",
+      "name": "주연테크",
+      "name_en": "JOOYONTECH CO.,LTD.",
+      "market": "코스피",
+      "sector": "전자·부품",
+      "price": 436,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.0061,
+      "shares": 13896316,
+      "induty_code": "26310",
+      "categories": [
+        "전자·부품"
       ],
       "rank": 2659
     },
@@ -48103,24 +48103,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2668
     },
     {
-      "ticker": "900100",
-      "name": "파이온엑스",
-      "name_en": "PHIONX",
-      "market": "코스닥",
-      "sector": "자동차",
-      "price": 900,
-      "change": -0.66,
-      "volume": 15211,
-      "trading_value": 13522184,
-      "mcap": 0.0049,
-      "shares": 5388950,
-      "induty_code": "452",
-      "categories": [
-        "자동차"
-      ],
-      "rank": 2669
-    },
-    {
       "ticker": "346010",
       "name": "타이드",
       "name_en": "TIDE Co., Ltd.",
@@ -48135,6 +48117,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "262",
       "categories": [
         "전자·부품"
+      ],
+      "rank": 2669
+    },
+    {
+      "ticker": "900100",
+      "name": "파이온엑스",
+      "name_en": "PHIONX",
+      "market": "코스닥",
+      "sector": "자동차",
+      "price": 900,
+      "change": -0.66,
+      "volume": 15211,
+      "trading_value": 13522184,
+      "mcap": 0.0049,
+      "shares": 5388950,
+      "induty_code": "452",
+      "categories": [
+        "자동차"
       ],
       "rank": 2670
     },
@@ -48211,24 +48211,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2674
     },
     {
-      "ticker": "025870",
-      "name": "신라에스지",
-      "name_en": "SILLA SG CO., LTD.",
-      "market": "코스닥",
-      "sector": "유통·소비재",
-      "price": 1059,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0042,
-      "shares": 4000000,
-      "induty_code": "463",
-      "categories": [
-        "유통·소비재"
-      ],
-      "rank": 2675
-    },
-    {
       "ticker": "202960",
       "name": "판도라티비",
       "name_en": "PANDORA TV CO.,LTD.",
@@ -48243,6 +48225,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "58221",
       "categories": [
         "미디어·엔터"
+      ],
+      "rank": 2675
+    },
+    {
+      "ticker": "025870",
+      "name": "신라에스지",
+      "name_en": "SILLA SG CO., LTD.",
+      "market": "코스닥",
+      "sector": "유통·소비재",
+      "price": 1059,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.0042,
+      "shares": 4000000,
+      "induty_code": "463",
+      "categories": [
+        "유통·소비재"
       ],
       "rank": 2676
     },
@@ -48283,24 +48283,6 @@ window.KOS_LIVE_DATA = {
       "rank": 2678
     },
     {
-      "ticker": "011080",
-      "name": "형지I&C",
-      "name_en": "HYUNGJI Innovation and Creative Company Limited",
-      "market": "코스닥",
-      "sector": "섬유·패션·생활",
-      "price": 523,
-      "change": 0.0,
-      "volume": 0,
-      "trading_value": 0,
-      "mcap": 0.0037,
-      "shares": 7096262,
-      "induty_code": "1419",
-      "categories": [
-        "섬유·패션·생활"
-      ],
-      "rank": 2679
-    },
-    {
       "ticker": "121060",
       "name": "유니포인트",
       "name_en": "UNIPOINT Corp.",
@@ -48315,6 +48297,24 @@ window.KOS_LIVE_DATA = {
       "induty_code": "620",
       "categories": [
         "IT·소프트웨어"
+      ],
+      "rank": 2679
+    },
+    {
+      "ticker": "011080",
+      "name": "형지I&C",
+      "name_en": "HYUNGJI Innovation and Creative Company Limited",
+      "market": "코스닥",
+      "sector": "섬유·패션·생활",
+      "price": 523,
+      "change": 0.0,
+      "volume": 0,
+      "trading_value": 0,
+      "mcap": 0.0037,
+      "shares": 7096262,
+      "induty_code": "1419",
+      "categories": [
+        "섬유·패션·생활"
       ],
       "rank": 2680
     },
