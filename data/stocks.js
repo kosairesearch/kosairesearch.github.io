@@ -1,6 +1,6 @@
 // KOS ai — 자동 생성 데이터 파일. 직접 수정하지 마세요.
 window.KOS_LIVE_DATA = {
-  "lastUpdated": "2026-12-17 05:26",
+  "lastUpdated": "2026-12-17 06:01",
   "dataDate": "20261216",
   "stocks": [
     {
