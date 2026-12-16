@@ -1,6 +1,6 @@
 // KOS ai — 자동 생성 데이터 파일. 직접 수정하지 마세요.
 window.KOS_LIVE_DATA = {
-  "lastUpdated": "2026-12-16 16:14",
+  "lastUpdated": "2026-12-16 16:25",
   "dataDate": "20261215",
   "stocks": [
     {
@@ -32644,7 +32644,7 @@ window.KOS_LIVE_DATA = {
       "name": "해드림에너지",
       "name_en": "Haedream Energy Co.,Ltd",
       "market": "코넥스",
-      "sector": "기타",
+      "sector": "에너지·전력",
       "price": 8500,
       "change": 1.19,
       "volume": 140,
@@ -32652,7 +32652,7 @@ window.KOS_LIVE_DATA = {
       "mcap": 0.051,
       "shares": 6000000,
       "categories": [
-        "기타"
+        "에너지·전력"
       ],
       "rank": 1811
     },
@@ -35601,7 +35601,7 @@ window.KOS_LIVE_DATA = {
       "name": "미라셀",
       "name_en": "Miracell Co., Ltd.",
       "market": "코넥스",
-      "sector": "기타",
+      "sector": "바이오·제약",
       "price": 6530,
       "change": -14.97,
       "volume": 123,
@@ -35609,7 +35609,7 @@ window.KOS_LIVE_DATA = {
       "mcap": 0.0399,
       "shares": 6115500,
       "categories": [
-        "기타"
+        "바이오·제약"
       ],
       "rank": 1975
     },
