@@ -4,11 +4,13 @@ name: 🏛️ 파인 신고 게시 확인 (수동)
 # 금융감독원은 수리를 따로 알리지 않는다 — 게시가 곧 수리다(CLAUDE.md '유료화 일정').
 # 클로드 세션의 평일 오전 점검이 파인에 직접 닿지 못하는 날(세션 쪽 연결이 끊김) 이 작업을 부른다.
 #
-# 아무것도 커밋하지 않는다. 기록에 찍는 것은 공개 목록의 건수뿐이다
-# (검색에 쓰는 사업자등록번호는 사이트 꼬리에도 있는 공개 정보다).
+# 아무것도 커밋하지 않는다. 기록에 찍는 것은 공개 목록의 건수와 진단 줄(화면 크기 · 문자 집합 ·
+# 제목 · '전체' 둘레 글)뿐이다. 검색에 쓰는 사업자등록번호는 사이트 꼬리에도 있는 공개 정보다.
+# 다른 업체의 줄(업체명 · 대표자)은 찍지 않는다.
 # 판정: 코사이 검색 1건 + 대조 검색 1건 = 게시 · 코사이 0건 + 대조 1건 = 미게시 ·
 #       대조가 1건이 아니면 검색이 고장 난 것이니 확인 불가.
-# 받은 화면(HTML)은 첨부 fine-pages 로 남긴다 — 게시됐으면 그 화면으로 증빙 그림을 만든다.
+# 게시됐으면(코사이 검색 1건) 그 검색 화면을 gzip + base64 로 기록에 싣는다 — 세션이 받아
+# 증빙 그림(네이버 로그인 재검수용)을 만든다. 첨부 파일은 세션이 받을 수 없어 쓰지 않는다.
 on:
   workflow_dispatch:
 
@@ -23,6 +25,7 @@ jobs:
       - name: 파인 신고현황 조회
         run: |
           set -u
+          export LC_ALL=C.UTF-8   # grep 의 '.' 이 한글을 한 글자로 세게
           mkdir -p out
           U=https://fine.fss.or.kr/fine/fncco/invsmCnsut/list.do
           # $1 = 저장할 파일, 나머지 = 검색 조건. 세 번까지 다시 묻는다.
@@ -37,24 +40,37 @@ jobs:
             done
             return 1
           }
-          # 본문의 '전체 : N 건' 의 N. 없으면 빈 값.
-          # 작업 셸은 -e · pipefail 로 돈다 — 줄이 없을 때 멈추지 않게 || true.
-          cnt() { grep -o "전체 : [0-9,]* 건" "$1" | head -1 | tr -dc '0-9' || true; }
+          # 작업 셸은 -e · pipefail 로 돈다 — 찾는 줄이 없을 때 멈추지 않게 || true.
+          # 태그를 걷고 빈칸을 하나로 줄인 글. 건수는 '전체 : <b>N</b> 건' 처럼 태그에 싸여 온다.
+          txt() { sed 's/<[^>]*>/ /g' "$1" | tr -s ' \t\r\n' ' ' || true; }
+          cnt() { txt "$1" | grep -oE "(전체|총) ?:? ?[0-9,]+ ?건" | head -1 | tr -dc '0-9' || true; }
+          info() {
+            t=$(grep -o '<title>[^<]*' "$1" | head -1 | sed 's/<title>//' | tr -s ' \t\r\n' ' ' || true)
+            echo "  └ 크기 $(wc -c < "$1")바이트, $(file -bi "$1"), 제목: ${t:-없음}"
+            # 둘레는 짧게 — 목록 첫 줄의 업체명이 기록에 실리지 않게.
+            a=$(txt "$1" | grep -oE '.{0,6}(전체|총).{0,14}' | head -2 | tr '\n' '|' || true)
+            echo "  └ '전체 · 총' 둘레: ${a:-없음}"
+          }
 
           if get out/ours.html --data-urlencode searchCnd=3 --data-urlencode searchStr=3802502019; then
             n=$(cnt out/ours.html); echo "코사이 검색: ${n:-건수 줄 없음}${n:+건}"
+            info out/ours.html
           else
             echo "코사이 검색: 접속 실패"
           fi
 
           if get out/list.html; then
             n=$(cnt out/list.html); echo "전체 목록: ${n:-건수 줄 없음}${n:+건}"
-            first=$(grep -oE '[0-9]{3}-[0-9]{2}-[0-9]{5}' out/list.html | tr -d '-' | grep -v '^3802502019$' | head -1 || true)
+            info out/list.html
+            # 대조에 쓸 사업자번호는 표 안에서 찾는다 — 화면 꼬리의 다른 번호를 집지 않게.
+            body=$(sed -n '/<tbody/,/<\/tbody>/p' out/list.html || true); src="표 안"
+            if [ -z "$body" ]; then body=$(cat out/list.html); src="화면 전체"; fi
+            first=$(printf '%s' "$body" | grep -oE '[0-9]{3}-[0-9]{2}-[0-9]{5}' | tr -d '-' | grep -v '^3802502019$' | head -1 || true)
             if [ -z "$first" ]; then
-              first=$(grep -oE '(^|[^0-9])[0-9]{10}([^0-9]|$)' out/list.html | tr -dc '0-9\n' | grep -v '^3802502019$' | head -1 || true)
+              first=$(printf '%s' "$body" | grep -oE '(^|[^0-9])[0-9]{10}([^0-9]|$)' | tr -dc '0-9\n' | grep -v '^3802502019$' | head -1 || true)
             fi
             if [ -n "$first" ] && get out/cross.html --data-urlencode searchCnd=3 --data-urlencode searchStr="$first"; then
-              n=$(cnt out/cross.html); echo "대조 검색(목록 첫 쪽의 다른 업체): ${n:-건수 줄 없음}${n:+건}"
+              n=$(cnt out/cross.html); echo "대조 검색(${src}에서 찾은 다른 업체): ${n:-건수 줄 없음}${n:+건}"
             else
               echo "대조 검색: 할 수 없음(목록에서 사업자번호를 찾지 못했거나 접속 실패)"
             fi
@@ -62,11 +78,8 @@ jobs:
             echo "전체 목록: 접속 실패"
           fi
 
-      - name: 받은 화면 남기기
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: fine-pages
-          path: out/
-          retention-days: 7
-          if-no-files-found: ignore
+          if [ -f out/ours.html ] && [ "$(cnt out/ours.html)" = "1" ]; then
+            echo "=== 코사이 검색 화면(gzip + base64) 시작 ==="
+            gzip -c out/ours.html | base64 -w 200
+            echo "=== 코사이 검색 화면 끝 ==="
+          fi
