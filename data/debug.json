@@ -15,5 +15,7 @@
     "거래량": "25964499.0",
     "등락률": "-4.15"
   },
-  "dart": {}
+  "dart": {
+    "share_error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+  }
 }
