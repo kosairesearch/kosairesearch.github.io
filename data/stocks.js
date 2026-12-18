@@ -1,6 +1,6 @@
 // KOS ai — 자동 생성 데이터 파일. 직접 수정하지 마세요.
 window.KOS_LIVE_DATA = {
-  "lastUpdated": "2026-12-19 04:24",
+  "lastUpdated": "2026-12-19 04:50",
   "dataDate": "20261218",
   "stocks": [
     {
@@ -13724,7 +13724,7 @@ window.KOS_LIVE_DATA = {
       "name": "다비오",
       "name_en": "Dabeeo Inc.",
       "market": "코스닥",
-      "sector": "기타",
+      "sector": "IT·소프트웨어",
       "price": 27650,
       "change": 176.5,
       "volume": 68158994,
@@ -13732,7 +13732,8 @@ window.KOS_LIVE_DATA = {
       "mcap": 0.2352,
       "shares": 8401071,
       "categories": [
-        "기타"
+        "IT·소프트웨어",
+        "인공지능(AI)"
       ],
       "rank": 762
     },
