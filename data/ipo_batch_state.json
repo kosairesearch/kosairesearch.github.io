@@ -1,20 +1,31 @@
 {
-  "batch_id": "msgbatch_01SDkvLRvRHMpG7iRDZk6HVi",
-  "created": "2026-12-19 02:58",
+  "batch_id": "msgbatch_01QRw2vNH2iuvjtwb1GDogKE",
+  "created": "2026-12-22 06:24",
   "model": "claude-haiku-5-5",
-  "dataDate": "20261218",
+  "dataDate": "20261221",
   "count": 1,
   "tickers": [
-    "273940"
+    "0159M0"
   ],
-  "collected": "2026-12-19 02:58",
+  "usage_repair": {
+    "claude-sonnet-5-5": {
+      "n": 1,
+      "in": 4895,
+      "cache_w": 0,
+      "cache_r": 0,
+      "out": 1347,
+      "search": 0,
+      "usd": 0.0116
+    }
+  },
+  "collected": "2026-12-22 06:24",
   "usage": {
     "claude-haiku-5-5": {
       "n": 1,
-      "in": 7922,
-      "cache_w": 34853,
+      "in": 6822,
+      "cache_w": 33016,
       "cache_r": 2871,
-      "out": 21489,
+      "out": 20601,
       "search": 2,
       "usd": 0.028
     }
