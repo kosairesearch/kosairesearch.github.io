@@ -1,6 +1,6 @@
 // KOS ai — 자동 생성 데이터 파일. 직접 수정하지 마세요.
 window.KOS_LIVE_DATA = {
-  "lastUpdated": "2026-12-22 07:22",
+  "lastUpdated": "2026-12-22 07:43",
   "dataDate": "20261221",
   "stocks": [
     {
@@ -16737,7 +16737,7 @@ window.KOS_LIVE_DATA = {
       "name": "인터엑스",
       "name_en": "InterX Co.,Ltd.",
       "market": "코스닥",
-      "sector": "기타",
+      "sector": "IT·소프트웨어",
       "price": 12680,
       "change": 58.5,
       "volume": 50634515,
@@ -16745,7 +16745,8 @@ window.KOS_LIVE_DATA = {
       "mcap": 0.177,
       "shares": 13958752,
       "categories": [
-        "기타"
+        "IT·소프트웨어",
+        "인공지능(AI)"
       ],
       "rank": 929
     },
