@@ -1,6 +1,6 @@
 // KOS ai — 자동 생성 데이터 파일. 직접 수정하지 마세요.
 window.KOS_LIVE_DATA = {
-  "lastUpdated": "2026-12-23 05:31",
+  "lastUpdated": "2026-12-23 05:39",
   "dataDate": "20261222",
   "stocks": [
     {
@@ -20761,7 +20761,7 @@ window.KOS_LIVE_DATA = {
       "name": "데스틴파워",
       "name_en": "DestinPower Inc.",
       "market": "코스닥",
-      "sector": "기타",
+      "sector": "전기장비",
       "price": 8670,
       "change": 44.5,
       "volume": 80887111,
@@ -20769,7 +20769,7 @@ window.KOS_LIVE_DATA = {
       "mcap": 0.1246,
       "shares": 14373425,
       "categories": [
-        "기타"
+        "전기장비"
       ],
       "rank": 1152
     },
