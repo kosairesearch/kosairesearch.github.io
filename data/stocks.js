@@ -1,6 +1,6 @@
 // KOS ai — 자동 생성 데이터 파일. 직접 수정하지 마세요.
 window.KOS_LIVE_DATA = {
-  "lastUpdated": "2026-12-24 05:07",
+  "lastUpdated": "2026-12-24 05:16",
   "dataDate": "20261223",
   "stocks": [
     {
@@ -23032,7 +23032,7 @@ window.KOS_LIVE_DATA = {
       "name": "엠디에스코리아",
       "name_en": "MDS Korea Co., Ltd.",
       "market": "코스닥",
-      "sector": "기타",
+      "sector": "식음료",
       "price": 14700,
       "change": 27.83,
       "volume": 43864760,
@@ -23040,7 +23040,7 @@ window.KOS_LIVE_DATA = {
       "mcap": 0.1042,
       "shares": 7090000,
       "categories": [
-        "기타"
+        "식음료"
       ],
       "rank": 1278
     },
