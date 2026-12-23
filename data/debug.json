@@ -15,5 +15,7 @@
     "거래량": "25964499.0",
     "등락률": "-4.15"
   },
-  "dart": {}
+  "dart": {
+    "share_error": "ConnectTimeout: HTTPSConnectionPool(host='opendart.fss.or.kr', port=443): Max retries exceeded with url: /api/stockTotqySttus.json?crtfc_key=fe32f957e40b37428b0d5f4807aa495839506436&corp_code=00624244&bsns_year=2025&reprt_code=11013 (Caused by ConnectTimeoutError(<HTTPSConnection(host='opendart.fss.or.kr', port=443) at 0x7fcdc8569290>, 'Connection to opendart.fss.or.kr timed out. (connect timeout=20)'))"
+  }
 }
