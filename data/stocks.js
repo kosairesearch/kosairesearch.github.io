@@ -1,6 +1,6 @@
 // KOS ai — 자동 생성 데이터 파일. 직접 수정하지 마세요.
 window.KOS_LIVE_DATA = {
-  "lastUpdated": "2026-12-25 05:11",
+  "lastUpdated": "2026-12-25 05:18",
   "dataDate": "20261224",
   "stocks": [
     {
@@ -10317,7 +10317,7 @@ window.KOS_LIVE_DATA = {
       "name": "제논",
       "name_en": "GenON. Inc.",
       "market": "코스닥",
-      "sector": "기타",
+      "sector": "IT·소프트웨어",
       "price": 26500,
       "change": 231.25,
       "volume": 48699488,
@@ -10325,7 +10325,8 @@ window.KOS_LIVE_DATA = {
       "mcap": 0.3683,
       "shares": 13896900,
       "categories": [
-        "기타"
+        "IT·소프트웨어",
+        "인공지능(AI)"
       ],
       "rank": 573
     },
