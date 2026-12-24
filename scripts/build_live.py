@@ -47,8 +47,11 @@ NOINDEX = {'Watchlist.html', 'Consent.html', 'auth-action.html', '404.html'}   #
 
 
 def notice_pages():
-    """약관 · 방침 개정 공지 기간의 실사이트 페이지 — comp_common.NOTICE_LIVE 를 켰을 때만(사장 승인 뒤 · 시행 30일 전까지)."""
-    return ['Notice.html', 'Terms-2027.html', 'Privacy-2027.html'] if C.NOTICE_LIVE else []
+    """약관 · 방침 개정 공지 기간의 실사이트 페이지 — comp_common.NOTICE_LIVE 를 켰을 때만(사장 승인 뒤 · 시행 30일 전까지).
+    시행일을 연기했으면(2026-12-24) 연기 공지 Notice-delay.html 도 — 처음 공지 Notice.html 은 그대로 둔다."""
+    if not C.NOTICE_LIVE:
+        return []
+    return ['Notice.html', 'Terms-2027.html', 'Privacy-2027.html'] + (['Notice-delay.html'] if build_legal_comp.delayed() else [])
 
 
 def access_pages():
@@ -88,6 +91,8 @@ def build_pages(out_dir: Path):
     build_legal_comp.build('privacy', o('Privacy.html'))
     if C.NOTICE_LIVE:   # 개정 공지 기간 — 공지 · 개정 전문(시행 예정)
         build_legal_comp.build('notice', o('Notice.html'))
+        if build_legal_comp.delayed():   # 시행일 연기 공지(2026-12-24 · 2027-01-01 → 2027-02-01)
+            build_legal_comp.build('delay', o('Notice-delay.html'))
         build_legal_comp.build('terms', o('Terms-2027.html'), upcoming=True)
         build_legal_comp.build('privacy', o('Privacy-2027.html'), upcoming=True)
     if C.ACCESS_NOTICE:   # 리포트 열람 방법 변경 공지 — 실적 분석 ~ 종합 의견을 로그인한 회원에게(무료)

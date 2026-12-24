@@ -1,13 +1,16 @@
 /* ============================================================
    약관 개정 개별 통지 — runTermsNotice · scripts/send_terms_notice.cjs · .github/workflows/terms_notice_mail.yml (2026-11-25)
 
-   이용약관 제3조 — 불리하거나 중대한 변경은 적용일 30일 전부터 공지하고 전자우편으로 개별 통지한다. 2027년 1월 1일 유료
-   시행안이 그 변경이라 2026년 12월 2일까지 이메일이 있는 회원 전원에게 보낸다. 사장 승인 뒤 사람이 돌리는 도구다.
+   이용약관 제3조 — 불리하거나 중대한 변경은 적용일 30일 전부터 공지하고 전자우편으로 개별 통지한다. 유료 시행안이 그 변경이라
+   처음 정한 시행일(2027년 1월 1일)의 개정 안내를 2026-12-01 에 보냈고, 2026-12-24 시행일을 2027년 2월 1일로 미뤄 연기 안내(주요 내용을
+   다시 싣는다)를 새 판으로 보낸다 — 새 시행일 30일 전(2027년 1월 2일)까지. 사장 승인 뒤 사람이 돌리는 도구다.
 
      ① 대상 — 이메일이 있는 회원(계정의 주소 · 없으면 회원 문서의 주소) · 비활성 · 주소 없는 계정 제외 · 같은 주소는 한 통 ·
         결제 화면을 영어로 쓴 회원은 영어 · 쪽 넘김
      ② count 는 아무것도 쓰지 않는다 · sample 은 관리자 주소로 한 통([시험]) · 기록을 남기지 않는다
-     ③ send — 글(제목 · 첫머리 · 시행일 · 주요 내용 ①~④ · 맺음 세 문단 · 단추 · 문의 · 사업자) · 발송 기록 · 동의 이력 · 속도
+     ③ send — 글(제목 · 첫머리 · 변경 전후 시행일 · 연기 사유 · 주요 내용 ①~④ · 맺음 세 문단 · 단추 · 문의 · 사업자) · 발송 기록 ·
+        동의 이력 · 속도
+     ③-2 시행일 연기 — 12월 1일 판을 받은 회원도 받는다 · 그 기록은 그대로 · 연기 공지 원문과 같은 말
      ④ 같은 회원에게 두 번 가지 않는다 — 다시 돌림 · 나중에 생긴 같은 주소의 계정 · 한 번 상한 · 처리 중 · 그 사이 다른 실행
      ⑤ 실패 — 거절(새 요청 이름으로 다시) · 답을 못 받음(같은 요청 이름 — 메일 서비스가 막는다) · 같은 이름을 이미 받음 ·
         초당 한도 · 하루 한도 · 열쇠 · 잇단 실패
@@ -33,10 +36,11 @@ import {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const require = createRequire(import.meta.url);
 const TN = (fns.kosTools && fns.kosTools.termsNotice) || {};
-const VER = "2027-01-01";
+const VER = "2027-02-01";        // 지금 판(시행일 연기 뒤 — 2026-12-24)
+const OLD = "2027-01-01";        // 2026-12-01 에 보낸 개정 안내의 판
 const NOW = Date.parse("2026-11-26T01:00:00Z");
-const SUBJ_KO = "[KOSAI] 이용약관 및 개인정보 처리방침 개정 안내(2027년 1월 1일 시행)";
-const SUBJ_EN = "[KOSAI] Changes to our Terms of Service and Privacy Policy (effective January 1, 2027)";
+const SUBJ_KO = "[KOSAI] 이용약관 및 개인정보 처리방침 개정 시행일 연기 안내(2027년 2월 1일 시행)";
+const SUBJ_EN = "[KOSAI] Changes to our Terms of Service and Privacy Policy postponed to February 1, 2027";
 
 const unesc = (s) => String(s).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const texts = (html) => [...String(html || "").matchAll(/<(p|li|h1|h2)\b[^>]*>([\s\S]*?)<\/\1>/g)]
@@ -84,7 +88,7 @@ section("① 대상 · ② count — 아무것도 쓰지 않는다");
   eq("대상 수 — 주소 3곳(계정 4개) · 인증 2 · 미인증 1 · 영어 1 · 한국어 2 · 비활성 1 · 주소 없음 2",
      [r.addresses, r.members, r.verified, r.unverified, r.en, r.ko, r.disabled, r.noEmail],
      [3, 4, 2, 1, 1, 2, 1, 2]);
-  eq("판 · 통지를 시작해야 하는 날(시행일 30일 전)", [r.version, r.deadline], [VER, "2026-12-02"]);
+  eq("판 · 통지를 시작해야 하는 날(시행일 30일 전)", [r.version, r.deadline], [VER, "2027-01-02"]);
   eq("  이미 보냄 0 · 남음 3", [r.alreadySent, r.remaining], [0, 3]);
   eq("  메일 · 발송 기록 · 동의 이력 모두 없음", [S.mails.length, [...store.keys()].filter((k) => k.startsWith("termsNotices/")).length,
      events().length], [0, 0, 0]);
@@ -92,7 +96,7 @@ section("① 대상 · ② count — 아무것도 쓰지 않는다");
   S.pageSize = 2;
   const r2 = await run({ mode: "count" });
   eq("계정 목록을 여러 쪽으로 받아도 같다", [r2.addresses, r2.members, r2.disabled, r2.noEmail], [3, 4, 1, 2]);
-  if (typeof TN.deadline === "function") eq("통지 기한 함수", TN.deadline(), "2026-12-02");
+  if (typeof TN.deadline === "function") eq("통지 기한 함수", TN.deadline(), "2027-01-02");
 }
 
 section("② sample — 관리자 주소로 한 통 · 기록 없음");
@@ -120,9 +124,12 @@ section("③ send — 글 · 발송 기록 · 동의 이력 · 속도");
      [SUBJ_EN, SUBJ_KO]);
   eq("보내는 주소", (S.mails[0] || {}).from, "KOSAI <hello@kosai.kr>");
   const ko = (mailsTo("alpha@example.com")[0] || {}).html || "";
-  ok("첫머리", hasP(ko, "KOSAI를 이용해 주셔서 감사합니다. 2027년 1월 1일부터 유료 서비스(멤버십)를 도입함에 따라 이용약관과 개인정보 처리방침을 개정하여 안내드립니다."));
-  eq("시행일", rows(ko), [["시행일", "2027년 1월 1일"]]);
-  ok("주요 내용 제목", hasP(ko, "주요 내용"));
+  ok("첫머리", hasP(ko, "KOSAI를 이용해 주셔서 감사합니다. 2026년 11월 30일에 공지한 이용약관 및 개인정보 처리방침 개정의 시행일을 2027년 1월 1일에서 2027년 2월 1일로 연기하여 안내드립니다."));
+  eq("변경 전후 시행일", rows(ko), [["변경 전 시행일", "2027년 1월 1일"], ["변경 후 시행일", "2027년 2월 1일"]]);
+  ok("연기 사유 제목 · 글", hasP(ko, "연기 사유") &&
+     hasP(ko, "유료 서비스(멤버십)는 유사투자자문업 신고가 수리된 뒤에 시작합니다. 신고 수리와 결제 서비스 준비가 아직 완료되지 않아 시행일을 연기합니다."));
+  ok("시행일 전날까지는 현행 약관 · 무료", hasP(ko, "2027년 1월 31일까지는 현행 이용약관과 개인정보 처리방침이 적용되며, 서비스는 지금과 같이 무료로 제공합니다."));
+  ok("주요 내용 제목 · 내용은 그대로", hasP(ko, "개정 주요 내용") && hasP(ko, "개정 내용은 2026년 11월 30일에 공지한 내용과 같으며, 시행일만 바뀝니다."));
   for (const t of [
     "① 리포트의 실적 분석, 산업 분석, 전망, 밸류에이션 해설, 강세·약세 요인, 리스크 요인, 다음 체크포인트, 종합 의견은 멤버십(월 14,900원, 부가가치세 포함) 회원에게 제공합니다. 리포트의 개요, 사업 구조, 실적 추이, 참고 출처와 업종 분석, 모닝브리핑은 계속 무료로 제공합니다.",
     "② 멤버십은 신용·체크카드 또는 계좌 자동이체 월 정기결제이며 언제든지 해지할 수 있습니다. 결제일부터 7일 이내에는 이용한 날의 이용료만 빼고 환불하며(유료 영역을 열람하지 않으셨다면 전액), 7일이 지난 뒤에는 이용한 날의 이용료와 결제금액의 10%를 빼고 환불합니다.",
@@ -131,18 +138,20 @@ section("③ send — 글 · 발송 기록 · 동의 이력 · 속도");
     "④ 개인정보 처리방침에 구독 결제와 환불에 필요한 결제 정보, 유료 영역 열람 기록의 처리와 결제대행업체에 대한 결제 처리 위탁을 추가합니다.",
     "기존 회원께서 시행일에 자동으로 결제되는 금액은 없습니다. 멤버십은 직접 구독을 신청하시는 경우에만 이용료가 청구됩니다.",
     "개정 약관에 동의하지 않으시면 시행일 전까지 설정 화면에서 회원 탈퇴를 하실 수 있습니다. 시행일까지 거부 의사를 표시하지 않으시면 개정 약관에 동의하신 것으로 봅니다(현행 이용약관 제3조).",
-    "유사투자자문업 신고 수리 등 준비 사정으로 시행일이 늦어지는 경우 다시 안내드립니다.",
+    "유사투자자문업 신고 수리 등 준비 사정으로 시행일을 다시 연기하는 경우에는 다시 안내드립니다.",
   ]) ok(`본문 — ${t.slice(0, 18)}…`, hasP(ko, t));
-  ok("단추 '개정 내용 자세히 보기' → 공지 페이지", ko.includes('href="https://kosai.kr/Notice.html"') && ko.includes(">개정 내용 자세히 보기</a>"));
+  ok("단추 '연기 안내 자세히 보기' → 연기 공지 페이지", ko.includes('href="https://kosai.kr/Notice-delay.html"') && ko.includes(">연기 안내 자세히 보기</a>"));
+  ok("맺음 — 약관 제3조의 개별 통지 · 광고 아님", hasP(ko, "본 메일은 이용약관 제3조에 따라 회원님께 개별 통지하는 약관 개정 시행일 연기 안내이며, 광고성 정보가 아닙니다."));
   ok("꼬리 — 문의 · 사업자 표시", hasP(ko, "문의: hello@kosai.kr") &&
      ko.includes("상호 코사이 · 대표 임범준 · 사업자등록번호 380-25-02019 · 서울시 양천구 목동동로12길 50, 동성빌딩 4층 459호 · hello@kosai.kr"));
   ok("광고가 아니라 수신거부 줄이 없다", !/수신거부|unsubscribe/i.test(ko));
   const en = (mailsTo("gamma@example.com")[0] || {}).html || "";
-  ok("영어 — 한글 없음 · 공지 링크 · 단추", en && !HANGUL.test(en) && en.includes('href="https://kosai.kr/Notice.html"') &&
-     en.includes(">Read the full changes</a>"), (en.match(/.{20}[가-힣].{20}/) || [""])[0]);
+  ok("영어 — 한글 없음 · 연기 공지 링크 · 단추", en && !HANGUL.test(en) && en.includes('href="https://kosai.kr/Notice-delay.html"') &&
+     en.includes(">Read the full notice</a>"), (en.match(/.{20}[가-힣].{20}/) || [""])[0]);
+  eq("영어 — 변경 전후 시행일", rows(en), [["Previous effective date", "January 1, 2027"], ["New effective date", "February 1, 2027"]]);
   ok("영어 — 신고 수리 뒤 시작 · 개정 약관 제16조의 고지", hasP(en, "The paid service will start after our report as a quasi-investment advisory business is accepted.") &&
      hasP(en, "Article 16 of the revised Terms states that KOSAI is a quasi-investment advisory business"));
-  ok("영어 — 시행일 · 금액 · 7일 · 10% 가 같은 값", hasP(en, "January 1, 2027") && hasP(en, "KRW 14,900") &&
+  ok("영어 — 시행일 · 금액 · 7일 · 10% 가 같은 값", hasP(en, "Until January 31, 2027") && hasP(en, "KRW 14,900") &&
      hasP(en, "Within 7 days of the billing date") && hasP(en, "10% of the amount paid"));
 
   eq("발송 기록 — 계정마다 '보냄'(같은 주소의 둘째 계정은 sharedAddress)", ["a1", "a2", "a3", "a5"].map((u) =>
@@ -154,10 +163,32 @@ section("③ send — 글 · 발송 기록 · 동의 이력 · 속도");
       ["a5", "beta@example.com", VER, "ko"]]);
   const keys = S.mails.map((m) => m.idem || "");
   ok("요청 이름 — 주소마다 다르고 '판/주소 지문/확정 실패 횟수' 꼴", new Set(keys).size === 3 &&
-     keys.every((k) => /^terms-notice\/2027-01-01\/[0-9a-f]{32}\/0$/.test(k)), keys.join(" "));
+     keys.every((k) => /^terms-notice\/2027-02-01\/[0-9a-f]{32}\/0$/.test(k)), keys.join(" "));
   ok("  요청 이름에 주소 · 회원 번호가 들어가지 않는다(주소의 지문만)", keys.every((k) => !/@|example|\/a[1-9]\//.test(k)));
   eq("한 통마다 쉰다(600ms · 세 통이면 두 번)", slept, [600, 600]);
   ok("돌려주는 값에 주소 · 회원 번호가 없다", noPII(r), JSON.stringify(r));
+}
+
+/* ── ③-2 ── */
+section("③-2 시행일 연기 — 12월 1일 판을 받은 회원도 연기 안내를 받는다");
+{
+  seedMembers();
+  for (const u of ["a1", "a2", "a3", "a5"]) store.set(`termsNotices/${OLD}_${u}`, { uid: u, version: OLD, status: "sent", lang: u === "a3" ? "en" : "ko" });
+  eq("지금 판 · 앞서 알린 판", [fns.kosTools.termsVersion, [...(fns.kosTools.termsNoticed || [])]], [VER, [OLD]]);
+  const c = await run({ mode: "count" });
+  eq("12월 1일 판의 기록은 '이미 보냄'으로 세지 않는다", [c.alreadySent, c.remaining], [0, 3]);
+  const r = await run({ mode: "send" });
+  eq("모두 다시 받는다(주소마다 한 통)", [r.sent, S.mails.map((m) => m.to).sort()], [3, ["alpha@example.com", "beta@example.com", "gamma@example.com"]]);
+  eq("12월 1일 판의 기록은 그대로", ["a1", "a2", "a3", "a5"].map((u) => (store.get(`termsNotices/${OLD}_${u}`) || {}).status), ["sent", "sent", "sent", "sent"]);
+  eq("새 판의 기록", ["a1", "a2", "a3", "a5"].map((u) => (notice(u) || {}).version), [VER, VER, VER, VER]);
+  /* 글이 연기 공지 원문(scripts/content/notice-delay.src.html)과 같은 말인가 — 한쪽만 고치면 걸린다 */
+  const src = readFileSync(join(ROOT, "scripts/content/notice-delay.src.html"), "utf8").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const ko = (mailsTo("alpha@example.com")[0] || {}).html || "";
+  for (const s of ["유료 서비스(멤버십)는 유사투자자문업 신고가 수리된 뒤에 시작합니다. 신고 수리와 결제 서비스 준비가 아직 완료되지 않아 시행일을 연기합니다.",
+                   "2027년 1월 31일까지는 현행 이용약관과 개인정보 처리방침이 적용되며, 서비스는 지금과 같이 무료로 제공합니다.",
+                   "개정 내용은 2026년 11월 30일에 공지한 내용과 같으며, 시행일만 바뀝니다."])
+    ok(`연기 공지 원문과 같은 문장 — ${s.slice(0, 16)}…`, src.includes(s) && hasP(ko, s));
+  ok("연기 공지 원문의 공고일 줄이 새 시행일", /시행일 2027년 2월 1일/.test(src) && /변경 전 시행일: 2027년 1월 1일/.test(src));
 }
 
 /* ── ④ ── */
@@ -270,12 +301,12 @@ async function script(env, opt = {}) {
   const code = await SCRIPT.main({ env: { NOTICE_GAP_MS: "0", ...env }, out: (s) => lines.push(String(s)), ...opt });
   return { code, lines, text: lines.join("\n") };
 }
-const clean = (t) => !/@|\ba[1-9]\b|uid_secret|termsNotices\/2027-01-01_/.test(t);
+const clean = (t) => !/@|\ba[1-9]\b|uid_secret|termsNotices\/\d{4}-\d{2}-\d{2}_/.test(t);
 {
   seedMembers();
   const c = await script({ MODE: "count" });
   eq("count — 끝 코드 0", c.code, 0);
-  ok("  숫자를 찍는다(작업 파일이 잠근다)", /보낼 주소 3곳/.test(c.text) && /남음 3곳/.test(c.text) && /2026-12-02/.test(c.text), c.text);
+  ok("  숫자를 찍는다(작업 파일이 잠근다)", /보낼 주소 3곳/.test(c.text) && /남음 3곳/.test(c.text) && /2027-01-02/.test(c.text), c.text);
   ok("  주소 · 회원 번호가 없다", clean(c.text), c.text);
   const n = await script({ MODE: "send" });
   eq("send — 확인 문구가 없으면 2 · 아무에게도 보내지 않는다", [n.code, S.mails.length], [2, 0]);
