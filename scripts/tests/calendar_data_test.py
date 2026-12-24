@@ -55,7 +55,10 @@ def fake(pages):
 
 # ── 가짜 FRED 응답 ───────────────────────────────────────────────
 # bls.gov 는 통째로 403 이라(러너 IP 차단) FRED API 로 갈아탔다.
-def fred_json(n=12, year=2026):
+def fred_json(n=12, year=None):
+    # 해는 내년으로 둔다 — 함수는 오늘보다 뒤의 일정이 있어야 건강하다고 본다(fred 의 ahead). 2026 으로 박아 두었더니
+    # 그해 마지막 발표일(12월 22일)이 지나자 '건강 ok' 가 날마다 실패했다(2026-12-24 확인).
+    year = year or datetime.date.today().year + 1
     rows = []
     for m in range(1, n + 1):
         rows.append({"release_id": 10, "release_name": "Consumer Price Index",
@@ -107,7 +110,7 @@ ok("이름이 긴 발표(수출입물가·소매판매·JOLTS)는 부분일치�
    len(rows3) == 3, str([r["title"] for r in rows3]))
 C._get = fake({"stlouisfed.org": fred_json()})
 ok("건강 ok", h["ok"] and h["found"] == 24, json.dumps(h, ensure_ascii=False))
-ok("날짜가 제대로 들어간다", any(r["date"] == "2026-01-11" for r in rows),
+ok("날짜가 제대로 들어간다", any(r["date"] == f"{datetime.date.today().year + 1}-01-11" for r in rows),
    str(sorted(r["date"] for r in rows)[:3]))
 ok("원래 발표 이름을 남긴다", any("Consumer Price Index" in r["detail"] for r in rows))
 
