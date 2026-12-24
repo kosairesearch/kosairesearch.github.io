@@ -30,10 +30,16 @@ const CAP_PUBLIC = 20, CAP_ADMIN = 2, CAP_SCHEDULE = 1;
    한쪽만 올리면 같은 날 가입한 사람이 서로 다른 판으로 기록된다. */
 const CONSENT_VERSION = "2026-08-20";
 
-/* 유료 시행안 약관의 판 — 2027년 1월 1일 시행(금융감독원에 낸 유사투자자문업 신고 서류의 이용약관과 같은 판).
+/* 유료 시행안 약관의 판 — 2027년 2월 1일 시행(금융감독원에 낸 유사투자자문업 신고 서류의 이용약관과 같은 판).
    결제 화면에서 받은 동의 기록(confirmBilling)과 약관 개정 개별 통지 메일(runTermsNotice)이 이 판으로 적는다.
-   시행일을 미루거나 약관을 다시 고치면 같이 고친다 — 통지 메일의 시행일 글자도 이 값에서 만든다. */
-const TERMS_VERSION = "2027-01-01";
+   시행일을 미루거나 약관을 다시 고치면 같이 고친다 — 통지 메일의 시행일 글자도 이 값에서 만든다.
+   2026-12-24 처음 공지한 2027년 1월 1일에서 연기했다(사장 "유료화 일정은 2월 1일로 미뤄보자"). 앞서 알린 판은 TERMS_NOTICED 에
+   남긴다 — 그 판의 개별 통지 기록(termsNotices/{판}_{회원 번호})이 남아 있고, 통지 메일은 '시행일 연기 안내'가 된다. 다시 미루면 지금 판을
+   TERMS_NOTICED 끝에 더하고 이 값을 새 시행일로 고친다. TERMS_POSTED 는 처음 공지한 날(scripts/content/notice.src.html 의 공고일)이다.
+   staging/tests/same-legal.test.mjs 가 세 값을 공지 원문과 견준다. */
+const TERMS_VERSION = "2027-02-01";
+const TERMS_NOTICED = Object.freeze(["2027-01-01"]);
+const TERMS_POSTED = "2026-11-30";
 
 /* ── 결제 메일 꼬리의 사업자 표시 ─────────────────────────────────
    계약 내용 안내 메일(전자상거래법 제13조제2항)과 약관 개정 통지 메일 꼬리에 싣는다. 전자상거래법 제10조(사업자의
@@ -1865,15 +1871,23 @@ function billingMail(kind, lang, d){
 }
 
 /* 약관 개정 개별 통지 메일(약관 제3조제2항 — 불리하거나 중대한 변경은 적용일 30일 전부터 공지하고 전자우편으로 개별 통지).
-   글은 2026-11-24 사장에게 보고한 통지문 그대로다. 시행일 · 이용료 · 7일 · 10% 는 상수에서 만든다 — 상수와 글이 어긋나지
-   않게. 광고가 아니므로 수신거부 줄을 싣지 않고, 맺음말에 그 사실을 적는다(동의 안내 메일과 같은 까닭). 사업자 표시를 꼬리에
-   달되 법정 표시 두 문장은 본문 ③ 에 이미 있어 꼬리에 되풀이하지 않는다. */
+   글은 2026-11-24 사장에게 보고한 통지문 그대로다(2026-12-01 이메일이 있는 회원 전원에게 보냈다). 시행일 · 이용료 · 7일 · 10% 는 상수에서
+   만든다 — 상수와 글이 어긋나지 않게. 광고가 아니므로 수신거부 줄을 싣지 않고, 맺음말에 그 사실을 적는다(동의 안내 메일과 같은 까닭).
+   사업자 표시를 꼬리에 달되 법정 표시 두 문장은 본문 ③ 에 이미 있어 꼬리에 되풀이하지 않는다.
+
+   시행일을 연기했으면(TERMS_NOTICED 에 앞서 알린 판이 있으면) '시행일 연기 안내'로 쓴다(2026-12-24 — 2027-01-01 → 2027-02-01). 앞머리 ·
+   연기 사유는 연기 공지(scripts/content/notice-delay.src.html)와 같은 말이고, 주요 내용 ①~④ 와 맺음 세 문단을 그대로 다시 싣는다 —
+   12월 1일 통지 뒤에 가입한 회원은 개정 안내를 받지 못했으므로, 이 한 통으로 모든 회원이 개정 내용을 개별 통지로 받는다. 단추는 연기
+   공지로 간다. */
 function termsNoticeMail(lang){
   const en = lang === "en";
   const L = en ? "en" : "ko";
-  const [y, m, dd] = TERMS_VERSION.split("-").map(Number);
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const day = en ? `${MONTHS[m - 1]} ${dd}, ${y}` : `${y}년 ${m}월 ${dd}일`;
+  const fmt = (v) => { const [y, m, dd] = v.split("-").map(Number); return en ? `${MONTHS[m - 1]} ${dd}, ${y}` : `${y}년 ${m}월 ${dd}일`; };
+  const day = fmt(TERMS_VERSION);
+  const prev = TERMS_NOTICED.length ? fmt(TERMS_NOTICED[TERMS_NOTICED.length - 1]) : null;
+  const posted = fmt(TERMS_POSTED);
+  const until = fmt(new Date(Date.parse(TERMS_VERSION + "T00:00:00Z") - 86400000).toISOString().slice(0, 10));
   const price = mailWon(PRICE[PLAN_ID], L);
   const items = en ? [
     `① The earnings analysis, industry analysis, outlook, valuation commentary, bull and bear factors, risk factors, next checkpoints and overall view in our reports will be provided to Membership subscribers (${price} a month, VAT included). The report overview, business structure, earnings trend and sources, as well as our industry analysis and Morning Brief, remain free.`,
@@ -1893,12 +1907,45 @@ function termsNoticeMail(lang){
   const tail = en ? [
     "No existing member will be charged automatically on the effective date. Membership fees are charged only if you subscribe yourself.",
     "If you do not agree to the revised Terms, you may close your account in Settings before the effective date. If you do not express an objection by the effective date, you will be deemed to have agreed to the revised Terms (Article 3 of the current Terms of Service).",
-    "If the effective date is postponed for reasons such as the timing of the acceptance of our quasi-investment advisory business report, we will notify you again.",
+    prev ? "If the effective date is postponed again for reasons such as the timing of the acceptance of our quasi-investment advisory business report, we will notify you again."
+         : "If the effective date is postponed for reasons such as the timing of the acceptance of our quasi-investment advisory business report, we will notify you again.",
   ] : [
     "기존 회원께서 시행일에 자동으로 결제되는 금액은 없습니다. 멤버십은 직접 구독을 신청하시는 경우에만 이용료가 청구됩니다.",
     "개정 약관에 동의하지 않으시면 시행일 전까지 설정 화면에서 회원 탈퇴를 하실 수 있습니다. 시행일까지 거부 의사를 표시하지 않으시면 개정 약관에 동의하신 것으로 봅니다(현행 이용약관 제3조).",
-    "유사투자자문업 신고 수리 등 준비 사정으로 시행일이 늦어지는 경우 다시 안내드립니다.",
+    prev ? "유사투자자문업 신고 수리 등 준비 사정으로 시행일을 다시 연기하는 경우에는 다시 안내드립니다."
+         : "유사투자자문업 신고 수리 등 준비 사정으로 시행일이 늦어지는 경우 다시 안내드립니다.",
   ];
+  const legal = bizHtml(L, false);
+  if (prev) {
+    return {
+      subject: en ? `[KOSAI] Changes to our Terms of Service and Privacy Policy postponed to ${day}`
+                  : `[KOSAI] 이용약관 및 개인정보 처리방침 개정 시행일 연기 안내(${day} 시행)`,
+      html: mailLayout({
+        lang: L,
+        heading: en ? "Postponement of the effective date of changes to our Terms of Service and Privacy Policy"
+                    : "이용약관 및 개인정보 처리방침 개정 시행일 연기 안내",
+        intro: esc(en
+          ? `Thank you for using KOSAI. We are writing to let you know that the effective date of the changes to our Terms of Service and Privacy Policy announced on ${posted} has been postponed from ${prev} to ${day}.`
+          : `KOSAI를 이용해 주셔서 감사합니다. ${posted}에 공지한 이용약관 및 개인정보 처리방침 개정의 시행일을 ${prev}에서 ${day}로 연기하여 안내드립니다.`),
+        body: mailRows(en ? [["Previous effective date", prev], ["New effective date", day]] : [["변경 전 시행일", prev], ["변경 후 시행일", day]]) +
+          mailH2(en ? "Reason for the postponement" : "연기 사유") +
+          mailP(en ? "The paid service (Membership) will start after our report as a quasi-investment advisory business is accepted. As the acceptance of the report and the preparation of the payment service have not yet been completed, we are postponing the effective date."
+                   : "유료 서비스(멤버십)는 유사투자자문업 신고가 수리된 뒤에 시작합니다. 신고 수리와 결제 서비스 준비가 아직 완료되지 않아 시행일을 연기합니다.") +
+          mailP(en ? `Until ${until}, the current Terms of Service and Privacy Policy apply, and the Service remains free of charge as it is now.`
+                   : `${until}까지는 현행 이용약관과 개인정보 처리방침이 적용되며, 서비스는 지금과 같이 무료로 제공합니다.`) +
+          mailH2(en ? "Key changes" : "개정 주요 내용") +
+          mailP(en ? `The changes are the same as those announced on ${posted}; only the effective date has changed.`
+                   : `개정 내용은 ${posted}에 공지한 내용과 같으며, 시행일만 바뀝니다.`) +
+          items.map(mailP).join("") + tail.map(mailP).join(""),
+        btnText: en ? "Read the full notice" : "연기 안내 자세히 보기",
+        link: SITE_URL + "/Notice-delay.html",
+        outro: en
+          ? "This is an individual notice of the postponement of changes to our Terms under Article 3 of the Terms of Service, not a commercial advertisement. Contact: hello@kosai.kr"
+          : "본 메일은 이용약관 제3조에 따라 회원님께 개별 통지하는 약관 개정 시행일 연기 안내이며, 광고성 정보가 아닙니다. 문의: hello@kosai.kr",
+        legal,
+      }),
+    };
+  }
   return {
     subject: en ? `[KOSAI] Changes to our Terms of Service and Privacy Policy (effective ${day})`
                 : `[KOSAI] 이용약관 및 개인정보 처리방침 개정 안내(${day} 시행)`,
@@ -1915,7 +1962,7 @@ function termsNoticeMail(lang){
       outro: en
         ? "This is an individual notice of changes to our Terms under Article 3 of the Terms of Service, not a commercial advertisement. Contact: hello@kosai.kr"
         : "본 메일은 이용약관 제3조에 따라 회원님께 개별 통지하는 약관 개정 안내이며, 광고성 정보가 아닙니다. 문의: hello@kosai.kr",
-      legal: bizHtml(L, false),
+      legal,
     }),
   };
 }
@@ -2769,7 +2816,10 @@ exports.deleteAccount = onCall(
   } catch (e) { console.warn("[delete] consentEvents", e && e.message); }
   /* 약관 개정 통지의 발송 기록(termsNotices · runTermsNotice). 같은 회원 번호로 다시 가입한 카카오 · 네이버 회원이
      '이미 보냄'으로 걸러지지 않게 지운다. 보냈다는 증빙(consentEvents 의 terms_notice)은 위에서 함께 지웠다. */
-  try { await db.doc(`termsNotices/${TERMS_VERSION}_${uid}`).delete(); } catch (e) { console.warn("[delete] termsNotice", e && e.message); }
+  /* 판마다 따로 남는다 — 앞서 알린 판(TERMS_NOTICED · 2026-12-01 개정 안내)과 지금 판(시행일 연기 안내)을 모두 지운다. */
+  for (const v of [...TERMS_NOTICED, TERMS_VERSION]) {
+    try { await db.doc(`termsNotices/${v}_${uid}`).delete(); } catch (e) { console.warn("[delete] termsNotice", e && e.message); }
+  }
   /* 카카오 연결을 먼저 끊는다. 우리 계정을 지우고 나서 하면, 중간에
      실패했을 때 어느 쪽이 남았는지 알기 어려워진다.
 
@@ -5257,8 +5307,10 @@ exports.purgeUnconsented = onSchedule(
 );
 
 /* ── 약관 개정 개별 통지(이용약관 제3조제2항) ─────────────────────────
-   불리하거나 중대한 변경은 적용일 30일 전부터 공지하고 전자우편으로 개별 통지한다(현행 약관 제3조). 2027년 1월 1일 유료
-   시행안은 그 변경이라, 시행일 30일 전(2026년 12월 2일)까지 회원 전원에게 보낸다. 글은 위 termsNoticeMail.
+   불리하거나 중대한 변경은 적용일 30일 전부터 공지하고 전자우편으로 개별 통지한다(현행 약관 제3조). 유료 시행안은 그
+   변경이라, 처음 정한 시행일(2027년 1월 1일)의 30일 전인 2026년 12월 1일에 회원 전원에게 보냈다. 2026-12-24 시행일을 2027년 2월 1일로
+   미뤄, 연기 안내(주요 내용을 다시 싣는다)를 새 판(TERMS_VERSION)으로 다시 회원 전원에게 보낸다 — 발송 기록이 판마다 따로라
+   12월 1일에 받은 회원도 받는다. 새 시행일의 30일 전(2027년 1월 2일)까지 보낸다. 글은 위 termsNoticeMail.
 
    손으로 돌리는 작업(.github/workflows/terms_notice_mail.yml · scripts/send_terms_notice.cjs)이 이 함수를 부른다. 배포하는
    함수가 아니고(아래 kosTools — 내보내기 목록에 보이지 않게 붙인다) 예약도 없다. 사장 승인 뒤 사람이 돌린다.
@@ -5472,7 +5524,7 @@ Object.defineProperty(module.exports, "kosTools", {
   value: Object.freeze({
     termsNotice: Object.freeze({ run: runTermsNotice, mail: termsNoticeMail, targets: termsNoticeTargets,
                                  deadline: noticeDeadline, limit: NOTICE_LIMIT }),
-    billingMail, refundNotice: REFUND_NOTICE, termsVersion: TERMS_VERSION,
+    billingMail, refundNotice: REFUND_NOTICE, termsVersion: TERMS_VERSION, termsNoticed: TERMS_NOTICED,
     readsCutoffDay, purgeOldReads,
   }),
 });

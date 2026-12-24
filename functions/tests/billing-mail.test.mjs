@@ -1,7 +1,7 @@
 /* ============================================================
    결제 · 환불 안내 메일 · 결제 화면 동의 기록 · 결제 수단 정보 삭제 · 열람 기록 1년 파기 (2026-11-25)
 
-   유료 시행안 약관(2027-01-01 시행 · 금융감독원에 낸 신고 서류의 이용약관) 제9조 · 제11조와 개인정보 처리방침
+   유료 시행안 약관(2027-02-01 시행 — 처음 공지는 2027-01-01 · 금융감독원에 낸 신고 서류의 이용약관) 제9조 · 제11조와 개인정보 처리방침
    유료판이 약속한 것이 서버에 있는지 진짜 함수(lib/paid-harness.mjs)로 본다.
 
      ① 환불 안내 글 — 서버 사본(REFUND_NOTICE)이 결제 화면의 원본(staging/payment-config.js)과 글자 하나까지 같다
@@ -254,11 +254,11 @@ async function firstPay(data = {}, { email = MAIL } = {}) {
   const s = sub() || {};
   const c = s.consent || {};
   eq("구독 문서의 동의 기록 — 판 · 항목(모르는 항목은 버림) · 연령 확인", [c.version, c.items, c.adultConfirmed],
-     ["2027-01-01", ALL, true]);
+     ["2027-02-01", ALL, true]);
   ok("  동의 시각은 서버 시각", c.at && c.at.toMillis && c.at.toMillis() === START);
   const p = payments()[0] || {};
   eq("첫 결제 기록(5년 보관)에도 같은 동의 기록", [p.consent && p.consent.version, p.consent && p.consent.items,
-     p.consent && p.consent.adultConfirmed], ["2027-01-01", ALL, true]);
+     p.consent && p.consent.adultConfirmed], ["2027-02-01", ALL, true]);
   eq("회원의 메일 말을 구독 문서에 적는다", s.mailLang, "ko");
   const rec = mailRecs();
   eq("보낸 기록(billingMails) — 종류 · 성공", rec.map((x) => [x.uid, x.kind, x.ok, x.error]), [[UID, "new", true, null]]);
@@ -272,7 +272,7 @@ async function firstPay(data = {}, { email = MAIL } = {}) {
 {
   await firstPay({});
   const c = (sub() || {}).consent || {};
-  eq("항목을 보내지 않은 옛 화면 — 받지 않은 동의를 적지 않는다", [c.version, c.items, c.adultConfirmed], ["2027-01-01", [], false]);
+  eq("항목을 보내지 않은 옛 화면 — 받지 않은 동의를 적지 않는다", [c.version, c.items, c.adultConfirmed], ["2027-02-01", [], false]);
   eq("  말을 모르면 한국어", (sub() || {}).mailLang, "ko");
   eq("  안내 메일은 보낸다", memberMails().length, 1);
 }
@@ -446,14 +446,15 @@ section("⑦ 환불 · 해지 · 탈퇴 — 환불 안내와 결제 수단 정�
 }
 {
   begin();
-  store.set(`termsNotices/2027-01-01_${UID}`, { uid: UID, status: "sent" });
+  store.set(`termsNotices/2027-01-01_${UID}`, { uid: UID, status: "sent" });   // 2026-12-01 개정 안내의 판
+  store.set(`termsNotices/2027-02-01_${UID}`, { uid: UID, status: "sent" });   // 시행일 연기 안내의 판(2026-12-24)
   clock.set(day(3));
   const r = await call("deleteAccount", { lang: "ko" });
   eq("회원 탈퇴 — 14,900원을 돌려주고 탈퇴", r.data && r.data.refunded, 14900);
   eq("  주소를 지우기 전에 환불 안내를 보낸다", memberMails().map((m) => m.subject), ["[KOSAI] 환불 처리 안내"]);
   ok("  탈퇴 안내 · 누를 단추 없음", hasText(lastMail().html, "회원 탈퇴 신청에 따라") && !lastMail().html.includes("Settings.html"));
   ok("  계정은 지워졌다", S.deletedUsers.includes(UID));
-  ok("  약관 개정 통지의 발송 기록도 지운다", !store.has(`termsNotices/2027-01-01_${UID}`));
+  ok("  약관 개정 통지의 발송 기록도 지운다 — 앞서 알린 판과 지금 판 모두", !store.has(`termsNotices/2027-01-01_${UID}`) && !store.has(`termsNotices/2027-02-01_${UID}`));
   ok("  메일 보낸 기록(billingMails)은 남긴다 — 계약 안내를 보냈다는 기록", mailRecs().some((x) => x.kind === "refund" && x.ok));
 }
 {

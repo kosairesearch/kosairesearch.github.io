@@ -53,12 +53,13 @@ window.kosInd=function(box,axis,sel){
 
 MODE = 'preview'   # set_mode() 로 바꾼다
 
-# ── 유료화(2027-01-01 시행) 스위치 — 실사이트에만 듣는다. 스테이징은 늘 '시행 뒤' 모습이다 ──────────────────────────────
+# ── 유료화(2027-02-01 시행 — 처음 공지는 2027-01-01, 2026-12-24 연기) 스위치 — 실사이트에만 듣는다. 스테이징은 늘 '시행 뒤' 모습이다 ──────────────────────────────
 # NOTICE_LIVE  약관 · 방침 개정 공지(Notice.html · Terms-2027.html · Privacy-2027.html · 약관 화면 안내 상자 · 꼬리 '약관 개정 안내')를
 #              실사이트에 싣는다. 사장 승인 뒤 켠다(시행 30일 전 — 2026년 12월 2일까지). 회원 개별 통지 메일과 같은 날.
 # SIMIL_LIVE   유사투자자문업자 법정 표시(꼬리 문구 · 회사 소개 문장 — 자본시장법 제101조의3). 금융감독원 파인 신고현황에 게시된 날(= 수리 · 별도 통지 없음) 켠다.
-# PAID_LIVE    시행일(2027-01-01)에 실사이트 Terms.html · Privacy.html 을 유료판 원문으로 바꾼다.
-# 날짜를 미루면 켜지 말고 공지를 '시행일 연기'로 고친다(CLAUDE.md '유료화를 시작할 때' 날짜 규칙).
+# PAID_LIVE    시행일(2027-02-01)에 실사이트 Terms.html · Privacy.html 을 유료판 원문으로 바꾼다.
+# 날짜를 미루면 켜지 말고 공지를 '시행일 연기'로 고친다(CLAUDE.md '유료화를 시작할 때' 날짜 규칙). 2026-12-24 에 한 번 미뤘다 —
+#              처음 공지(Notice.html)는 그대로 두고 연기 공지(Notice-delay.html · build_legal_comp 'delay')를 더했다.
 NOTICE_LIVE = True
 SIMIL_LIVE = False
 PAID_LIVE = False
@@ -107,8 +108,9 @@ LIVE_SEO = {
     'Terms.html': ('KOSAI 서비스 이용에 관한 기본적인 사항을 규정합니다.', None),
     'Privacy.html': ('KOSAI는 이용자의 개인정보를 소중히 여기며, 관련 법령을 준수합니다.', None),
     'Notice.html': ('2027년 1월 1일부터 유료 서비스(멤버십)를 도입함에 따라 이용약관과 개인정보 처리방침을 개정합니다.', None),
-    'Terms-2027.html': ('2027년 1월 1일부터 시행하는 개정 이용약관입니다.', None),
-    'Privacy-2027.html': ('2027년 1월 1일부터 시행하는 개정 개인정보 처리방침입니다.', None),
+    'Notice-delay.html': ('2026년 11월 30일에 공지한 이용약관 및 개인정보 처리방침 개정의 시행일을 2027년 2월 1일로 연기합니다.', None),
+    'Terms-2027.html': ('2027년 2월 1일부터 시행하는 개정 이용약관입니다.', None),
+    'Privacy-2027.html': ('2027년 2월 1일부터 시행하는 개정 개인정보 처리방침입니다.', None),
     'Notice-access.html': ('2026년 12월 3일부터 리포트의 실적 분석부터 종합 의견까지를 로그인한 회원에게 제공합니다.', None),
     'Login.html': ('KOSAI 계정으로 로그인하시면 관심종목과 리포트를 이어서 보실 수 있습니다.', None),
     'Signup.html': (SIGNUP_SUB_GATE if (ACCESS_NOTICE and ACCESS_GATE) else SIGNUP_SUB, None),
@@ -312,12 +314,12 @@ LIVE2PREVIEW = {'/': '/preview/home.html', '/Home.html': '/preview/home.html', '
                 '/Watchlist.html': '/preview/watchlist.html', '/brief.html': '/preview/brief.html', '/About.html': '/preview/about.html', '/Contact.html': '/preview/contact.html',
                 '/Feedback.html': '/preview/feedback.html', '/Terms.html': '/preview/terms.html', '/Privacy.html': '/preview/privacy.html', '/Login.html': '/preview/login.html',
                 '/Signup.html': '/preview/signup.html', '/Settings.html': '/preview/settings.html', '/Consent.html': '/preview/consent.html', '/auth-action.html': '/preview/auth-action.html',
-                '/Notice.html': '/preview/notice.html'}
+                '/Notice.html': '/preview/notice.html', '/Notice-delay.html': '/preview/notice-delay.html'}
 LIVE2STAGING = {'/': './', '/Home.html': 'Home.html', '/Reports.html': 'Reports.html', '/industry.html': 'industry.html', '/Watchlist.html': 'Watchlist.html',
                 '/brief.html': 'brief.html', '/pricing.html': 'pricing.html', '/checkout.html': 'checkout.html', '/billing.html': 'billing.html', '/About.html': 'About.html',
                 '/Contact.html': 'Contact.html', '/Feedback.html': 'Feedback.html', '/Terms.html': 'Terms.html', '/Privacy.html': 'Privacy.html', '/Login.html': 'Login.html',
                 '/Signup.html': 'Signup.html', '/Settings.html': 'Settings.html', '/Consent.html': 'Consent.html', '/auth-action.html': 'auth-action.html', '/stock.html': 'stock.html',
-                '/Notice.html': 'Notice.html', '/Terms-2027.html': 'Terms.html', '/Privacy-2027.html': 'Privacy.html'}
+                '/Notice.html': 'Notice.html', '/Notice-delay.html': 'Notice-delay.html', '/Terms-2027.html': 'Terms.html', '/Privacy-2027.html': 'Privacy.html'}
 # 시안 안에서 쓴 /preview/… 주소 → 스테이징 이름 (finish 가 바꾼다)
 PREVIEW2STAGING = {v: LIVE2STAGING[k] for k, v in LIVE2PREVIEW.items() if k in LIVE2STAGING}
 
@@ -329,7 +331,7 @@ PAGE_SCRIPTS = {
     'pricing.html': ['auth-state.js'], 'checkout.html': ['checkout.js', 'auth-state.js'], 'Login.html': ['auth-state.js'], 'Signup.html': ['auth-state.js'],
     'Contact.html': ['auth-state.js', 'submit-form.js'], 'Feedback.html': ['auth-state.js', 'submit-form.js'],
     'About.html': ['auth-state.js'], 'Privacy.html': ['auth-state.js'], 'Terms.html': ['auth-state.js'], 'brief.html': ['auth-state.js'],
-    'Notice.html': ['auth-state.js'], 'Terms-2027.html': ['auth-state.js'], 'Privacy-2027.html': ['auth-state.js'], 'Notice-access.html': ['auth-state.js'],
+    'Notice.html': ['auth-state.js'], 'Notice-delay.html': ['auth-state.js'], 'Terms-2027.html': ['auth-state.js'], 'Privacy-2027.html': ['auth-state.js'], 'Notice-access.html': ['auth-state.js'],
     'Settings.html': ['auth-state.js'], 'Consent.html': ['auth-state.js'], 'auth-action.html': ['auth-state.js'],
 }
 
