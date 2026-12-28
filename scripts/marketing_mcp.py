@@ -386,7 +386,7 @@ def t_experiment_add(title=None, why=None, action=None, metric=None):
     weeks = _weekly().get("weeks") or []
     if not weeks:
         return "받아 둔 숫자가 없어 시작값을 잡을 수 없습니다. 먼저 refresh 하세요."
-    it, err = X.propose(doc, title, why, metric, action, weeks[-1])
+    it, err = X.propose(doc, title, why, metric, action, weeks[-1], allow_dropped=True)
     if not it:
         return f"올리지 않았습니다 — {err}"
     X.save(doc)

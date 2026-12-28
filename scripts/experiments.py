@@ -95,13 +95,25 @@ def value_of(week, key):
     return week.get(key)
 
 
-def propose(doc, title, why, metric, action, week):
-    """모델이 낸 제안을 대장에 올린다. 같은 제목이 이미 있으면 올리지 않는다."""
+def _same_title(a, b):
+    """제목을 띄어쓰기와 관계없이 견준다 — '리포트 맨 위 3줄 요약' 과 '리포트 맨위 3줄 요약' 은 같은 제안이다."""
+    return "".join(str(a).split()) == "".join(str(b).split())
+
+
+def propose(doc, title, why, metric, action, week, allow_dropped=False):
+    """제안을 대장에 올린다. 같은 제목이 이미 있으면 올리지 않는다.
+
+    모델이 낸 제안(주간 보고)은 같은 제목을 버린 적이 있어도 올리지 않는다 — 버린 exp_18
+    '리포트 맨 위 3줄 요약'(리포트 개요에 요지와 핵심 포인트가 이미 있다)이 2026-12-28 exp_22 로 다시 올라왔다.
+    사람이나 담당이 손으로 올리는 길(--propose · experiment_add)은 allow_dropped=True 로 다시 올릴 수 있다."""
     if metric not in METRICS:
         return None, f"모르는 지표: {metric}"
     live = [x for x in doc["items"] if x["status"] in ("제안됨", "진행중")]
-    if any(x["title"].strip() == title.strip() for x in live):
+    if any(_same_title(x["title"], title) for x in live):
         return None, "같은 제안이 이미 대장에 있다"
+    if not allow_dropped and any(_same_title(x["title"], title)
+                                 for x in doc["items"] if x["status"] == "버림"):
+        return None, "같은 제안을 버린 적이 있다"
     # 번호는 '지금 몇 개냐' 가 아니라 '지금까지 가장 큰 번호' 에서 잇는다.
     # 개수로 매기면 중간에 하나를 지웠을 때 이미 쓴 번호를 다시 내주고,
     # 그러면 보고서에 적어 보낸 exp_3 이 다른 실험을 가리키게 된다.
@@ -232,8 +244,9 @@ def text_for_model(doc, weeks):
     """재료에 실을 대장 요약."""
     live = [x for x in doc.get("items", []) if x["status"] in ("제안됨", "진행중")]
     done = [x for x in doc.get("items", []) if x["status"] == "끝남" and x.get("result")]
+    dropped = [x for x in doc.get("items", []) if x["status"] == "버림"]
     L = ["\n[실험 대장]"]
-    if not live and not done:
+    if not live and not done and not dropped:
         L.append("  아직 비어 있다. 이번 주에 한두 개 제안해라.")
         return "\n".join(L)
     for it in done[-4:]:
@@ -245,6 +258,13 @@ def text_for_model(doc, weeks):
         mark = "진행중" if it["status"] == "진행중" else "아직 실행 안 함"
         L.append(f"  [{mark}] {it['title']}")
         L.append(f"        볼 지표: {it['metricLabel']} (시작값 {it.get('baseValue')})")
+    # 버린 것도 보여 준다 — 안 보여 주면 이미 사이트에 있어 버린 제안을 몇 주 뒤 같은 제목으로 다시 낸다
+    # (2026-12-28 exp_22 = 버린 exp_18). 대장에 올리는 자리(propose)도 같은 제목을 막는다.
+    if dropped:
+        L.append("  [버린 것 — 같은 제안을 다시 하지 마라]")
+        for it in dropped:
+            why = str(it.get("why_dropped") or "").strip()
+            L.append(f"  · {it['title']}" + (f" — {why}" if why else ""))
     L.append("  · 이미 대장에 있는 것과 같은 제안을 또 하지 마라.")
     L.append("  · '끝남' 으로 판정된 것은 결과를 보고서에서 한 번 짚어 줘라.")
     return "\n".join(L)
@@ -329,7 +349,8 @@ def main():
         bad = 0
         for p in items:
             item, err = propose(doc, str(p.get("title", "")), str(p.get("why", "")),
-                                str(p.get("metric", "")), str(p.get("action", "")), week)
+                                str(p.get("metric", "")), str(p.get("action", "")), week,
+                                allow_dropped=True)
             if item:
                 log(f"✅ {item['id']} 제안됨 · {item['title']} · 기준 {item['metricLabel']}={item['baseValue']}")
             else:
