@@ -100,6 +100,11 @@ ok("다시 나열하지 말라고 한다", "다시 나열하지 마라" in t)
 ok("페이지에 갈래를 붙인다", "[계정]" in t and "[콘텐츠]" in t, t[t.find("페이지별"):][:200])
 ok("갈래의 뜻을 알려 준다", "성과가 아니다" in t)
 ok("긴 흐름을 준다", "더 긴 흐름" in t or len(GOOD["weeks"]) < 3)
+# 2026-12-28 보고가 이미 있는 리포트 개요를 '3줄 요약' 으로 다시 제안하고, 주소 직접 갈래를 단골로 읽었다.
+ok("리포트 개요의 요지와 핵심 포인트가 이미 있다고 알려 준다", "01 리포트 개요" in t and "핵심 포인트" in t)
+ok("12월 3일 로그인 잠금과 그 뒤 숫자 읽는 법을 알려 준다",
+   "2026-12-03" in t and "잠금 카드" in t and "가로질러" in t)
+ok("주소 직접 갈래를 단골로 읽지 말라고 한다", "대부분 즐겨찾기가 아니다" in t and "단골" in t)
 
 print("\n⑥ 계정 페이지가 크게 움직이면 경고한다")
 # 8/24주 계정·관리 357 → 8/31주 23. 가입 29건도 같이 빠졌다.
@@ -421,6 +426,22 @@ it, why = X.propose(d0, "ㄱ", "ㄴ", "signUp", "ㄷ", w0)
 eq("제안이 대장에 올라간다", (it["id"], it["baseValue"]), ("exp_1", 6))
 eq("같은 제목은 두 번 안 올라간다", X.propose(d0, "ㄱ", "x", "users", "y", w0)[0], None)
 eq("모르는 지표는 안 올라간다", X.propose(d0, "ㄴ", "x", "몰라", "y", w0)[0], None)
+
+# 버린 제안을 모델이 같은 제목으로 다시 내도 올리지 않는다(2026-12-28 exp_22 = 버린 exp_18).
+dd = {"items": [{"id": "exp_18", "title": "리포트 맨 위 3줄 요약", "status": "버림",
+                 "why_dropped": "리포트 개요에 요지와 핵심 포인트가 이미 있음",
+                 "metric": "users", "metricLabel": "방문자"}]}
+eq("버린 제목은 모델 제안으로 다시 안 올라간다",
+   X.propose(dd, "리포트 맨 위 3줄 요약", "x", "users", "y", w0), (None, "같은 제안을 버린 적이 있다"))
+eq("띄어쓰기만 다른 제목도 같은 제안이다",
+   X.propose(dd, "리포트 맨위 3줄 요약", "x", "users", "y", w0)[0], None)
+it_re, _ = X.propose(dd, "리포트 맨 위 3줄 요약", "x", "users", "y", w0, allow_dropped=True)
+eq("손으로 올리는 길은 버린 제목도 다시 올릴 수 있다", (it_re or {}).get("id"), "exp_19")
+tm = X.text_for_model(dd, [w0])
+ok("모델 재료에 버린 제안을 보여 준다",
+   "[버린 것" in tm and "리포트 맨 위 3줄 요약" in tm and "핵심 포인트가 이미 있음" in tm, tm)
+tm0 = X.text_for_model({"items": [dict(dd["items"][0])]}, [w0])
+ok("버린 것만 있어도 '비어 있다' 고 하지 않는다", "아직 비어 있다" not in tm0, tm0)
 
 d0["items"][0]["status"] = "진행중"
 d0["items"][0]["startedWeek"] = "2026-08-31"
