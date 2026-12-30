@@ -168,15 +168,15 @@
    }
   ],
   "valuation": {
-   "price": 922,
-   "mcap": 0.1779,
-   "shares": 192934184,
-   "total_shares": 193240432,
+   "price": 2995,
+   "mcap": 0.1926,
+   "shares": 64311394,
+   "total_shares": 64413477,
    "wavg_shares": null,
-   "per": 23.641,
-   "eps": 39,
-   "pbr": 0.3694,
-   "bps": 2496,
+   "per": 25.6,
+   "eps": 117,
+   "pbr": 0.4,
+   "bps": 7488,
    "roe_ttm": 1.6,
    "ttm_window": "2025Q4~2026Q3",
    "ttm_np_owner": 7508189880.5091715,
@@ -187,7 +187,14 @@
    "bps_krx": null,
    "basis": "PER·EPS·PBR·BPS 모두 자체 산출(네이버·토스와 동일 방식) · 배당은 DART 공시 주당현금배당금(보완:KRX) ÷ 현재가",
    "dps": 0.0,
-   "div": 0.0
+   "div": 0.0,
+   "shares_patched": {
+    "on": "2026-12-30",
+    "was": 192934184,
+    "now": 64311394,
+    "factor": 3.0,
+    "why": "액면병합·분할·감자 — 배수로 환산"
+   }
   }
  },
  "textRules": 4,
