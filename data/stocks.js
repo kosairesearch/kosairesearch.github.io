@@ -1,6 +1,6 @@
 // KOS ai — 자동 생성 데이터 파일. 직접 수정하지 마세요.
 window.KOS_LIVE_DATA = {
-  "lastUpdated": "2026-12-31 06:02",
+  "lastUpdated": "2026-12-31 06:22",
   "dataDate": "20261230",
   "stocks": [
     {
@@ -43059,7 +43059,7 @@ window.KOS_LIVE_DATA = {
       "name": "칼선",
       "name_en": "KALSUN Co., LTD.",
       "market": "코넥스",
-      "sector": "기타",
+      "sector": "에너지·전력",
       "price": 129400,
       "change": 0.0,
       "volume": 0,
@@ -43067,7 +43067,7 @@ window.KOS_LIVE_DATA = {
       "mcap": 0.022,
       "shares": 170000,
       "categories": [
-        "기타"
+        "에너지·전력"
       ],
       "rank": 2389
     },
