@@ -331,6 +331,27 @@ for name in ("Terms.html", "Privacy.html"):
         check(stray.replace(" ", "") == eff.replace(" ", ""),
               f"{name} 본문의 '…부터 시행' 이 머리와 같음", f"머리 {eff} · 본문 {stray}")
 
+
+# 14) 꼬리 저작권 줄의 해가 올해(한국 시간)인가
+#
+#    2027-01-01 점검에서 모든 페이지 꼬리가 '© 2026 KOSAI' 그대로였다 — 생성기 둘(comp_common · landing)과 404 · 관리자 화면에 해를
+#    글자로 적어 두어 아무도 고치지 않았다. 이제 생성기는 stamp_counts.copy_year()(한국 시간의 올해)를 읽으므로, 해가 바뀌면 여기와
+#    생성기 검사(build_live · build_staging · build_stock_static --check)가 다시 만들라고 알린다. 관리자 화면(Admin.html)은 손으로 고친다.
+#    종목 페이지는 build_stock_static --check 가 틀(꼬리 포함)을 견주므로 여기서는 루트와 스테이징만 읽는다.
+try:
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import stamp_counts as _sc
+    _yr = _sc.copy_year()
+    _stale = []
+    for _p in sorted(ROOT.glob("*.html")) + sorted((ROOT / "staging").glob("*.html")):
+        _ys = set(re.findall(r"©\s*(\d{4})\s*KOSAI", _p.read_text(errors="ignore")))
+        if _ys - {str(_yr)}:
+            _stale.append(f"{_p.relative_to(ROOT)}({', '.join(sorted(_ys))})")
+    check(not _stale, f"꼬리 저작권 줄의 해가 올해({_yr})",
+          f"{len(_stale)}장: {', '.join(_stale[:5])} … → python3 scripts/build_live.py · build_staging.py (Admin.html 은 손으로)")
+except Exception as e:                                  # 자료가 없는 환경
+    check(True, f"저작권 연도 확인 건너뜀 ({e.__class__.__name__})")
+
 print(f"통과 {len(ok)} · 실패 {len(fail)}\n")
 for m in ok: print("  PASS", m)
 for m in fail: print("  FAIL", m)

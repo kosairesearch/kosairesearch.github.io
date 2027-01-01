@@ -21,7 +21,8 @@ data-live="이름" 표시가 있고, 이 스크립트가 그 자리를 고친다
     sec    업종 분석 수 — 분석 글이 있는 대표 업종(sector_count)
     src    출처 평균 — 화면에 나오는 리포트의 출처 수 평균(sources_avg)
     brief  모닝브리핑 호수 — 가장 최근 호의 호수(발행할 때 적는 meta.issueNo · 없으면 발행한 브리핑 수 · brief_no)
-    when   '지난해' — 바깥 통계(GAP)의 집계 해 다음 해에만 '지난해', 그 뒤는 'YYYY년'
+    when   '지난해' — 바깥 통계(GAP)의 집계 해 다음 해에만 '지난해', 그 뒤는 'YYYY년'. 데이터 기준일과 한국 시간의 오늘 가운데
+           늦은 날로 본다(gap_when — 데이터 기준일은 새해 첫 거래일까지 지난해에 머문다)
     orb    첫 화면 행성의 반짝임 몫(최근 14일 리포트)
 
 랜딩 생성기(landing.py)와 검사(check_seo.py 7번)도 여기 함수를 쓴다 — 세 곳이 같은 값을 낸다.
@@ -153,9 +154,23 @@ def today() -> datetime.date:
     return datetime.date(int(d[:4]), int(d[4:6]), int(d[6:8]))
 
 
+def kst_today() -> datetime.date:
+    """한국 시간의 오늘 — 방문자가 페이지를 읽는 날. 데이터 기준일(today)과 다르다: 해가 바뀐 뒤 첫 거래일까지 지난해에 머문다."""
+    return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date()
+
+
+def copy_year() -> int:
+    """꼬리 저작권 줄(© YYYY KOSAI)의 해 — 한국 시간의 올해. 생성기(comp_common · landing)가 빌드할 때 읽는다.
+    해가 바뀌면 생성기 결과가 달라져 build_live · build_staging · build_stock_static 의 --check 와 check_seo 14번이 다시 만들라고 알린다
+    (종목 페이지 · 스테이징 · 모닝브리핑은 매일 도는 작업이 다시 만든다 · 관리자 화면 Admin.html 은 손으로 고친다)."""
+    return kst_today().year
+
+
 def gap_when(base=None) -> str:
-    """바깥 통계의 해 — 집계 해 다음 해에만 '지난해'. 집계가 묵으면 '지난해'가 틀린 말이 된다."""
-    base = base or today()
+    """바깥 통계의 해 — 집계 해 다음 해에만 '지난해'. 집계가 묵으면 '지난해'가 틀린 말이 된다.
+    기준은 데이터 기준일과 한국 시간의 오늘 가운데 늦은 날이다 — 2027-01-01 에 데이터 기준일이 2026-12-30 에 머물러,
+    첫 화면이 2025년 집계를 '지난해'(읽는 사람에게는 2026년)로 말했다."""
+    base = max(base or today(), kst_today())
     return "지난해" if base.year == GAP["year"] + 1 else f"{GAP['year']}년"
 
 
