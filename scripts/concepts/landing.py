@@ -1083,7 +1083,7 @@ def foot():
             '<div class="fcol"><h4>회사</h4>' + "".join(a(t) for t in ("회사 소개", "문의하기", "피드백")) + '</div>'
             '<div class="fcol"><h4>정책</h4>' + a("이용약관") + a("개인정보 처리방침", ' class="pp"') + notice + '</div></div>'
             f'<div class="biz">{biz}</div>{legal}'
-            '<div class="copy">© 2026 KOSAI</div></div></footer>')
+            f'<div class="copy">© {SC.copy_year()} KOSAI</div></div></footer>')   # 해는 한국 시간의 올해(stamp_counts.copy_year)
 
 
 def search_box(ph="종목명 또는 종목코드", sid=""):

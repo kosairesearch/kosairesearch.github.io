@@ -645,6 +645,7 @@ def nav(active):
 
 # 사업자 정보는 scripts/patch_biz_footer.py 의 BIZ 하나가 원본이다(옛 푸터 34장도 같은 곳에서 나온다) — 여기서 베끼지 않는다
 import patch_biz_footer as _biz  # noqa: E402
+import stamp_counts as _sc  # noqa: E402   — 저작권 연도(copy_year · 한국 시간의 올해)의 원본
 BIZ_SPANS = ''.join(f'<span>{k} {v}</span>' for k, v, _en in _biz.BIZ)
 
 FOOTER_T = '''<footer class="foot"><div class="wrap">
@@ -655,8 +656,8 @@ FOOTER_T = '''<footer class="foot"><div class="wrap">
     <div class="fcol"><h4>정책</h4><a href="/Terms.html">이용약관</a><a href="/Privacy.html">개인정보 처리방침</a>{NOTICE_LINK}</div>
   </div>
   <div class="biz">{BIZ_SPANS}{BIZ_SELL}</div>{LEGAL_NOTE}
-  <div class="copy">© 2026 KOSAI</div>
-</div></footer>'''.replace('{BIZ_SPANS}', BIZ_SPANS)
+  <div class="copy">© {COPY_YEAR} KOSAI</div>
+</div></footer>'''.replace('{BIZ_SPANS}', BIZ_SPANS).replace('{COPY_YEAR}', str(_sc.copy_year()))
 
 
 # 헤더 띠(내리면 배경) · 테마 전환. 페이지가 스크롤마다 할 일이 있으면 window.kosOnScroll 에 넣는다.
